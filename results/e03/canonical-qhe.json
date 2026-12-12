@@ -1,0 +1,125 @@
+{
+ "total": 151,
+ "failing": [
+  [
+   "qiskitHumanEval/3",
+   "qiskit.exceptions.MissingOptionalLibraryError: \"The 'pylatexenc' library is required to use 'MatplotlibDrawer'. You can install it with 'pip install pylatexenc'.\""
+  ],
+  [
+   "qiskitHumanEval/29",
+   "qiskit.exceptions.MissingOptionalLibraryError: \"The 'Graphviz' library is required to use 'plot_coupling_map'.  To install, follow the instructions at https://graphviz.org/download/. Qiskit needs the "
+  ],
+  [
+   "qiskitHumanEval/31",
+   "TypeError: Expected SamplerOptions or dict, got <class 'qiskit_ibm_runtime.options.sampler_options.SamplerOptions'>"
+  ],
+  [
+   "qiskitHumanEval/33",
+   "AssertionError: Unexpected result value, got [{'01': 4096}, {'01': 2036, '00': 2060}]"
+  ],
+  [
+   "qiskitHumanEval/34",
+   "AssertionError: Value not within expected tolerance"
+  ],
+  [
+   "qiskitHumanEval/35",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/40",
+   "TypeError: Expected SamplerOptions or dict, got <class 'qiskit_ibm_runtime.options.sampler_options.SamplerOptions'>"
+  ],
+  [
+   "qiskitHumanEval/43",
+   "qiskit_ibm_runtime.accounts.exceptions.AccountNotFoundError: \"Unable to find account. Please make sure an account with the channel name 'ibm_quantum_platform' is saved.\""
+  ],
+  [
+   "qiskitHumanEval/51",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/52",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/53",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/54",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/55",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/56",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/66",
+   "AssertionError: Value outside expected range"
+  ],
+  [
+   "qiskitHumanEval/72",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/96",
+   "TypeError: Expected SamplerOptions or dict, got <class 'qiskit_ibm_runtime.options.sampler_options.SamplerOptions'>"
+  ],
+  [
+   "qiskitHumanEval/97",
+   "qiskit_ibm_runtime.accounts.exceptions.AccountNotFoundError: \"Unable to find account. Please make sure an account with the channel name 'ibm_quantum_platform' is saved.\""
+  ],
+  [
+   "qiskitHumanEval/98",
+   "qiskit_ibm_runtime.accounts.exceptions.AccountNotFoundError: \"Unable to find account. Please make sure an account with the channel name 'ibm_quantum_platform' is saved.\""
+  ],
+  [
+   "qiskitHumanEval/103",
+   "AssertionError: Expected value not found"
+  ],
+  [
+   "qiskitHumanEval/104",
+   "AssertionError: Expected complexity between 189 and 191, got 273"
+  ],
+  [
+   "qiskitHumanEval/121",
+   "TypeError: Expected SamplerOptions or dict, got <class 'qiskit_ibm_runtime.options.sampler_options.SamplerOptions'>"
+  ],
+  [
+   "qiskitHumanEval/122",
+   "ValueError: The Qiskit Function 'ibm/transpiler-function' is deprecated and no longer available, so TranspilerService cannot transpile circuits in the cloud. Transpile locally instead: use generate_ai"
+  ],
+  [
+   "qiskitHumanEval/123",
+   "qiskit.exceptions.MissingOptionalLibraryError: \"The 'seaborn' library is required to use 'plot_error_map'. You can install it with 'pip install seaborn'.\""
+  ],
+  [
+   "qiskitHumanEval/128",
+   "TypeError: Expected SamplerOptions or dict, got <class 'qiskit_ibm_runtime.options.sampler_options.SamplerOptions'>"
+  ],
+  [
+   "qiskitHumanEval/129",
+   "qiskit_ibm_runtime.accounts.exceptions.AccountNotFoundError: \"Unable to find account. Please make sure an account with the channel name 'ibm_quantum_platform' is saved.\""
+  ],
+  [
+   "qiskitHumanEval/132",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/133",
+   "qiskit_ibm_runtime.accounts.exceptions.AccountNotFoundError: \"Unable to find account. Please make sure an account with the channel name 'ibm_quantum_platform' is saved.\""
+  ],
+  [
+   "qiskitHumanEval/134",
+   "qiskit_ibm_runtime.accounts.exceptions.AccountNotFoundError: \"Unable to find account. Please make sure an account with the channel name 'ibm_quantum_platform' is saved.\""
+  ],
+  [
+   "qiskitHumanEval/146",
+   "qiskit_ibm_runtime.accounts.exceptions.AccountNotFoundError: \"Unable to find account. Please make sure an account with the channel name 'ibm_quantum_platform' is saved.\""
+  ]
+ ]
+}

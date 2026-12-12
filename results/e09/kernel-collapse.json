@@ -1,0 +1,162 @@
+{
+ "simulator_sweep": [
+  {
+   "qubits": 2,
+   "quantum_offdiag": {
+    "mean": 0.318895,
+    "std": 0.27681,
+    "var": 0.07662398
+   },
+   "no_entangle_offdiag": {
+    "mean": 0.586463,
+    "std": 0.269734,
+    "var": 0.0727564
+   },
+   "cv5_quantum_svm": 0.9333,
+   "cv5_no_entangle_svm": 0.9667,
+   "cv5_classical_rbf_svm": 1.0
+  },
+  {
+   "qubits": 4,
+   "quantum_offdiag": {
+    "mean": 0.093824,
+    "std": 0.115101,
+    "var": 0.01324831
+   },
+   "no_entangle_offdiag": {
+    "mean": 0.268533,
+    "std": 0.226495,
+    "var": 0.05129979
+   },
+   "cv5_quantum_svm": 0.9,
+   "cv5_no_entangle_svm": 0.9167,
+   "cv5_classical_rbf_svm": 1.0
+  },
+  {
+   "qubits": 6,
+   "quantum_offdiag": {
+    "mean": 0.027555,
+    "std": 0.03991,
+    "var": 0.00159277
+   },
+   "no_entangle_offdiag": {
+    "mean": 0.132244,
+    "std": 0.161013,
+    "var": 0.02592517
+   },
+   "cv5_quantum_svm": 0.85,
+   "cv5_no_entangle_svm": 0.9,
+   "cv5_classical_rbf_svm": 1.0
+  },
+  {
+   "qubits": 8,
+   "quantum_offdiag": {
+    "mean": 0.007507,
+    "std": 0.012744,
+    "var": 0.00016242
+   },
+   "no_entangle_offdiag": {
+    "mean": 0.062069,
+    "std": 0.095673,
+    "var": 0.00915338
+   },
+   "cv5_quantum_svm": 0.7333,
+   "cv5_no_entangle_svm": 0.8333,
+   "cv5_classical_rbf_svm": 1.0
+  },
+  {
+   "qubits": 10,
+   "quantum_offdiag": {
+    "mean": 0.001927,
+    "std": 0.004714,
+    "var": 2.222e-05
+   },
+   "no_entangle_offdiag": {
+    "mean": 0.036025,
+    "std": 0.064378,
+    "var": 0.00414454
+   },
+   "cv5_quantum_svm": 0.55,
+   "cv5_no_entangle_svm": 0.8667,
+   "cv5_classical_rbf_svm": 1.0
+  },
+  {
+   "qubits": 12,
+   "quantum_offdiag": {
+    "mean": 0.000518,
+    "std": 0.001391,
+    "var": 1.94e-06
+   },
+   "no_entangle_offdiag": {
+    "mean": 0.017053,
+    "std": 0.038373,
+    "var": 0.00147251
+   },
+   "cv5_quantum_svm": 0.55,
+   "cv5_no_entangle_svm": 0.7333,
+   "cv5_classical_rbf_svm": 1.0
+  },
+  {
+   "qubits": 14,
+   "quantum_offdiag": {
+    "mean": 0.000118,
+    "std": 0.000332,
+    "var": 1.1e-07
+   },
+   "no_entangle_offdiag": {
+    "mean": 0.008087,
+    "std": 0.021924,
+    "var": 0.00048067
+   },
+   "cv5_quantum_svm": 0.55,
+   "cv5_no_entangle_svm": 0.6833,
+   "cv5_classical_rbf_svm": 1.0
+  }
+ ],
+ "hardware": {
+  "backend": "ibm_fez",
+  "job_id": "dce8ti597ukc738s7000",
+  "shots": 1024,
+  "sizes": {
+   "4": {
+    "exact_offdiag": {
+     "mean": 0.065532,
+     "std": 0.066459,
+     "var": 0.00441679
+    },
+    "noisy_sim_offdiag": {
+     "mean": 0.064139,
+     "std": 0.060609,
+     "var": 0.00367342
+    },
+    "qpu_offdiag": {
+     "mean": 0.067697,
+     "std": 0.066914,
+     "var": 0.0044775
+    },
+    "qpu_vs_exact_mae": 0.00849,
+    "noisy_vs_exact_mae": 0.00846
+   },
+   "6": {
+    "exact_offdiag": {
+     "mean": 0.013429,
+     "std": 0.018927,
+     "var": 0.00035824
+    },
+    "noisy_sim_offdiag": {
+     "mean": 0.013986,
+     "std": 0.018161,
+     "var": 0.00032984
+    },
+    "qpu_offdiag": {
+     "mean": 0.013497,
+     "std": 0.016408,
+     "var": 0.00026921
+    },
+    "qpu_vs_exact_mae": 0.00312,
+    "noisy_vs_exact_mae": 0.00232
+   }
+  }
+ },
+ "wall_seconds": 55.7
+}

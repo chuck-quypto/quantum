@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "qiskit": { "command": "uv", "args": ["run", "--extra", "agents", "qiskit-mcp-server"] },
+    "qiskit-docs": { "command": "uv", "args": ["run", "--extra", "agents", "qiskit-docs-mcp-server"] }
+  }
+}

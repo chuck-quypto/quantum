@@ -1,0 +1,7 @@
+model             seed=0 err=0.00588 flips=0.0004 p_vs_matching=1.5e-16 p_vs_corr=3.04e-66 (801s)
+shuffled_control  seed=0 err=0.00600 flips=0.0000 p_vs_matching=1 p_vs_corr=7.08e-94 (1042s)
+model             seed=1 err=0.00586 flips=0.0009 p_vs_matching=1.2e-11 p_vs_corr=1.1e-58 (1074s)
+model             seed=2 err=0.00587 flips=0.0010 p_vs_matching=2.9e-09 p_vs_corr=1.58e-59 (665s)
+matching             err=0.00600
+correlated_matching  err=0.00522
+wrote results/e05/d5-r5-p0.003-z-10000000-full.json in 3619s

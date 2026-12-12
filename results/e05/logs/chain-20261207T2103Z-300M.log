@@ -1,0 +1,7 @@
+=== STEP scale-300M START 2026-12-07T21:03:46Z
+model             seed=0 err=0.00520 flips=0.0020 p_vs_matching=1.61e-146 p_vs_corr=0.518 (115797s)
+matching             err=0.00600
+correlated_matching  err=0.00522
+wrote results/e05/d5-r5-p0.003-z-300000000-packed-scale-cpu.json in 116263s
+=== STEP scale-300M END rc=0 2026-12-09T05:21:41Z
+=== CHAIN DONE 2026-12-09T05:21:42Z

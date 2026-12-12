@@ -1,0 +1,141 @@
+{
+ "total": 151,
+ "failing": [
+  [
+   "qiskitHumanEval/3",
+   "qiskit.exceptions.MissingOptionalLibraryError: \"The 'pylatexenc' library is required to use 'MatplotlibDrawer'. You can install it with 'pip install pylatexenc'.\""
+  ],
+  [
+   "qiskitHumanEval/29",
+   "qiskit.exceptions.MissingOptionalLibraryError: \"The 'Graphviz' library is required to use 'plot_coupling_map'.  To install, follow the instructions at https://graphviz.org/download/. Qiskit needs the "
+  ],
+  [
+   "qiskitHumanEval/31",
+   "TypeError: Expected SamplerOptions or dict, got <class 'qiskit_ibm_runtime.options.sampler_options.SamplerOptions'>"
+  ],
+  [
+   "qiskitHumanEval/33",
+   "AssertionError: Unexpected result value, got [{'01': 4096}, {'01': 2036, '00': 2060}]"
+  ],
+  [
+   "qiskitHumanEval/34",
+   "AssertionError: Value not within expected tolerance"
+  ],
+  [
+   "qiskitHumanEval/35",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/40",
+   "TypeError: Expected SamplerOptions or dict, got <class 'qiskit_ibm_runtime.options.sampler_options.SamplerOptions'>"
+  ],
+  [
+   "qiskitHumanEval/43",
+   "PermissionError: [WinError 5] Access is denied: '<HOME>\\\\.qiskit'"
+  ],
+  [
+   "qiskitHumanEval/51",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/52",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/53",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/54",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/55",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/56",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/66",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/67",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/72",
+   "AssertionError: Unexpected result value"
+  ],
+  [
+   "qiskitHumanEval/96",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/97",
+   "PermissionError: [WinError 5] Access is denied: '<HOME>\\\\.qiskit'"
+  ],
+  [
+   "qiskitHumanEval/98",
+   "PermissionError: [WinError 5] Access is denied: '<HOME>\\\\.qiskit'"
+  ],
+  [
+   "qiskitHumanEval/100",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/101",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/102",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/103",
+   "AssertionError: Expected value not found"
+  ],
+  [
+   "qiskitHumanEval/104",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/121",
+   "TypeError: Expected SamplerOptions or dict, got <class 'qiskit_ibm_runtime.options.sampler_options.SamplerOptions'>"
+  ],
+  [
+   "qiskitHumanEval/122",
+   "ValueError: The Qiskit Function 'ibm/transpiler-function' is deprecated and no longer available, so TranspilerService cannot transpile circuits in the cloud. Transpile locally instead: use generate_ai"
+  ],
+  [
+   "qiskitHumanEval/123",
+   "qiskit.exceptions.MissingOptionalLibraryError: \"The 'seaborn' library is required to use 'plot_error_map'. You can install it with 'pip install seaborn'.\""
+  ],
+  [
+   "qiskitHumanEval/128",
+   "TypeError: Expected SamplerOptions or dict, got <class 'qiskit_ibm_runtime.options.sampler_options.SamplerOptions'>"
+  ],
+  [
+   "qiskitHumanEval/129",
+   "PermissionError: [WinError 5] Access is denied: '<HOME>\\\\.qiskit'"
+  ],
+  [
+   "qiskitHumanEval/132",
+   "timeout"
+  ],
+  [
+   "qiskitHumanEval/133",
+   "PermissionError: [WinError 5] Access is denied: '<HOME>\\\\.qiskit'"
+  ],
+  [
+   "qiskitHumanEval/134",
+   "PermissionError: [WinError 5] Access is denied: '<HOME>\\\\.qiskit'"
+  ],
+  [
+   "qiskitHumanEval/146",
+   "PermissionError: [WinError 5] Access is denied: '<HOME>\\\\.qiskit'"
+  ]
+ ]
+}

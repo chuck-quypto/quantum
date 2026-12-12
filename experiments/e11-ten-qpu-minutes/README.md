@@ -1,0 +1,18 @@
+# E11. An agent, ten QPU minutes, and a target
+
+Status: **Complete (11 December 2026).** 12-qubit GHZ state preparation on real 156-qubit IBM Heron hardware (`ibm_fez`, jobs `dce8tpvamn1s73ar6jfg` & `dce8tugm0k8s738m6280`, 4,096 shots each, ~14 QPU seconds via `BudgetGuard`). Raw results: `results/e11/ghz12-hardware.json`.
+
+## Results (12-qubit GHZ on `ibm_fez`, 4,096 shots)
+
+GHZ fidelity witness: $F = \frac{1}{2}(P(0^{12}) + P(1^{12}) + \langle X^{\otimes 12} \rangle)$. $F > 0.5$ certifies genuine 12-qubit multipartite entanglement.
+
+| Strategy | `FakeTorino` noisy sim $F$ | **Real `ibm_fez` $F$** | Z-population | X-parity $\langle X^{\otimes 12} \rangle$ | Depth | 2Q gates |
+|---|---:|---:|---:|---:|---:|---:|
+| `linear_opt0` | 0.4700 | **0.5395** | 0.7070 | 0.3721 | 48 | 11 |
+| **`tree_opt3`** | **0.6045** | **0.6714** (+13.2 pts) | 0.6690 | **0.6738** | 39 | 30 |
+| `tree_opt3_dd` (`XY4`) | — | **0.6129** (-5.9 pts) | 0.6008 | 0.6250 | 39 | 30 |
+
+### Key findings
+1. **Depth beat raw two-qubit gate count.** `tree_opt3` used more 2Q gates (`30` vs `11`) to route a log-depth tree onto heavy-hex, yet cutting depth (`39` vs `48`) nearly doubled X-basis phase coherence (`0.6738` vs `0.3721`) and lifted GHZ fidelity by **+13.2 percentage points** (`0.6714` vs `0.5395`).
+2. **Blindly enabling `XY4` dynamical decoupling hurt.** On this short-depth 12-qubit circuit, `XY4` DD dropped fidelity by **5.9 points** (`0.6129` vs `0.6714`).
+3. **Budget discipline:** Both E9 and E11 together used **~24 QPU seconds** out of the 600-second monthly IBM Open Plan allowance.

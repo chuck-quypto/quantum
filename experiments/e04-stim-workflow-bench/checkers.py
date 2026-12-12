@@ -1,0 +1,162 @@
+"""Checkers for StimBench. Each returns (passed, detail)."""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import stim
+
+
+def _rate_ok(got: float, exp: float, shots: int, rel: float) -> bool:
+    if not isinstance(got, (int, float, np.floating)) or not math.isfinite(got):
+        return False
+    tol = max(rel * exp, 5 * math.sqrt(max(exp * (1 - exp), 1e-12) / shots))
+    return abs(float(got) - exp) <= tol
+
+
+def _strip(circuit: stim.Circuit, drop: tuple[str, ...]) -> list[str]:
+    return [ln.strip() for ln in str(circuit.flattened()).splitlines() if ln.strip() and not ln.strip().startswith(drop)]
+
+
+def _stats(c: stim.Circuit, shots: int) -> tuple[float, float]:
+    det, obs = c.compile_detector_sampler(seed=11).sample(shots, separate_observables=True)
+    return float(det.any(axis=1).mean()), float(obs.any(axis=1).mean())
+
+
+def circuit_matches(got, expected, params):
+    if not isinstance(got, stim.Circuit):
+        return False, "solve() did not return a stim.Circuit"
+    ref = eval(params["expr"], {"stim": stim})  # expression comes from tasks.py, not from the candidate
+    if (got.num_qubits, got.num_detectors, got.num_observables) != (ref.num_qubits, ref.num_detectors, ref.num_observables):
+        return False, "qubit, detector or observable count differs from the specification"
+    try:
+        dem = got.detector_error_model(decompose_errors=True)
+    except ValueError as e:
+        return False, f"detector error model failed: {str(e)[:120]}"
+    if len(got.shortest_graphlike_error()) != params["distance"]:
+        return False, "circuit distance is wrong"
+    if not dem.approx_equals(ref.detector_error_model(decompose_errors=True), atol=1e-9):
+        return False, "noise does not match the specification (detector error models differ)"
+    return True, "detector error model matches"
+
+
+def handbuilt(got, expected, params):
+    if not isinstance(got, stim.Circuit):
+        return False, "solve() did not return a stim.Circuit"
+    names = {inst.name for inst in got.flattened()}
+    for need in params.get("require", []):
+        if need not in names:
+            return False, f"missing required instruction {need}"
+    for bad in params.get("forbid", []):
+        if bad in names:
+            return False, f"contains noise that was not asked for: {bad}"
+    if got.num_qubits > params["max_qubits"]:
+        return False, "uses more qubits than specified"
+    if (got.num_detectors, got.num_observables) != (params["detectors"], params["observables"]):
+        return False, f"expected {params['detectors']} detectors and {params['observables']} observables"
+    try:
+        got.detector_error_model(decompose_errors=False)
+    except ValueError as e:
+        return False, f"detectors or observables are not deterministic: {str(e)[:120]}"
+    if "distance" in params and len(got.shortest_graphlike_error()) != params["distance"]:
+        return False, "shortest undetectable logical error has the wrong length"
+    if "undetectable_weight" in params:
+        w = len(got.search_for_undetectable_logical_errors(dont_explore_detection_event_sets_with_size_above=6,
+                                                           dont_explore_edges_with_degree_above=6,
+                                                           dont_explore_edges_increasing_symptom_degree=False))
+        if w != params["undetectable_weight"]:
+            return False, f"shortest undetectable logical error has weight {w}"
+    if "ler_shots" in params:
+        n = params["ler_shots"]
+        any_det, raw_obs = _stats(got, n)
+        if not (_rate_ok(any_det, expected["any_detection"], n, 0.03) and _rate_ok(raw_obs, expected["raw_observable"], n, 0.05)):
+            return False, "detection or observable statistics do not match the specified noise"
+    return True, "structure and statistics match"
+
+
+def exact(got, expected, params):
+    kind = params["kind"]
+    try:
+        if kind == "float":
+            ok = math.isclose(float(got), float(expected), rel_tol=1e-6, abs_tol=1e-9)
+        elif kind == "int":
+            ok = int(got) == int(expected) and not isinstance(got, bool)
+        else:
+            ok = [int(x) for x in got] == [int(x) for x in expected]
+    except (TypeError, ValueError):
+        ok = False
+    return ok, "exact match" if ok else "wrong value"
+
+
+def rate(got, expected, params):
+    ok = _rate_ok(got, expected, params["shots"], params.get("rel", 0.10))
+    return ok, "within tolerance" if ok else "outside tolerance"
+
+
+def rate_pair(got, expected, params):
+    try:
+        a, b = got
+    except (TypeError, ValueError):
+        return False, "expected a pair"
+    ok = _rate_ok(a, expected[0], params["shots"], 0.10) and _rate_ok(b, expected[1], params["shots"], 0.10)
+    return ok, "within tolerance" if ok else "outside tolerance"
+
+
+def ratio(got, expected, params):
+    try:
+        ok = abs(float(got) - expected) <= params["rel"] * expected
+    except (TypeError, ValueError):
+        ok = False
+    return ok, "within tolerance" if ok else "outside tolerance"
+
+
+def band(got, expected, params):
+    try:
+        ok = abs(float(got) - expected) <= params["abs"]
+    except (TypeError, ValueError):
+        ok = False
+    return ok, "within band" if ok else "outside band"
+
+
+def sinter_table(got, expected, params):
+    if not isinstance(got, dict):
+        return False, "expected a dict"
+    for key, exp_rate in expected.items():
+        d, p = key.split("|")
+        entry = got.get((int(d), float(p)))
+        if entry is None:
+            return False, f"missing point ({d}, {p})"
+        shots, errors = entry
+        if shots < params["min_shots"] or not _rate_ok(errors / shots, exp_rate, params["min_shots"], 0.12):
+            return False, f"point ({d}, {p}) has too few shots or the wrong rate"
+    return True, "all points within tolerance"
+
+
+def fixed(got, expected, params):
+    if not isinstance(got, stim.Circuit):
+        return False, "solve() did not return a stim.Circuit"
+    orig = stim.Circuit(params["original"])
+    if _strip(got, ("DETECTOR",)) != _strip(orig, ("DETECTOR",)):
+        return False, "instructions other than detectors were changed"
+    if got.num_detectors != params["detectors"]:
+        return False, f"expected {params['detectors']} detectors"
+    try:
+        got.detector_error_model(decompose_errors=False)
+    except ValueError as e:
+        return False, f"still not deterministic: {str(e)[:120]}"
+    if "distance" in params:
+        try:
+            if len(got.shortest_graphlike_error()) != params["distance"]:
+                return False, "distance is wrong"
+        except ValueError:
+            return False, "no logical error found; the observable is not protected as specified"
+    if "undetectable_weight" in params:
+        w = len(got.search_for_undetectable_logical_errors(dont_explore_detection_event_sets_with_size_above=6,
+                                                           dont_explore_edges_with_degree_above=6,
+                                                           dont_explore_edges_increasing_symptom_degree=False))
+        if w != params["undetectable_weight"]:
+            return False, f"shortest undetectable logical error has weight {w}"
+    return True, "fixed"
+
+
+CHECKERS = {f.__name__: f for f in (circuit_matches, handbuilt, exact, rate, rate_pair, ratio, band, sinter_table, fixed)}

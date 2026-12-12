@@ -1,0 +1,86 @@
+{
+ "config": {
+  "distance": 5,
+  "rounds": 5,
+  "p": 0.003,
+  "basis": "z",
+  "train_shots": 300000,
+  "test_shots": 100000,
+  "epochs": 1,
+  "batch": 4096,
+  "lr": 0.002,
+  "width": 32,
+  "seeds": [
+   0
+  ],
+  "control_seeds": [],
+  "pos_weight": 0.0,
+  "device": "cuda",
+  "label": "bench-cuda2",
+  "noise": "SI1000",
+  "grid": [
+   6,
+   6,
+   6
+  ],
+  "detectors": 120,
+  "parameters": 486033
+ },
+ "baselines": {
+  "matching": {
+   "error_rate": 0.00609,
+   "wilson95": [
+    0.00562639719119295,
+    0.006591549444169105
+   ],
+   "per_round": 0.0012239778355715991
+  },
+  "correlated_matching": {
+   "error_rate": 0.00528,
+   "wilson95": [
+    0.004849428053783268,
+    0.0057485808131081005
+   ],
+   "per_round": 0.0010604890166104886
+  }
+ },
+ "baseline_pair": {
+  "only_a_wrong": 114,
+  "only_b_wrong": 195,
+  "p_value": 4.743101273837761e-06,
+  "a_rate": 0.00528,
+  "b_rate": 0.00609
+ },
+ "pos_weight": 12.848498627616344,
+ "validation_shots": 15000,
+ "runs": [
+  {
+   "kind": "model",
+   "seed": 0,
+   "error_rate": 0.00609,
+   "wilson95": [
+    0.00562639719119295,
+    0.006591549444169105
+   ],
+   "flip_fraction": 0.0,
+   "threshold": 1000000000.0,
+   "train_seconds": 100.1,
+   "vs_matching": {
+    "only_a_wrong": 0,
+    "only_b_wrong": 0,
+    "p_value": 1.0,
+    "a_rate": 0.00609,
+    "b_rate": 0.00609
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 195,
+    "only_b_wrong": 114,
+    "p_value": 4.743101273837761e-06,
+    "a_rate": 0.00609,
+    "b_rate": 0.00528
+   }
+  }
+ ],
+ "wall_seconds": 101.2,
+ "torch": "2.13.0+rocm7.1"
+}

@@ -1,0 +1,54 @@
+# E1. Referee kit: can public models find cheaper arithmetic circuits?
+
+The frontier-lab results of autumn 2026 all ran one loop: a model proposes a circuit, an independent checker scores it. This experiment builds a small open version of that loop for reversible arithmetic and runs it with models anyone can use.
+
+## What is here
+
+- `tasks.py` defines three tasks with fixed qubit layouts: an adder, a comparator and a popcount (count the ones in a bit string).
+- `evaluate.py` is the referee. It tests a candidate on every input for sizes 1 to 8 and 16, and on 262,144 random inputs at size 32, checks that helper qubits end at zero, and counts gates. The score is Toffoli count times qubits, summed at sizes 8 and 32. Lower is better. CNOT and X gates are free, and an AND that is undone by measurement costs one Toffoli, the convention the Harvard paper uses.
+- `candidates/` holds textbook constructions that set the starting scores, and one deliberately broken adder that the referee must reject.
+- `search.py` is the loop. Any command that reads a prompt and prints a reply can be the proposer. The model sees the task, the best candidates so far with their scores, and the referee's verdict on its last attempt. It never grades itself.
+
+| Starting candidate | Toffoli at 8 / 32 | Score |
+|---|---|---|
+| Adder, Cuccaro ripple-carry | 16 / 64 | 4,512 |
+| Adder, Gidney temporary-AND | 8 / 32 | 3,264 |
+| Comparator, Cuccaro style | 16 / 64 | 4,512 |
+| Comparator, temporary-AND | 8 / 32 | 3,264 |
+| Popcount, repeated increment | 24 / 160 | 7,240 |
+
+## First real run (4 December 2026)
+
+Task: popcount. Proposer: Claude Code, default model, no tools. Start: the repeated-increment circuit.
+
+| Round | Verified | Toffoli at 8 / 32 | Qubits at 8 / 32 | CNOT at 32 | Score | Cost |
+|---|---|---|---|---|---|---|
+| start | yes | 24 / 160 | 15 / 43 | 192 | 7,240 | |
+| 0 | yes | 7 / 32 | 15 / 46 | 455 | 1,577 | $1.75 |
+| 1 | yes | 7 / 32 | 13 / 43 | 2,551 | 1,467 | $1.87 |
+| 2 | yes | same as round 1 | | | 1,467 | $0.67 |
+| 3 | yes | same as round 1 | | | 1,467 | $2.31 |
+
+Total: $6.59 and about 29 minutes for four rounds. Rounds 4 and 5 returned nothing because the account's usage limit was reached; they are not model failures and are not counted.
+
+What this shows, and what it does not:
+
+- **The loop works end to end.** Every candidate was checked by the referee, and the best is 4.9 times cheaper than the starting circuit on our score.
+- **The starting circuit was weak.** Repeated increment is the naive construction. The model replaced it with a tree of full adders, which is the standard good answer. This is a model recalling known technique, not discovering anything.
+- **The Toffoli count is close to a known floor.** Counting the ones in n bits is known to need about n minus (the number of ones in n written in binary) AND gates. That gives 7 at size 8 and 31 at size 32, against 7 and 32 here. (Recalled from the multiplicative-complexity literature; confirm the citation before publishing.) So there is almost nothing left to find on this task under this score.
+- **The search exploited the score.** Round 1 saved three qubits by spending CNOT gates, which our score treats as free: 2,551 of them at size 32, up from 192. On real hardware that trade is not free. This is the same lesson the big papers report, at small scale: the search finds whatever the referee does not charge for.
+- **It stalled at once.** Rounds 2 and 3 returned the round 1 circuit. One run on one task says nothing about how often that happens.
+
+## What is next
+
+1. Tasks with room to improve: the adder and comparator against the temporary-AND baselines, then low-precision arcsin, which ties this to E2.
+2. A second proposer (Gemini) on the same tasks, three or more runs each, to compare cost per verified improvement.
+3. A score that charges for CNOT depth, to see how the answers change.
+
+## Run it
+
+```
+uv run python experiments/e01-referee-kit/evaluate.py --task adder experiments/e01-referee-kit/candidates/adder_gidney.py
+uv run python experiments/e01-referee-kit/search.py --task adder --rounds 2 --proposer mock      # no model
+uv run python experiments/e01-referee-kit/search.py --task popcount --rounds 6 --proposer claude
+```

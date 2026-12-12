@@ -1,0 +1,63 @@
+{
+ "backend": "ibm_fez",
+ "qubits": 12,
+ "shots": 4096,
+ "noisy_sim_FakeTorino": {
+  "linear_opt0": {
+   "p_all_zero": 0.29028,
+   "p_all_one": 0.29858,
+   "population": 0.58887,
+   "x_parity": 0.35107,
+   "ghz_fidelity": 0.46997,
+   "entangled_gt_0_5": false,
+   "depth_z": 48,
+   "two_q_z": 11
+  },
+  "tree_opt3": {
+   "p_all_zero": 0.34473,
+   "p_all_one": 0.34912,
+   "population": 0.69385,
+   "x_parity": 0.51514,
+   "ghz_fidelity": 0.60449,
+   "entangled_gt_0_5": true,
+   "depth_z": 32,
+   "two_q_z": 26
+  }
+ },
+ "qpu": {
+  "linear_opt0": {
+   "p_all_zero": 0.39453,
+   "p_all_one": 0.3125,
+   "population": 0.70703,
+   "x_parity": 0.37207,
+   "ghz_fidelity": 0.53955,
+   "entangled_gt_0_5": true,
+   "depth_z": 48,
+   "two_q_z": 11,
+   "job_id": "dce8tpvamn1s73ar6jfg"
+  },
+  "tree_opt3": {
+   "p_all_zero": 0.36792,
+   "p_all_one": 0.30103,
+   "population": 0.66895,
+   "x_parity": 0.67383,
+   "ghz_fidelity": 0.67139,
+   "entangled_gt_0_5": true,
+   "depth_z": 39,
+   "two_q_z": 30,
+   "job_id": "dce8tpvamn1s73ar6jfg"
+  },
+  "tree_opt3_dd": {
+   "p_all_zero": 0.31567,
+   "p_all_one": 0.28516,
+   "population": 0.60083,
+   "x_parity": 0.625,
+   "ghz_fidelity": 0.61292,
+   "entangled_gt_0_5": true,
+   "depth_z": 39,
+   "two_q_z": 30,
+   "job_id": "dce8tugm0k8s738m6280"
+  }
+ },
+ "wall_seconds": 44.9
+}

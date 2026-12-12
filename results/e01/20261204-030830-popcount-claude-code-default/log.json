@@ -1,0 +1,62 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 1577,
+    "best": 1577,
+    "reason": null,
+    "usd": 1.7503216000000001,
+    "tokens_in": 6533,
+    "tokens_out": 42839
+  },
+  {
+    "round": 1,
+    "correct": true,
+    "score": 1467,
+    "best": 1467,
+    "reason": null,
+    "usd": 1.8667136,
+    "tokens_in": 8160,
+    "tokens_out": 45098
+  },
+  {
+    "round": 2,
+    "correct": true,
+    "score": 1467,
+    "best": 1467,
+    "reason": null,
+    "usd": 0.6709936000000001,
+    "tokens_in": 10980,
+    "tokens_out": 14077
+  },
+  {
+    "round": 3,
+    "correct": true,
+    "score": 1467,
+    "best": 1467,
+    "reason": null,
+    "usd": 2.3063456,
+    "tokens_in": 13377,
+    "tokens_out": 54002
+  },
+  {
+    "round": 4,
+    "correct": false,
+    "score": null,
+    "best": 1467,
+    "reason": "no build() in reply",
+    "usd": 0,
+    "tokens_in": 0,
+    "tokens_out": 0
+  },
+  {
+    "round": 5,
+    "correct": false,
+    "score": null,
+    "best": 1467,
+    "reason": "no build() in reply",
+    "usd": 0,
+    "tokens_in": 0,
+    "tokens_out": 0
+  }
+]

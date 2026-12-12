@@ -1,0 +1,121 @@
+"""Run a coding agent headlessly on one task, in a controlled setup.
+
+Setups (what the agent is allowed to use):
+  bare    no tools at all; one reply, code is taken from it
+  repair  shell and file tools; the agent may run its code and fix it before finishing
+  docs    no built-in tools; only the Qiskit documentation MCP server
+  skills  no shell; IBM's Qiskit agent skills are installed and the agent may read them
+
+The agent never sees the tests. Token counts and cost come from the CLI's own JSON
+report where it provides one.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+SETUPS = ("bare", "repair", "docs", "skills")
+
+DOCS_MCP = {"mcpServers": {"qiskit-docs": {"command": "qiskit-docs-mcp-server", "args": []}}}
+
+REPLY_RULE = "Reply with one Python code block containing the complete solution file and nothing else."
+FILE_RULE = ("Write the complete solution to solution.py in the current directory. You may run Python to test it; "
+             "the `python` on PATH has the needed packages. Finish when solution.py is correct.")
+
+
+@dataclass
+class AgentResult:
+    code: str | None
+    text: str = ""
+    usage: dict = field(default_factory=dict)
+    seconds: float = 0.0
+    error: str = ""
+
+
+def extract_code(reply: str) -> str | None:
+    blocks = re.findall(r"```(?:python|py)?\n(.*?)```", reply, flags=re.S)
+    if blocks:
+        return max(blocks, key=len)
+    return reply if ("def " in reply or "import " in reply) else None
+
+
+def _claude_cmd(setup: str, model: str | None, workdir: Path) -> list[str]:
+    cmd = ["claude", "-p", "--output-format", "json", "--strict-mcp-config"]
+    if model:
+        cmd += ["--model", model]
+    if setup == "bare":
+        cmd += ["--tools", ""]
+    elif setup == "repair":
+        cmd += ["--tools", "Bash,Read,Write,Edit", "--allowedTools", "Bash,Read,Write,Edit"]
+    elif setup == "docs":
+        cfg = workdir / "mcp.json"
+        cfg.write_text(json.dumps(DOCS_MCP))
+        cmd += ["--tools", "", "--mcp-config", str(cfg), "--allowedTools", "mcp__qiskit-docs"]
+    elif setup == "skills":
+        cmd += ["--tools", "Skill,Read", "--allowedTools", "Skill,Read"]
+    else:
+        raise ValueError(f"unknown setup {setup}")
+    return cmd
+
+
+def run_agent(prompt: str, workdir: str | Path, *, agent: str = "claude", setup: str = "bare", model: str | None = None,
+              skills_dir: str | Path | None = None, python_bin: str | Path | None = None,
+              timeout: float = 900.0) -> AgentResult:
+    workdir = Path(workdir)
+    workdir.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ)
+    if python_bin:
+        env["PATH"] = f"{Path(python_bin).resolve().parent}{os.pathsep}{env['PATH']}"
+    if setup == "skills":
+        if not skills_dir:
+            raise ValueError("skills setup needs skills_dir")
+        shutil.copytree(skills_dir, workdir / ".claude" / "skills", dirs_exist_ok=True)
+
+    full = prompt.rstrip() + "\n\n" + (FILE_RULE if setup == "repair" else REPLY_RULE)
+    if agent == "claude":
+        cmd = _claude_cmd(setup, model, workdir)
+    elif agent == "gemini":
+        if setup != "bare":
+            raise NotImplementedError("gemini setups beyond bare are configured per machine; see experiments/e03")
+        cmd = ["gemini", "-p"] + (["-m", model] if model else [])
+    else:
+        cmd = shlex.split(agent)
+
+    t0 = time.perf_counter()
+    try:
+        proc = subprocess.run(
+            cmd, input=full, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=timeout, cwd=workdir, env=env,
+        )
+    except subprocess.TimeoutExpired:
+        return AgentResult(code=None, error="timeout", seconds=timeout)
+    except FileNotFoundError as e:
+        return AgentResult(code=None, error=f"agent not installed: {e}")
+    seconds = time.perf_counter() - t0
+
+    text, usage = proc.stdout, {}
+    try:
+        env_json = json.loads(proc.stdout)
+        text = env_json.get("result", "") or ""
+        if env_json.get("is_error"):  # usage limit, auth failure and similar: not the model's answer
+            return AgentResult(code=None, text=text, seconds=round(seconds, 2), error=f"agent error: {text[:200]}")
+        u = env_json.get("usage", {})
+        usage = {"usd": env_json.get("total_cost_usd", 0.0), "turns": env_json.get("num_turns", 1),
+                 "tokens_in": u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0)
+                 + u.get("cache_creation_input_tokens", 0),
+                 "tokens_out": u.get("output_tokens", 0),
+                 "models": sorted((env_json.get("modelUsage") or {}).keys())}
+    except (json.JSONDecodeError, AttributeError):
+        pass
+
+    solution = workdir / "solution.py"
+    code = solution.read_text() if (setup == "repair" and solution.exists()) else extract_code(text)
+    err = "" if proc.returncode == 0 else (proc.stderr or "")[-500:]
+    return AgentResult(code=code, text=text, usage=usage, seconds=round(seconds, 2), error=err)

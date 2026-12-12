@@ -1,0 +1,322 @@
+<title>AI × Quantum Field Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, sticky section bar, research as a filterable ledger of rows. */
+:root {
+  --bg: #f3f6f5; --surface: #ffffff; --sunk: #e8eeec; --line: #d3dcd9;
+  --fg: #15201e; --muted: #56655f;
+  --accent: #0a6c66; --accent-soft: #d9efec;
+  --violet: #5a3ea6; --violet-soft: #e9e3f7;
+  --amber: #8a5200; --amber-soft: #f6ead2;
+  --good: #1d6b3a; --bad: #9b2c2c;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1514; --surface: #151e1c; --sunk: #1b2623; --line: #2b3a36;
+  --fg: #e3ebe8; --muted: #9aaaa4;
+  --accent: #56cfc3; --accent-soft: #12332f;
+  --violet: #b7a1f2; --violet-soft: #2a2244;
+  --amber: #e5b461; --amber-soft: #382a10;
+  --good: #7fd49b; --bad: #f09a9a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1514; --surface: #151e1c; --sunk: #1b2623; --line: #2b3a36;
+  --fg: #e3ebe8; --muted: #9aaaa4;
+  --accent: #56cfc3; --accent-soft: #12332f;
+  --violet: #b7a1f2; --violet-soft: #2a2244;
+  --amber: #e5b461; --amber-soft: #382a10;
+  --good: #7fd49b; --bad: #f09a9a; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6 }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+a { color: var(--accent); text-underline-offset: 2px }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0 }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em }
+h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em }
+h3 { font-size: 1.1rem; font-weight: 600 }
+p { margin: 0; max-width: 68ch }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted) }
+.ket { font-family: var(--mono); color: var(--accent); font-weight: 500 }
+
+header.top { padding-block: 3rem 2rem; display: grid; gap: 1rem }
+header.top p.lede { font-size: 1.15rem; color: var(--muted) }
+
+nav.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-block: 1px solid var(--line) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+nav.bar .wrap { display: flex; gap: 1.25rem; overflow-x: auto; padding-block: 0.6rem; font-size: 0.9rem; white-space: nowrap }
+nav.bar a { color: var(--muted); text-decoration: none; font-weight: 500 }
+nav.bar a:hover { color: var(--fg) }
+
+section { padding-block: 2.75rem; display: grid; gap: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 3.5rem }
+section > * { min-width: 0 }
+section > .head { display: grid; gap: 0.5rem }
+section > .head p { color: var(--muted) }
+
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem 2rem }
+.findings > div { display: grid; gap: 0.4rem; align-content: start; min-width: 0 }
+.findings p { color: var(--muted); font-size: 0.95rem }
+
+.threads { display: grid; gap: 0 }
+.thread { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.25rem 1rem; padding-block: 1rem; border-top: 1px solid var(--line) }
+.thread .ket { font-size: 1.1rem; padding-top: 0.1rem }
+.thread p { color: var(--muted); font-size: 0.95rem }
+.thread .ex { font-family: var(--mono); font-size: 0.8rem; color: var(--fg); margin-top: 0.35rem }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center }
+.filters .set { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center }
+.filters .lab { font-size: 0.8rem; color: var(--muted); margin-right: 0.15rem }
+.chip { font: 500 0.82rem var(--body); padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer }
+.chip:hover { border-color: var(--muted) }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg) }
+.count { font-family: var(--mono); font-size: 0.8rem; color: var(--muted) }
+
+.group { display: grid; gap: 0 }
+.group > .ghead { display: grid; gap: 0.25rem; padding-block: 1.5rem 0.75rem }
+.group > .ghead .dir { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase }
+.dir.ai4q { color: var(--accent) } .dir.q4ai { color: var(--violet) }
+.group > .ghead p { color: var(--muted); font-size: 0.95rem }
+.item { display: grid; gap: 0.45rem; padding-block: 1.1rem; border-top: 1px solid var(--line); min-width: 0 }
+.item h4 { margin: 0; font: 600 1.02rem/1.35 var(--body) }
+.item h4 a { color: var(--fg); text-decoration-color: var(--line) }
+.item h4 a:hover { text-decoration-color: var(--accent) }
+.item .meta { font-size: 0.85rem; color: var(--muted) }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem }
+.tag { font-family: var(--mono); font-size: 0.7rem; padding: 0.12rem 0.45rem; border-radius: 4px; background: var(--sunk); color: var(--muted) }
+.tag.hw, .tag.formal, .tag.open, .tag.laptop { background: var(--accent-soft); color: var(--accent) }
+.tag.vendor, .tag.closed, .tag.none, .tag.sec { background: var(--amber-soft); color: var(--amber) }
+.tag.theory { background: var(--violet-soft); color: var(--violet) }
+.item .syn { font-size: 0.97rem }
+.item .catch { font-size: 0.92rem; color: var(--muted) }
+.item .catch b { color: var(--amber); font-weight: 600 }
+.item .more { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem }
+
+.verdict { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.25rem }
+.verdict p { max-width: none }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem 2rem }
+.two > div { display: grid; gap: 0.6rem; align-content: start; min-width: 0 }
+dl.kv { display: grid; gap: 0.7rem; margin: 0 }
+dl.kv dt { font-weight: 600; font-size: 0.95rem }
+dl.kv dd { margin: 0; color: var(--muted); font-size: 0.92rem }
+ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; color: var(--muted); font-size: 0.92rem }
+
+.arch { display: grid; gap: 0.5rem }
+.layer { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem 0.9rem }
+.layer.ref { border-color: var(--accent) }
+.layer .ln { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 0.2rem }
+.layer.ref .ln { color: var(--accent) }
+.layer .li { display: flex; flex-wrap: wrap; gap: 0.35rem }
+.layer .li span { font-size: 0.85rem; background: var(--sunk); padding: 0.2rem 0.55rem; border-radius: 4px }
+.flow { text-align: center; font-family: var(--mono); font-size: 0.75rem; color: var(--muted) }
+
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 560px }
+th, td { text-align: left; padding: 0.55rem 0.75rem 0.55rem 0; border-top: 1px solid var(--line); vertical-align: top }
+th { font-weight: 600; font-size: 0.8rem; color: var(--muted); border-top: 0 }
+td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap }
+pre { margin: 0; font-family: var(--mono); font-size: 0.8rem; line-height: 1.55; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.9rem 1rem; overflow-x: auto }
+
+.exp { display: grid; gap: 0.6rem; padding-block: 1.25rem; border-top: 1px solid var(--line); min-width: 0 }
+.exp .xh { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: baseline }
+.exp .xid { font-family: var(--mono); font-size: 0.85rem; color: var(--accent) }
+.exp h4 { margin: 0; font: 600 1.05rem/1.3 var(--display) }
+.exp dl { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.35rem 0.75rem; margin: 0; font-size: 0.93rem }
+.exp dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 0.25rem }
+.exp dd { margin: 0; max-width: 68ch }
+.badge { font-family: var(--mono); font-size: 0.7rem; padding: 0.12rem 0.45rem; border-radius: 4px }
+.badge.first { background: var(--accent-soft); color: var(--accent) }
+.badge.stretch { background: var(--sunk); color: var(--muted) }
+
+.art { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.2rem 1rem; padding-block: 1rem; border-top: 1px solid var(--line) }
+.art .n { font-family: var(--mono); color: var(--muted); padding-top: 0.15rem }
+.art p { color: var(--muted); font-size: 0.95rem }
+.art .from { font-family: var(--mono); font-size: 0.78rem; color: var(--fg); margin-top: 0.3rem }
+
+footer { padding-block: 2rem 4rem; color: var(--muted); font-size: 0.88rem; display: grid; gap: 0.75rem }
+footer ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem }
+
+@media (max-width: 560px) {
+  .exp dl { grid-template-columns: 1fr } .exp dt { padding-top: 0.4rem }
+  .layer { grid-template-columns: 1fr; gap: 0.4rem }
+  .thread { grid-template-columns: 2.4rem 1fr }
+}
+</style>
+
+<header class="top"><div class="wrap" style="display:grid;gap:1rem">
+  <div class="eyebrow">Field map · as of <span id="asof"></span></div>
+  <h1>Where AI and quantum computing actually meet</h1>
+  <p class="lede">A survey of 2025 and 2026 research in both directions, a workbench design that fits one person's machines and subscriptions, fourteen starter experiments and seven articles to write.</p>
+</div></header>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#findings">Findings</a><a href="#threads">Threads</a><a href="#research">Research</a><a href="#workbench">Workbench</a><a href="#experiments">Experiments</a><a href="#articles">Articles</a><a href="#sources">Caveats</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="findings">
+    <div class="head"><h2>Four findings</h2></div>
+    <div class="findings" id="findings-list"></div>
+  </section>
+
+  <section id="threads">
+    <div class="head"><h2>Five threads worth pulling</h2>
+      <p>Each is significant in the current literature and small enough for one person. The codes point to the experiments further down.</p></div>
+    <div class="threads" id="threads-list"></div>
+  </section>
+
+  <section id="research">
+    <div class="head"><h2>The research, in plain language</h2>
+      <p>Each entry gives what was shown and then the catch. Tags say what kind of evidence it is, whether code or data is public, and where you could rerun it.</p></div>
+    <div class="filters" id="filters"></div>
+    <div id="research-list"></div>
+  </section>
+
+  <section id="workbench">
+    <div class="head"><h2>One workbench</h2></div>
+    <div class="verdict"><p id="verdict"></p></div>
+    <div class="arch" id="arch" aria-label="Workbench architecture, top to bottom"></div>
+    <div class="two">
+      <div><h3>Core environment</h3><dl class="kv" id="core"></dl></div>
+      <div><h3>Agents and tools</h3><dl class="kv" id="agents"></dl>
+           <h3 style="margin-top:1rem">GPU environment</h3><dl class="kv" id="gpu"></dl></div>
+    </div>
+    <div class="two">
+      <div><h3>Kept out of the core</h3><ul class="plain" id="avoid"></ul></div>
+      <div><h3>House rules</h3><ul class="plain" id="rules"></ul></div>
+    </div>
+    <div><h3 style="margin-bottom:0.75rem">What each machine is for</h3>
+      <div class="scroll"><table><thead><tr><th>Where</th><th>Good for</th><th>Cost</th></tr></thead><tbody id="compute"></tbody></table></div>
+      <p id="ultra" style="margin-top:0.9rem;color:var(--muted);font-size:0.92rem"></p></div>
+    <div><h3 style="margin-bottom:0.75rem">Repository layout</h3><pre id="tree"></pre></div>
+  </section>
+
+  <section id="experiments">
+    <div class="head"><h2>Starter experiments</h2><p id="order"></p></div>
+    <div id="exp-list"></div>
+  </section>
+
+  <section id="articles">
+    <div class="head"><h2>Articles to write</h2>
+      <p>The first two lay the foundation. The rest each ride on an experiment, so every article ships with code a reader can run.</p></div>
+    <div id="art-list"></div>
+  </section>
+
+  <footer id="sources"><h3 style="color:var(--fg)">Caveats on this map</h3><ul id="caveats"></ul></footer>
+</main>
+
+<script>
+/*__DATA__*/
+(function () {
+  var $ = function (id) { return document.getElementById(id) };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
+  var link = function (text, url) { var a = el("a", null, text); a.href = url; a.target = "_blank"; a.rel = "noopener"; return a };
+  var EV = { hw: "real hardware", sim: "simulation", formal: "machine-checked proof", theory: "theory", vendor: "vendor claim" };
+  var OPEN = { open: "open code or data", partial: "partly open", closed: "nothing released" };
+  var REACH = { laptop: "rerun on a laptop", colab: "rerun on Colab", none: "out of reach" };
+
+  $("asof").textContent = DATA.asOf;
+
+  DATA.summary.forEach(function (s) {
+    var d = el("div"); d.appendChild(el("h3", null, s.h)); d.appendChild(el("p", null, s.p)); $("findings-list").appendChild(d);
+  });
+
+  DATA.threads.forEach(function (t) {
+    var d = el("div", "thread");
+    d.appendChild(el("div", "ket", "|" + t.n + "⟩"));
+    var b = el("div"); b.appendChild(el("h3", null, t.h)); b.appendChild(el("p", null, t.p)); b.appendChild(el("div", "ex", "Experiments " + t.ex));
+    d.appendChild(b); $("threads-list").appendChild(d);
+  });
+
+  // Research with filters
+  var state = { dir: "all", reach: "all", open: "all" };
+  var sets = [
+    ["dir", "Direction", [["all", "Both"], ["ai4q", "AI for quantum"], ["q4ai", "Quantum for AI"]]],
+    ["reach", "Rerun on", [["all", "Any"], ["laptop", "Laptop"], ["colab", "Colab"]]],
+    ["open", "Code", [["all", "Any"], ["open", "Open only"]]]
+  ];
+  var countEl = el("span", "count");
+  sets.forEach(function (s) {
+    var set = el("div", "set"); set.appendChild(el("span", "lab", s[1]));
+    s[2].forEach(function (o) {
+      var b = el("button", "chip", o[1]); b.type = "button"; b.id = "f-" + s[0] + "-" + o[0];
+      b.setAttribute("aria-pressed", String(state[s[0]] === o[0]));
+      b.addEventListener("click", function () { state[s[0]] = o[0]; drawResearch();
+        Array.prototype.forEach.call(set.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)) }) });
+      set.appendChild(b);
+    });
+    $("filters").appendChild(set);
+  });
+  $("filters").appendChild(countEl);
+
+  function drawResearch() {
+    var root = $("research-list"); root.textContent = ""; var shown = 0;
+    DATA.groups.forEach(function (g) {
+      if (state.dir !== "all" && g.dir !== state.dir) return;
+      var items = DATA.research.filter(function (r) {
+        return r.g === g.id && (state.reach === "all" || r.reach === state.reach) && (state.open === "all" || r.open === "open");
+      });
+      if (!items.length) return;
+      var box = el("div", "group"); var gh = el("div", "ghead");
+      gh.appendChild(el("div", "dir " + g.dir, g.dir === "ai4q" ? "AI for quantum" : "Quantum for AI"));
+      gh.appendChild(el("h3", null, g.name)); gh.appendChild(el("p", null, g.note)); box.appendChild(gh);
+      items.forEach(function (r) {
+        shown++;
+        var it = el("article", "item"); var h = el("h4"); h.appendChild(link(r.t, r.url)); it.appendChild(h);
+        it.appendChild(el("div", "meta", r.who + " · " + r.when));
+        var tg = el("div", "tags");
+        tg.appendChild(el("span", "tag " + r.ev, EV[r.ev])); tg.appendChild(el("span", "tag " + r.open, OPEN[r.open])); tg.appendChild(el("span", "tag " + r.reach, REACH[r.reach]));
+        if (r.sec) tg.appendChild(el("span", "tag sec", "read secondhand"));
+        it.appendChild(tg);
+        it.appendChild(el("p", "syn", r.syn));
+        var c = el("p", "catch"); c.appendChild(el("b", null, "The catch. ")); c.appendChild(document.createTextNode(r.catch)); it.appendChild(c);
+        if (r.more) { var m = el("div", "more"); r.more.forEach(function (x) { m.appendChild(link(x[0], x[1])) }); it.appendChild(m) }
+        box.appendChild(it);
+      });
+      root.appendChild(box);
+    });
+    countEl.textContent = shown + " of " + DATA.research.length + " entries";
+  }
+  drawResearch();
+
+  // Workbench
+  var S = DATA.stack;
+  $("verdict").textContent = S.verdict;
+  S.layers.forEach(function (L, i) {
+    if (i) $("arch").appendChild(el("div", "flow", "↓"));
+    var d = el("div", "layer" + (L.name === "Referees" ? " ref" : "")); d.appendChild(el("div", "ln", L.name));
+    var li = el("div", "li"); L.items.forEach(function (x) { li.appendChild(el("span", null, x)) }); d.appendChild(li); $("arch").appendChild(d);
+  });
+  var kv = function (id, rows) { rows.forEach(function (r) { $(id).appendChild(el("dt", null, r[0])); $(id).appendChild(el("dd", null, r[1])) }) };
+  kv("core", S.core); kv("agents", S.agents); kv("gpu", S.gpu);
+  S.avoid.forEach(function (x) { $("avoid").appendChild(el("li", null, x)) });
+  S.rules.forEach(function (x) { $("rules").appendChild(el("li", null, x)) });
+  S.compute.forEach(function (r) { var tr = el("tr"); r.forEach(function (c) { tr.appendChild(el("td", null, c)) }); $("compute").appendChild(tr) });
+  $("ultra").textContent = S.ultraNote;
+  $("tree").textContent = S.tree.join("\n");
+
+  // Experiments
+  $("order").textContent = DATA.order;
+  DATA.experiments.forEach(function (x) {
+    var d = el("article", "exp"); var h = el("div", "xh");
+    h.appendChild(el("span", "xid", x.id)); h.appendChild(el("h4", null, x.t));
+    if (x.first) h.appendChild(el("span", "badge first", "start here"));
+    if (x.stretch) h.appendChild(el("span", "badge stretch", "stretch"));
+    h.appendChild(el("span", "badge stretch", "thread " + x.thread));
+    d.appendChild(h);
+    var dl = el("dl");
+    [["Goal", x.goal], ["Stack", x.stack], ["Compute", x.compute], ["Publishes", x.pub]].forEach(function (r) { dl.appendChild(el("dt", null, r[0])); dl.appendChild(el("dd", null, r[1])) });
+    d.appendChild(dl); $("exp-list").appendChild(d);
+  });
+
+  DATA.articles.forEach(function (a) {
+    var d = el("div", "art"); d.appendChild(el("div", "n", String(a.n).padStart(2, "0")));
+    var b = el("div"); b.appendChild(el("h3", null, a.t)); b.appendChild(el("p", null, a.p)); b.appendChild(el("div", "from", "Draws on: " + a.from));
+    d.appendChild(b); $("art-list").appendChild(d);
+  });
+
+  DATA.caveats.forEach(function (c) { $("caveats").appendChild(el("li", null, c)) });
+})();
+</script>

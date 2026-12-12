@@ -1,0 +1,115 @@
+{
+ "config": {
+  "distance": 5,
+  "rounds": 5,
+  "p": 0.003,
+  "basis": "z",
+  "train_shots": 10000000,
+  "test_shots": 2000000,
+  "epochs": 4,
+  "batch": 4096,
+  "lr": 0.002,
+  "width": 32,
+  "seeds": [
+   0
+  ],
+  "control_seeds": [
+   0
+  ],
+  "pos_weight": 0.0,
+  "device": "cpu",
+  "base": "correlated",
+  "label": "cpu",
+  "noise": "SI1000",
+  "grid": [
+   6,
+   6,
+   6
+  ],
+  "detectors": 120,
+  "parameters": 486033
+ },
+ "baselines": {
+  "matching": {
+   "error_rate": 0.006005,
+   "wilson95": [
+    0.005898869368891152,
+    0.006113028358655692
+   ],
+   "per_round": 0.001206811532515173
+  },
+  "correlated_matching": {
+   "error_rate": 0.0052245,
+   "wilson95": [
+    0.005125532023246766,
+    0.005325368702663119
+   ],
+   "per_round": 0.0010492948460353868
+  }
+ },
+ "baseline_pair": {
+  "only_a_wrong": 2135,
+  "only_b_wrong": 3696,
+  "p_value": 7.075590391639995e-94,
+  "a_rate": 0.0052245,
+  "b_rate": 0.006005
+ },
+ "pos_weight": 13.973427243851445,
+ "validation_shots": 500000,
+ "runs": [
+  {
+   "kind": "model",
+   "seed": 0,
+   "error_rate": 0.0052245,
+   "wilson95": [
+    0.005125532023246766,
+    0.005325368702663119
+   ],
+   "flip_fraction": 0.0,
+   "threshold": 1000000000.0,
+   "train_seconds": 4007.7,
+   "vs_matching": {
+    "only_a_wrong": 2135,
+    "only_b_wrong": 3696,
+    "p_value": 7.075590391639995e-94,
+    "a_rate": 0.0052245,
+    "b_rate": 0.006005
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 0,
+    "only_b_wrong": 0,
+    "p_value": 1.0,
+    "a_rate": 0.0052245,
+    "b_rate": 0.0052245
+   }
+  },
+  {
+   "kind": "shuffled_control",
+   "seed": 0,
+   "error_rate": 0.0052245,
+   "wilson95": [
+    0.005125532023246766,
+    0.005325368702663119
+   ],
+   "flip_fraction": 0.0,
+   "threshold": 1000000000.0,
+   "train_seconds": 4023.7,
+   "vs_matching": {
+    "only_a_wrong": 2135,
+    "only_b_wrong": 3696,
+    "p_value": 7.075590391639995e-94,
+    "a_rate": 0.0052245,
+    "b_rate": 0.006005
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 0,
+    "only_b_wrong": 0,
+    "p_value": 1.0,
+    "a_rate": 0.0052245,
+    "b_rate": 0.0052245
+   }
+  }
+ ],
+ "wall_seconds": 8085.5,
+ "torch": "2.13.0+rocm7.1"
+}

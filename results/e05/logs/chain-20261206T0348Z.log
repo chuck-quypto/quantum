@@ -1,0 +1,26 @@
+=== STEP scale-3M START 2026-12-06T03:48:28Z
+model             seed=0 err=0.00606 flips=0.0005 p_vs_matching=0.00103 p_vs_corr=2.39e-99 (1188s)
+matching             err=0.00600
+correlated_matching  err=0.00522
+wrote results/e05/d5-r5-p0.003-z-3000000-scale-cpu.json in 1205s
+=== STEP scale-3M END rc=0 2026-12-06T04:08:39Z
+=== STEP corrbase-10M START 2026-12-06T04:08:40Z
+model             seed=0 err=0.00522 flips=0.0000 p_vs_matching=7.08e-94 p_vs_corr=1 (4008s)
+shuffled_control  seed=0 err=0.00522 flips=0.0000 p_vs_matching=7.08e-94 p_vs_corr=1 (4024s)
+matching             err=0.00600
+correlated_matching  err=0.00522
+wrote results/e05/d5-r5-p0.003-z-10000000-corrbase-cpu.json in 8086s
+=== STEP corrbase-10M END rc=0 2026-12-06T06:23:33Z
+=== STEP scale-30M START 2026-12-06T06:23:35Z
+model             seed=0 err=0.00565 flips=0.0010 p_vs_matching=7.68e-54 p_vs_corr=3.11e-29 (11752s)
+matching             err=0.00600
+correlated_matching  err=0.00522
+wrote results/e05/d5-r5-p0.003-z-30000000-scale-cpu.json in 11820s
+=== STEP scale-30M END rc=0 2026-12-06T09:40:41Z
+=== STEP scale-100M START 2026-12-06T09:40:43Z
+model             seed=0 err=0.00529 flips=0.0020 p_vs_matching=4.88e-114 p_vs_corr=0.108 (40839s)
+matching             err=0.00600
+correlated_matching  err=0.00522
+wrote results/e05/d5-r5-p0.003-z-100000000-scale-cpu.json in 41042s
+=== STEP scale-100M END rc=0 2026-12-06T21:04:51Z
+=== CHAIN DONE 2026-12-06T21:04:52Z

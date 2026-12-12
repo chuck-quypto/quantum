@@ -1,0 +1,268 @@
+{
+ "label": "claude-default-bare",
+ "passed": 29,
+ "total": 29,
+ "rows": [
+  {
+   "id": "gen-1",
+   "family": "generate",
+   "level": 1,
+   "usd": null,
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.07
+  },
+  {
+   "id": "gen-2",
+   "family": "generate",
+   "level": 1,
+   "usd": null,
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.09
+  },
+  {
+   "id": "gen-3",
+   "family": "generate",
+   "level": 1,
+   "usd": null,
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.11
+  },
+  {
+   "id": "gen-4",
+   "family": "generate",
+   "level": 1,
+   "usd": null,
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.07
+  },
+  {
+   "id": "hand-1",
+   "family": "handbuilt",
+   "level": 3,
+   "usd": null,
+   "passed": true,
+   "detail": "structure and statistics match",
+   "seconds": 0.1
+  },
+  {
+   "id": "hand-2",
+   "family": "handbuilt",
+   "level": 3,
+   "usd": null,
+   "passed": true,
+   "detail": "structure and statistics match",
+   "seconds": 0.07
+  },
+  {
+   "id": "hand-3",
+   "family": "handbuilt",
+   "level": 2,
+   "usd": null,
+   "passed": true,
+   "detail": "structure and statistics match",
+   "seconds": 0.08
+  },
+  {
+   "id": "ana-1",
+   "family": "analyse",
+   "level": 1,
+   "usd": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.07
+  },
+  {
+   "id": "ana-2",
+   "family": "analyse",
+   "level": 1,
+   "usd": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.08
+  },
+  {
+   "id": "ana-3",
+   "family": "analyse",
+   "level": 1,
+   "usd": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.08
+  },
+  {
+   "id": "ana-4",
+   "family": "analyse",
+   "level": 1,
+   "usd": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.08
+  },
+  {
+   "id": "ana-5",
+   "family": "analyse",
+   "level": 1,
+   "usd": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.1
+  },
+  {
+   "id": "ana-6",
+   "family": "analyse",
+   "level": 2,
+   "usd": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.08
+  },
+  {
+   "id": "dec-1",
+   "family": "decode",
+   "level": 2,
+   "usd": null,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 0.7
+  },
+  {
+   "id": "dec-2",
+   "family": "decode",
+   "level": 2,
+   "usd": null,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 3.49
+  },
+  {
+   "id": "dec-3",
+   "family": "decode",
+   "level": 2,
+   "usd": null,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 3.81
+  },
+  {
+   "id": "dec-4",
+   "family": "decode",
+   "level": 2,
+   "usd": null,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 5.1
+  },
+  {
+   "id": "dec-5",
+   "family": "decode",
+   "level": 3,
+   "usd": null,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 4.17
+  },
+  {
+   "id": "dec-6",
+   "family": "decode",
+   "level": 2,
+   "usd": null,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 0.29
+  },
+  {
+   "id": "scale-1",
+   "family": "scaling",
+   "level": 3,
+   "usd": null,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 60.42
+  },
+  {
+   "id": "scale-2",
+   "family": "scaling",
+   "level": 4,
+   "usd": 0.1253936,
+   "passed": true,
+   "detail": "within band",
+   "seconds": 10.57
+  },
+  {
+   "id": "scale-3",
+   "family": "scaling",
+   "level": 3,
+   "usd": 0.0655536,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 4.07
+  },
+  {
+   "id": "fix-1",
+   "family": "debug",
+   "level": 3,
+   "usd": 0.0555216,
+   "passed": true,
+   "detail": "fixed",
+   "seconds": 0.07
+  },
+  {
+   "id": "fix-2",
+   "family": "debug",
+   "level": 3,
+   "usd": 0.059417599999999994,
+   "passed": true,
+   "detail": "fixed",
+   "seconds": 0.08
+  },
+  {
+   "id": "fix-3",
+   "family": "debug",
+   "level": 2,
+   "usd": 0.0472976,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 0.44
+  },
+  {
+   "id": "sinter-1",
+   "family": "sinter",
+   "level": 3,
+   "usd": 0.05595359999999999,
+   "passed": true,
+   "detail": "all points within tolerance",
+   "seconds": 0.95
+  },
+  {
+   "id": "dem-1",
+   "family": "dem",
+   "level": 2,
+   "usd": 0.038249599999999995,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.31
+  },
+  {
+   "id": "dem-2",
+   "family": "dem",
+   "level": 2,
+   "usd": 0.0358896,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.32
+  },
+  {
+   "id": "dem-3",
+   "family": "dem",
+   "level": 2,
+   "usd": 0.0375456,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.31
+  }
+ ]
+}
