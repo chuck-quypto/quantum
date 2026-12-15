@@ -80,7 +80,7 @@ It would be tempting here to widen the CNN, train for another 50 GPU hours, and 
 
 At distance 7 (2 million held-out shots), Tesseract again leads: 0.134% against 0.180% for correlated matching, 25% fewer errors. Belief matching does not help there (0.180%, `p = 0.76`), and five times as many belief-propagation iterations do not change that (on 300,000 shots: 526 errors at 20 iterations, 529 at 100, 522 for correlated matching). Why it helps at distance 5 and not at 7 is not explained.
 
-The network itself barely learns at distance 7. Trained on 30 million shots, it changes matching's answer on 0.01% of shots and scores 0.242% against plain matching's 0.244% (1% better, `p = 0.014`), far behind correlated matching's 0.180%. Positive examples are rarer at distance 7 (matching is wrong on 0.24% of shots, against 0.60% at distance 5) and the input is larger, so the distance-5 scaling curve suggests it needs many more shots.
+The network itself barely learns at distance 7. Trained on 30 million shots, it changes matching's answer on 0.01% of shots and scores 0.242% against plain matching's 0.244% (1% better, `p = 0.014`), far behind correlated matching's 0.180%. Doubling to 60 million shots moves it only to 0.241% (1.4% better than plain matching, `p = 6e-7`), still far behind. Positive examples are rarer at distance 7 (matching is wrong on 0.24% of shots, against 0.60% at distance 5) and the input is larger, so the distance-5 scaling curve suggests it needs many more shots.
 
 ## Using the slow decoder only where it matters
 
