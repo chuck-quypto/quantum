@@ -1,12 +1,32 @@
-Traceback (most recent call last):
-  File "/home/chuck/quantum/experiments/e05-honest-small-decoder/triage.py", line 304, in <module>
-    main()
-  File "/home/chuck/quantum/experiments/e05-honest-small-decoder/triage.py", line 200, in main
-    split = load_willow_folder(args.willow)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/chuck/quantum/experiments/e06-willow-finetune/willow_data.py", line 41, in load_willow_folder
-    stim_path = _find_first(folder, ("circuit_noisy_si1000.stim", "circuit_noisy.stim", "*noisy*.stim", "*.stim"))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/chuck/quantum/experiments/e06-willow-finetune/willow_data.py", line 29, in _find_first
-    raise FileNotFoundError(f"None of {patterns} found in {folder}")
-FileNotFoundError: None of ('circuit_noisy_si1000.stim', 'circuit_noisy.stim', '*noisy*.stim', '*.stim') found in .
+triage-willow-r10: 10000 shots, 480 detectors
+
+base=matching err=0.46490 tesseract=0.46500 differ=0.0325
+fraction      disagree   corr_weight  plain_weight      n_events        random        oracle
+  0.0000       0.46490       0.46490       0.46490       0.46490       0.46490       0.46490
+  0.0005       0.46500       0.46500       0.46490       0.46490       0.46500       0.46460
+  0.0010       0.46530       0.46490       0.46500       0.46490       0.46500       0.46430
+  0.0020       0.46510       0.46470       0.46480       0.46480       0.46500       0.46450
+  0.0050       0.46470       0.46510       0.46470       0.46490       0.46500       0.46450
+  0.0100       0.46490       0.46520       0.46500       0.46500       0.46490       0.46550
+  0.0200       0.46470       0.46440       0.46530       0.46480       0.46540       0.46510
+  0.0500       0.46400       0.46380       0.46440       0.46510       0.46530       0.46500
+  0.1000       0.46440       0.46490       0.46460       0.46450       0.46530       0.46500
+  0.2000       0.46460       0.46470       0.46460       0.46410       0.46540       0.46500
+  0.5000       0.46500       0.46450       0.46440       0.46420       0.46570       0.46500
+  1.0000       0.46500       0.46500       0.46500       0.46500       0.46500       0.46500
+
+base=correlated_matching err=0.46530 tesseract=0.46500 differ=0.0177
+fraction      disagree   corr_weight  plain_weight      n_events        random        oracle
+  0.0000       0.46530       0.46530       0.46530       0.46530       0.46530       0.46530
+  0.0005       0.46530       0.46520       0.46520       0.46530       0.46530       0.46520
+  0.0010       0.46530       0.46520       0.46520       0.46530       0.46530       0.46510
+  0.0020       0.46530       0.46500       0.46520       0.46530       0.46530       0.46530
+  0.0050       0.46490       0.46500       0.46500       0.46540       0.46530       0.46550
+  0.0100       0.46470       0.46480       0.46510       0.46550       0.46530       0.46510
+  0.0200       0.46490       0.46450       0.46520       0.46540       0.46540       0.46500
+  0.0500       0.46400       0.46380       0.46400       0.46530       0.46520       0.46500
+  0.1000       0.46440       0.46460       0.46420       0.46540       0.46540       0.46500
+  0.2000       0.46460       0.46450       0.46470       0.46520       0.46500       0.46500
+  0.5000       0.46500       0.46490       0.46440       0.46540       0.46490       0.46500
+  1.0000       0.46500       0.46500       0.46500       0.46500       0.46500       0.46500
+wrote results/e05/triage-willow-r10.json in 0s
