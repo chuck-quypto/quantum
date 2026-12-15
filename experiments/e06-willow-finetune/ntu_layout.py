@@ -84,6 +84,7 @@ def detector_positions(circuit: stim.Circuit) -> dict[int, tuple[float, float, f
     flat = circuit.flattened()
     qcoords: dict[int, tuple[float, float]] = {}
     meas_qubit: list[int] = []
+    last_meas: list[int] = []
     det_recs: list[list[int]] = []
     det_t: list[float] = []
     for inst in flat:
@@ -93,19 +94,20 @@ def detector_positions(circuit: stim.Circuit) -> dict[int, tuple[float, float, f
             for t in inst.targets_copy():
                 qcoords[t.value] = (a[0], a[1])
         elif name in ("M", "MZ", "MX", "MY", "MR", "MRZ", "MRX", "MRY"):
-            meas_qubit.extend(t.value for t in inst.targets_copy() if t.is_qubit_target)
+            last_meas = [t.value for t in inst.targets_copy() if t.is_qubit_target]
+            meas_qubit.extend(last_meas)
         elif name == "DETECTOR":
             n = len(meas_qubit)
             det_recs.append([n + t.value for t in inst.targets_copy() if t.is_measurement_record_target])
             det_t.append(inst.gate_args_copy()[2])
         elif name.startswith("MPP") or name in ("MXX", "MYY", "MZZ", "HERALDED_ERASE", "HERALDED_PAULI_CHANNEL_1"):
             raise ValueError(f"unsupported measurement instruction {name}")
-    counts = np.bincount(np.array(meas_qubit), minlength=max(meas_qubit) + 1)
+    data = set(last_meas)
     out = {}
     for i, (recs, t) in enumerate(zip(det_recs, det_t)):
-        anc = {meas_qubit[r] for r in recs if counts[meas_qubit[r]] > 1}
+        anc = {meas_qubit[r] for r in recs if meas_qubit[r] not in data}
         if len(anc) != 1:
-            raise ValueError(f"detector {i} reads {len(anc)} repeatedly-measured qubits, expected 1")
+            raise ValueError(f"detector {i} reads {len(anc)} measure qubits, expected 1")
         q = anc.pop()
         out[i] = (*qcoords[q], t)
     return out
