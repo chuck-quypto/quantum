@@ -13,3 +13,4 @@
 2026-12-15T09:12:50Z queue finished
 2026-12-15T09:13:26Z start d7_60m: --distance 7 --train-shots 60000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed --seeds 0 --control-seeds --save-models --label w5
 2026-12-15T11:43:37Z end d7_60m rc=0 after 150 min
+2026-12-15T11:43:40Z queue finished
