@@ -125,3 +125,60 @@ def layout_aware_fidelity(
         f = abs(Statevector(expected).inner(Statevector(actual))) ** 2
         worst = min(worst, float(f))
     return worst
+
+
+def _embed(vec: np.ndarray, pos: list[int], k: int) -> np.ndarray:
+    """Place an n-qubit statevector on positions ``pos`` of a k-qubit register, |0> elsewhere."""
+    out = np.zeros(2**k, dtype=complex)
+    for b in range(len(vec)):
+        j = 0
+        for i, p in enumerate(pos):
+            if (b >> i) & 1:
+                j |= 1 << p
+        out[j] = vec[b]
+    return out
+
+
+def relabelled_equivalence(
+    original: QuantumCircuit, compiled: QuantumCircuit, seed: int = 0, max_active: int = 8
+) -> dict | None:
+    """Search for ANY initial and final placement under which ``compiled`` computes ``original``.
+
+    Ignores the layout the compiler reported. Returns ``{"initial": [...], "final": [...]}`` in
+    physical qubit indices if one is found (so the gates are a correct compilation and the gate
+    counts are meaningful, even if the reported layout is wrong), else None. Exhaustive over
+    ordered placements of the active qubits, so only for small circuits.
+    """
+    from itertools import permutations
+
+    from qiskit.quantum_info import Operator
+
+    n = original.num_qubits
+    body = [(inst.operation, [compiled.find_bit(q).index for q in inst.qubits])
+            for inst in compiled.data if inst.operation.name not in NON_GATES]
+    act = sorted({q for _, qs in body for q in qs})
+    act += [q for q in range(compiled.num_qubits) if q not in act][: max(0, n - len(act))]
+    k = len(act)
+    if k > max_active:
+        raise ValueError(f"{k} active qubits, more than {max_active}")
+    idx = {p: i for i, p in enumerate(act)}
+    red = QuantumCircuit(k)
+    for op, qs in body:
+        red.append(op, [idx[q] for q in qs])
+    u = Operator(red).data
+    v = Operator(original.remove_final_measurements(inplace=False)).data
+    psi = random_statevector(2**n, seed=seed).data
+    phi = v @ psi
+    for ini in permutations(range(k), n):
+        s = u @ _embed(psi, list(ini), k)
+        support = 0
+        for b in np.nonzero(np.abs(s) ** 2 > 1e-9)[0]:
+            support |= int(b)
+        cand = [j for j in range(k) if (support >> j) & 1]
+        if len(cand) > n:
+            continue
+        cand += [j for j in range(k) if j not in cand][: n - len(cand)]
+        for fin in permutations(cand):
+            if abs(np.vdot(_embed(phi, list(fin), k), s)) ** 2 > 1 - 1e-6:
+                return {"initial": [act[i] for i in ini], "final": [act[i] for i in fin]}
+    return None

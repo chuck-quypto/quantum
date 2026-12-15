@@ -183,7 +183,11 @@ def compile_all(arms: Arms, suite, check_equivalence: bool):
                     m["equivalence_skipped"] = str(e)
                 m["equivalence_fidelity"] = fid
                 if fid is not None and fid < 1 - 1e-6:
-                    failures.append((family, n, seed, name, "not equivalent", fid))
+                    # Is it a wrong circuit, or right gates with a wrong reported layout?
+                    found = referee.relabelled_equivalence(qc, out, seed=seed)
+                    m["equivalent_under_other_layout"] = found
+                    kind = "layout metadata wrong (gates correct)" if found else "not equivalent"
+                    failures.append((family, n, seed, name, kind, fid))
             rec["methods"][name] = m
         rows.append(rec)
         line = " | ".join(

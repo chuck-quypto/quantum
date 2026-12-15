@@ -589,7 +589,7 @@ Thread E · stretch
 5. **If you can train it, can you simulate it?.** Quantum machine learning for people who know machine learning. Barren plateaus, dequantization, the claims that fell and the narrow ones still standing, with a replication readers can run. Draws on: E8, E9, E10.
 6. **Fine-tuning a small decoder on real Google Willow data.** Classical and neural decoders on Google's public Willow hardware shots, and what it takes to give a neural decoder a fair attempt. Draws on: E6.
 7. **Do quantum coding benchmarks measure anything?.** Saturated scores, a benchmark that never ran its tests, models that cannot be told apart statistically, and our own measurement of whether MCP servers and skills help. Draws on: E3, E4.
-8. **Does IBM's local AI transpiler beat Qiskit?.** A gate-count, depth and compile-time comparison. The first version was withdrawn because the metric counted untranslated gates; it will be rewritten from a corrected benchmark. Draws on: E12.
+8. **Does IBM's local AI transpiler beat Qiskit?.** A gate-count, depth and compile-time comparison. The first version was withdrawn because the metric counted untranslated gates; rewritten 15 December from the corrected benchmark (gate count a tie, depth about 13% lower, about 14 times slower). Draws on: E12.
 9. **Ten free minutes on a quantum computer.** What real hardware teaches that simulators do not, how to spend a tiny budget well, and what happened when an agent was given a target and a time limit. Draws on: E9, E11.
 
 ## Caveats on this map

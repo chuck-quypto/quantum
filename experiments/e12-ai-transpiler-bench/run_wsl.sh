@@ -7,6 +7,7 @@ cd ~/quantum
 git fetch origin "$BR"
 if [ ! -d ~/e12v2 ]; then git worktree add --detach ~/e12v2 FETCH_HEAD; fi
 cd ~/e12v2
+git fetch origin "$BR"  # FETCH_HEAD is per worktree
 git checkout --detach FETCH_HEAD
 PY=~/quantum/.venv/bin/python
 $PY -c "import qiskit_ibm_transpiler, qiskit; print('transpiler', qiskit_ibm_transpiler.__version__, 'qiskit', qiskit.__version__)"
