@@ -1,0 +1,327 @@
+{
+ "backend": "ibm_fez",
+ "job_id": "dcgbrglq9bcs73a904l0",
+ "qpu_seconds": 48.0,
+ "hardware": {
+  "4": {
+   "exact": {
+    "mean": 0.127021,
+    "var": 0.02427315
+   },
+   "per_repeat": [
+    {
+     "mean": 0.111154,
+     "var": 0.01679625,
+     "var_debiased": 0.01671617,
+     "shot_noise_var": 8.008e-05,
+     "var_ci95_shot": [
+      0.01563906,
+      0.01823308
+     ],
+     "var_ci95_shot_and_pairs": [
+      0.00328806,
+      0.03509567
+     ]
+    },
+    {
+     "mean": 0.114711,
+     "var": 0.01683613,
+     "var_debiased": 0.0167534,
+     "shot_noise_var": 8.273e-05,
+     "var_ci95_shot": [
+      0.01563486,
+      0.01826594
+     ],
+     "var_ci95_shot_and_pairs": [
+      0.00303054,
+      0.03563486
+     ]
+    }
+   ],
+   "pooled": {
+    "mean": 0.112932,
+    "var": 0.01676947,
+    "var_debiased": 0.01672875,
+    "shot_noise_var": 4.073e-05,
+    "var_ci95_shot": [
+     0.01590648,
+     0.01776946
+    ],
+    "var_ci95_shot_and_pairs": [
+     0.00306458,
+     0.0341272
+    ]
+   },
+   "mae_vs_exact": 0.01966,
+   "repeat_to_repeat_mae": 0.01039,
+   "corr_with_exact": 0.996
+  },
+  "6": {
+   "exact": {
+    "mean": 0.031927,
+    "var": 0.00388888
+   },
+   "per_repeat": [
+    {
+     "mean": 0.027762,
+     "var": 0.00195683,
+     "var_debiased": 0.00193238,
+     "shot_noise_var": 2.445e-05,
+     "var_ci95_shot": [
+      0.00163455,
+      0.0023437
+     ],
+     "var_ci95_shot_and_pairs": [
+      0.00017915,
+      0.00482079
+     ]
+    },
+    {
+     "mean": 0.028564,
+     "var": 0.00201277,
+     "var_debiased": 0.00198764,
+     "shot_noise_var": 2.513e-05,
+     "var_ci95_shot": [
+      0.0016729,
+      0.00242203
+     ],
+     "var_ci95_shot_and_pairs": [
+      0.00021699,
+      0.00490832
+     ]
+    }
+   ],
+   "pooled": {
+    "mean": 0.028163,
+    "var": 0.00196937,
+    "var_debiased": 0.00195697,
+    "shot_noise_var": 1.24e-05,
+    "var_ci95_shot": [
+     0.00172841,
+     0.00226132
+    ],
+    "var_ci95_shot_and_pairs": [
+     0.00018802,
+     0.00479921
+    ]
+   },
+   "mae_vs_exact": 0.00847,
+   "repeat_to_repeat_mae": 0.00513,
+   "corr_with_exact": 0.9912
+  },
+  "8": {
+   "exact": {
+    "mean": 0.007147,
+    "var": 9.703e-05
+   },
+   "per_repeat": [
+    {
+     "mean": 0.004918,
+     "var": 4.69e-05,
+     "var_debiased": 4.217e-05,
+     "shot_noise_var": 4.73e-06,
+     "var_ci95_shot": [
+      3.109e-05,
+      7.741e-05
+     ],
+     "var_ci95_shot_and_pairs": [
+      9.12e-06,
+      0.00012147
+     ]
+    },
+    {
+     "mean": 0.005511,
+     "var": 3.748e-05,
+     "var_debiased": 3.217e-05,
+     "shot_noise_var": 5.32e-06,
+     "var_ci95_shot": [
+      2.715e-05,
+      6.276e-05
+     ],
+     "var_ci95_shot_and_pairs": [
+      1.374e-05,
+      8.034e-05
+     ]
+    }
+   ],
+   "pooled": {
+    "mean": 0.005214,
+    "var": 3.866e-05,
+    "var_debiased": 3.614e-05,
+    "shot_noise_var": 2.51e-06,
+    "var_ci95_shot": [
+     2.887e-05,
+     5.564e-05
+    ],
+    "var_ci95_shot_and_pairs": [
+     9.47e-06,
+     8.093e-05
+    ]
+   },
+   "mae_vs_exact": 0.00316,
+   "repeat_to_repeat_mae": 0.00227,
+   "corr_with_exact": 0.9206
+  }
+ },
+ "noisy_sim_at_submission": {
+  "4": {
+   "exact": {
+    "mean": 0.127021,
+    "var": 0.02427315
+   },
+   "per_repeat": [
+    {
+     "mean": 0.119908,
+     "var": 0.0198139,
+     "var_debiased": 0.0197302,
+     "shot_noise_var": 8.371e-05,
+     "var_ci95_shot": [
+      0.0185254,
+      0.02132856
+     ],
+     "var_ci95_shot_and_pairs": [
+      0.00365749,
+      0.0411732
+     ]
+    },
+    {
+     "mean": 0.120571,
+     "var": 0.01965478,
+     "var_debiased": 0.01957043,
+     "shot_noise_var": 8.435e-05,
+     "var_ci95_shot": [
+      0.01833486,
+      0.02117246
+     ],
+     "var_ci95_shot_and_pairs": [
+      0.00351745,
+      0.04030477
+     ]
+    }
+   ],
+   "pooled": {
+    "mean": 0.120239,
+    "var": 0.01971411,
+    "var_debiased": 0.01967209,
+    "shot_noise_var": 4.203e-05,
+    "var_ci95_shot": [
+     0.01877022,
+     0.02071986
+    ],
+    "var_ci95_shot_and_pairs": [
+     0.00382567,
+     0.03970306
+    ]
+   },
+   "mae_vs_exact": 0.01089,
+   "repeat_to_repeat_mae": 0.00729,
+   "corr_with_exact": 0.9993
+  },
+  "6": {
+   "exact": {
+    "mean": 0.031927,
+    "var": 0.00388888
+   },
+   "per_repeat": [
+    {
+     "mean": 0.028704,
+     "var": 0.00267167,
+     "var_debiased": 0.00264706,
+     "shot_noise_var": 2.462e-05,
+     "var_ci95_shot": [
+      0.00223885,
+      0.00319496
+     ],
+     "var_ci95_shot_and_pairs": [
+      0.00024535,
+      0.00711854
+     ]
+    },
+    {
+     "mean": 0.030064,
+     "var": 0.00291847,
+     "var_debiased": 0.00289285,
+     "shot_noise_var": 2.563e-05,
+     "var_ci95_shot": [
+      0.00245928,
+      0.0034706
+     ],
+     "var_ci95_shot_and_pairs": [
+      0.00024328,
+      0.00760653
+     ]
+    }
+   ],
+   "pooled": {
+    "mean": 0.029384,
+    "var": 0.00278664,
+    "var_debiased": 0.00277407,
+    "shot_noise_var": 1.257e-05,
+    "var_ci95_shot": [
+     0.00248474,
+     0.00315375
+    ],
+    "var_ci95_shot_and_pairs": [
+     0.00023808,
+     0.00708715
+    ]
+   },
+   "mae_vs_exact": 0.00483,
+   "repeat_to_repeat_mae": 0.00373,
+   "corr_with_exact": 0.9988
+  },
+  "8": {
+   "exact": {
+    "mean": 0.007147,
+    "var": 9.703e-05
+   },
+   "per_repeat": [
+    {
+     "mean": 0.006766,
+     "var": 7.261e-05,
+     "var_debiased": 6.612e-05,
+     "shot_noise_var": 6.49e-06,
+     "var_ci95_shot": [
+      5.337e-05,
+      0.00011077
+     ],
+     "var_ci95_shot_and_pairs": [
+      2.405e-05,
+      0.00016196
+     ]
+    },
+    {
+     "mean": 0.006487,
+     "var": 7.631e-05,
+     "var_debiased": 7.009e-05,
+     "shot_noise_var": 6.22e-06,
+     "var_ci95_shot": [
+      5.336e-05,
+      0.00011854
+     ],
+     "var_ci95_shot_and_pairs": [
+      1.978e-05,
+      0.00018565
+     ]
+    }
+   ],
+   "pooled": {
+    "mean": 0.006627,
+    "var": 7.181e-05,
+    "var_debiased": 6.863e-05,
+    "shot_noise_var": 3.18e-06,
+    "var_ci95_shot": [
+     5.558e-05,
+     9.828e-05
+    ],
+    "var_ci95_shot_and_pairs": [
+     2.066e-05,
+     0.00016138
+    ]
+   },
+   "mae_vs_exact": 0.00142,
+   "repeat_to_repeat_mae": 0.00209,
+   "corr_with_exact": 0.9858
+  }
+ }
+}
