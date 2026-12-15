@@ -1,0 +1,4 @@
+validation shots: 1500000 (matching wrong on 0.00246)
+original_grid  thr=3.456 flips=0.00010 err=0.002422 p_vs_matching=0.0117 p_vs_corr=7.88e-116
+fine_grid      thr=3.456 flips=0.00010 err=0.002422 p_vs_matching=0.0117 p_vs_corr=7.88e-116
+wrote results/e05/rescore-d7-r7-p0.003-z-30000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.json in 455s
