@@ -49,9 +49,33 @@ What this shows:
 
 ### Cost: is it cheaper than just running Tesseract?
 
-Pending: `--time-escalated` measures Tesseract's time on the escalated shots themselves, since doubtful shots are harder than average (on a distance-3 smoke test they cost 4 to 10 times the average shot). Wall times on the Ubuntu box (Ryzen AI 9 HX 370, CPU) for 2 million shots: plain matching 2.5 s, correlated matching 6.4 s, Tesseract 417 s on 20 workers, the learned network's forward pass 86 s on CPU.
+Doubtful shots are harder for Tesseract than average shots, so escalating a fraction *f* costs more than *f* of the full run. Measured with `--time-escalated` (one worker, 3,000 escalated shots per row; result `triage-d5-r5-p0.003-z-2000000-learn10M-timing.json`). The box was also running the distance-7 job, so the ratios are more reliable than the absolute times.
 
-A compute-matched reading matters here. On CPU the network's forward pass alone costs about a fifth of running Tesseract on every shot, which buys `disagree` about 20% escalation, where it already closes 90% of the gap. So on this machine the learned arm wins at equal escalation but not clearly at equal compute. On a GPU the forward pass is much cheaper and the comparison changes; that is not measured here.
+| Shots sent to Tesseract | ms per shot (one worker) | Relative to a random shot |
+|---|---:|---:|
+| random | 4.9 | 1.0 |
+| `disagree`, top 1% / 5% | 26.1 / 16.6 | 5.3 / 3.4 |
+| `learned`, top 1% / 5% | 17.0 / 11.2 | 3.5 / 2.3 |
+| `learned+disagree`, top 1% / 5% | 18.8 / 11.8 | 3.9 / 2.4 |
+
+Total cost as a share of running Tesseract on every shot (417 s wall for 2 million shots on 20 workers). The fast decoders add 8.9 s (2%). The network's forward pass adds 86 s (21%) on this CPU; on a GPU it would be a few seconds, but that was not measured here.
+
+| Recipe | Gap closed | Cost, CPU network | Cost, network free |
+|---|---:|---:|---:|
+| correlated matching only | 0% | 2% | 2% |
+| `disagree`, 1% escalated | 62% | 7% | 7% |
+| `disagree`, 5% escalated | 74% | 19% | 19% |
+| `learned+disagree`, 1% escalated | 86% | 27% | 6% |
+| `learned+disagree`, 5% escalated | 97% | 35% | 14% |
+| Tesseract on every shot | 100% | 100% | 100% |
+
+So:
+
+- **The free recipe alone is a clear win.** Escalating the 1% of shots chosen by `disagree` gets 62% of Tesseract's improvement for 7% of its compute, about 14 times cheaper.
+- **With a cheap forward pass, the learned score is clearly better.** At 1% escalation it closes 86% of the gap for about the same compute as `disagree`, and at 5% it is level with Tesseract (97%, within noise) for about a seventh of the cost.
+- **On this CPU, the network's forward pass dominates the cost.** Then the learned recipe is a point on the trade-off curve, not a clean win: 86% of the gap for 27% of the compute, against 74% for 19%.
+
+These are compute shares from one machine, not a latency budget for real-time decoding.
 
 ## Cautions
 
