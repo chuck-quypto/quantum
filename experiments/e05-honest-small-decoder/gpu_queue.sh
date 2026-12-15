@@ -17,6 +17,9 @@ LOGS=results/e05/logs; mkdir -p "$LOGS"
 STATUS=$LOGS/queue-status.txt
 TRAIN="$PY experiments/e05-honest-small-decoder/train.py"
 STEPS=${STEPS:-"d5_100m d3_x d3_p002 d7_bench d7_30m"}
+if [ -n "${WAIT_PID:-}" ]; then  # start only after an earlier queue process has exited
+  while kill -0 "$WAIT_PID" 2>/dev/null; do sleep 60; done
+fi
 
 note() { echo "$(date -u +%FT%TZ) $*" | tee -a "$STATUS"; }
 
@@ -66,6 +69,9 @@ for step in $STEPS; do
     d7_30m)   # distance 7, 30M shots, seed 0 then its shuffled control, against matching and correlated matching
       run d7_30m --distance 7 --train-shots 30000000 --test-shots 2000000 --epochs 4 --batch $D7_BATCH --packed \
         --seeds 0 --control-seeds 0 --save-models --label w5 ;;
+    d7_60m)   # follow-on data point: distance 7, 60M shots, seed 0 only (no control; the 30M control covers the method)
+      run d7_60m --distance 7 --train-shots 60000000 --test-shots 2000000 --epochs 4 --batch $D7_BATCH --packed \
+        --seeds 0 --control-seeds --save-models --label w5 ;;
     *) note "unknown step $step" ;;
   esac
 done

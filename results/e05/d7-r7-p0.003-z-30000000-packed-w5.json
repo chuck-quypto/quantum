@@ -1,0 +1,129 @@
+{
+ "config": {
+  "distance": 7,
+  "rounds": 7,
+  "p": 0.003,
+  "basis": "z",
+  "train_shots": 30000000,
+  "test_shots": 2000000,
+  "epochs": 4,
+  "batch": 4096,
+  "lr": 0.002,
+  "width": 32,
+  "seeds": [
+   0
+  ],
+  "control_seeds": [
+   0
+  ],
+  "pos_weight": 0.0,
+  "device": "cuda",
+  "base": "matching",
+  "packed": true,
+  "label": "w5",
+  "save_models": true,
+  "noise": "SI1000",
+  "grid": [
+   8,
+   8,
+   8
+  ],
+  "detectors": 336,
+  "parameters": 1092241
+ },
+ "baselines": {
+  "matching": {
+   "error_rate": 0.0024405,
+   "wilson95": [
+    0.0023730658249556265,
+    0.002509845595948117
+   ],
+   "per_round": 0.0003493743795712767
+  },
+  "correlated_matching": {
+   "error_rate": 0.001795,
+   "wilson95": [
+    0.001737283649092679,
+    0.0018546302515591007
+   ],
+   "per_round": 0.00025682398416077
+  }
+ },
+ "baseline_pair": {
+  "only_a_wrong": 895,
+  "only_b_wrong": 2186,
+  "p_value": 3.6108428955536675e-123,
+  "a_rate": 0.001795,
+  "b_rate": 0.0024405
+ },
+ "pos_weight": 20.139147313332387,
+ "validation_shots": 1500000,
+ "runs": [
+  {
+   "kind": "model",
+   "seed": 0,
+   "error_rate": 0.0024225,
+   "wilson95": [
+    0.002355317867852995,
+    0.0024915936221994155
+   ],
+   "flip_fraction": 0.000102,
+   "threshold": 3.4560247459412246,
+   "train_seconds": 4390.7,
+   "vs_matching": {
+    "only_a_wrong": 84,
+    "only_b_wrong": 120,
+    "p_value": 0.014066905126500509,
+    "a_rate": 0.0024225,
+    "b_rate": 0.0024405
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 2172,
+    "only_b_wrong": 917,
+    "p_value": 5.604712858991256e-116,
+    "a_rate": 0.0024225,
+    "b_rate": 0.001795
+   },
+   "model_file": "results/e05/models/d7-r7-p0.003-z-30000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.pt"
+  },
+  {
+   "kind": "shuffled_control",
+   "seed": 0,
+   "error_rate": 0.0024405,
+   "wilson95": [
+    0.0023730658249556265,
+    0.002509845595948117
+   ],
+   "flip_fraction": 0.0,
+   "threshold": 1000000000.0,
+   "train_seconds": 4371.3,
+   "vs_matching": {
+    "only_a_wrong": 0,
+    "only_b_wrong": 0,
+    "p_value": 1.0,
+    "a_rate": 0.0024405,
+    "b_rate": 0.0024405
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 2186,
+    "only_b_wrong": 895,
+    "p_value": 3.6108428955536675e-123,
+    "a_rate": 0.0024405,
+    "b_rate": 0.001795
+   },
+   "model_file": "results/e05/models/d7-r7-p0.003-z-30000000-packed-w5-e4-b4096-lr0.002-w32-shuffled_control-s0.pt"
+  }
+ ],
+ "wall_seconds": 9001.2,
+ "torch": "2.15.0+cu132",
+ "provenance": {
+  "git_commit": "c41b29c04b854bc8be36561ffb78d218d0227759",
+  "git_dirty": true,
+  "torch": "2.15.0+cu132",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "numpy": "2.5.5",
+  "test_detectors_sha256": "cd5878b12d0877ef45be363fb105cc20cebb67c64673904e12a7af7e2fbb8e49"
+ },
+ "complete": true
+}
