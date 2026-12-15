@@ -1,0 +1,4 @@
+model             seed=0 err=0.00179 flips=0.0000 p_vs_matching=3.61e-123 p_vs_corr=1 (4406s)
+matching             err=0.00244
+correlated_matching  err=0.00179
+wrote results/e05/d7-r7-p0.003-z-30000000-corrbase-packed-w5.json in 4834s
