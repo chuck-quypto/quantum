@@ -1,12 +1,12 @@
 # Ten free minutes on a quantum computer
 
-> **Corrected 15 December 2026.** The first version of this article made four claims this one no longer makes. It said we used 24 QPU seconds; that figure was three fallback constants in our scripts, written to the ledger as if measured, and the real usage was never recorded. It said a GHZ "fidelity" above 0.5 certified 12-qubit entanglement; the formula we used is not a fidelity, and a correct bound from the same data certifies nothing. It drew lessons about circuit depth and dynamical decoupling from single runs whose comparisons were confounded. And it presented the hardware kernel result as confirming collapse, when it only shows the chip agreeing with simulation at tiny sizes. New hardware runs with repeats and a proper fidelity estimate are planned; this article will be rewritten from them. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, C5, M5 and M6) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (C2, H1).
+> **Corrected 15 December 2026.** The first version of this article made four claims this one no longer makes. It said we used 24 QPU seconds; that figure was three fallback constants in our scripts, written to the ledger as if measured. IBM's own figure, read back afterwards, is 27 seconds. It said a GHZ "fidelity" above 0.5 certified 12-qubit entanglement; the formula we used is not a fidelity, and a correct bound from the same data certifies nothing. It drew lessons about circuit depth and dynamical decoupling from single runs whose comparisons were confounded. And it presented the hardware kernel result as confirming collapse, when it only shows the chip agreeing with simulation at tiny sizes. New hardware runs with repeats and a proper fidelity estimate are planned; this article will be rewritten from them. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, C5, M5 and M6) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (C2, H1).
 
 *Article 9 of the series. Built from E9 (quantum kernel concentration on a simulator and on real hardware) and E11 (12-qubit GHZ state preparation on real IBM Heron hardware). Every hardware job ran behind `qwb.qpu.BudgetGuard` on 156-qubit `ibm_fez`.*
 
 IBM's Quantum Open Plan gives anyone **ten free minutes of real quantum processor time every 28 days** on 156-qubit Heron chips (`ibm_fez`, `ibm_marrakesh`, `ibm_kingston`). That is not enough time to train a neural network or claim quantum advantage. It is enough to learn what real hardware teaches that simulators do not, provided you rehearse locally first, put a hard budget guard in front of the QPU, and make the guard record what IBM actually charged.
 
-We ran three small jobs on `ibm_fez`. We do not know how many seconds they used: our scripts fell back to typed-in constants when IBM's usage call returned nothing, and wrote those constants down as the measurement. That is the first lesson, and the guard has since been changed to read usage from IBM and refuse to invent it.
+We ran three small jobs on `ibm_fez` and first reported them as 24 QPU seconds. That number was not measured: our scripts fell back to typed-in constants when IBM's usage call returned nothing, and wrote those constants down as the measurement. Reading the jobs back from IBM later gave 27 seconds (17 for E9, 10 for E11), 4.5% of one month's allowance. That is the first lesson, and the guard has since been changed to read usage from IBM and refuse to invent it.
 
 ## Experiment 1 (E9): a quantum kernel concentrating, on a simulator and a chip
 
@@ -26,7 +26,7 @@ Between 2 and 12 qubits the off-diagonal kernel variance falls by more than 38,0
 
 Two caveats matter. The quantum kernel was not tuned: features were scaled to a fixed range and the SVM used C = 1, while the classical RBF got a C sweep. Bandwidth tuning is the standard remedy for kernel concentration, so part of this collapse is our choice of scaling. And the accuracies are on 60 samples with no intervals, on a task the classical kernel solves perfectly at every size, so the table can show collapse but could never show an advantage.
 
-We then measured 8×8 kernel matrices on the same 8 samples at 4 and 6 qubits on `ibm_fez`, 56 circuits in one job at 1,024 shots (job `dce8ti597ukc738s7000`):
+We then measured 8×8 kernel matrices on the same 8 samples at 4 and 6 qubits on `ibm_fez`, 56 circuits in one job at 1,024 shots (job `dce8ti597ukc738s7000`, 17 QPU seconds):
 
 | Qubits | Exact variance | `FakeTorino` noisy sim variance | Real `ibm_fez` variance | `ibm_fez` vs exact, mean absolute error |
 |---:|---:|---:|---:|---:|
@@ -37,7 +37,7 @@ The measured variance falls 16.6 times from 4 to 6 qubits, close to the 12.3 tim
 
 ## Experiment 2 (E11): a 12-qubit GHZ state
 
-Our second target was a 12-qubit GHZ state, (|0…0⟩ + |1…1⟩)/√2, measured in the Z basis (for the population P(0…0) + P(1…1)) and the X basis (for the parity ⟨X^⊗12⟩). We ran three hand-written strategies, one run each, at 4,096 shots: a linear CNOT chain at optimisation level 0, a log-depth tree at level 3, and the same tree with `XY4` dynamical decoupling in a separate job.
+Our second target was a 12-qubit GHZ state, (|0…0⟩ + |1…1⟩)/√2, measured in the Z basis (for the population P(0…0) + P(1…1)) and the X basis (for the parity ⟨X^⊗12⟩). We ran three hand-written strategies, one run each, at 4,096 shots, for 10 QPU seconds in total: a linear CNOT chain at optimisation level 0, a log-depth tree at level 3, and the same tree with `XY4` dynamical decoupling in a separate job.
 
 | Strategy | Z-population | X-parity ⟨X^⊗12⟩ | Stabiliser lower bound on fidelity | Depth | 2Q gates |
 |---|---:|---:|---:|---:|---:|
