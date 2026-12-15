@@ -1,0 +1,31 @@
+{
+ "config": {
+  "distance": 5,
+  "rounds": 5,
+  "p": 0.003,
+  "basis": "z",
+  "test_shots": 2000000,
+  "seed": 2000,
+  "decoders": [
+   "belief_matching"
+  ],
+  "workers": 8,
+  "label": "bmcheck-ubuntu",
+  "noise": "SI1000"
+ },
+ "decoders": {
+  "belief_matching": {
+   "error_rate": 0.004852,
+   "errors": 9704,
+   "shots": 2000000,
+   "wilson95": [
+    0.0047566422572222124,
+    0.0049492598996809245
+   ],
+   "per_round": 0.0009741887859830434,
+   "decode_seconds": 407.74
+  }
+ },
+ "skipped": {},
+ "wall_seconds": 409.1
+}

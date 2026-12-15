@@ -1,8 +1,8 @@
 # If you can train it, can you simulate it?
 
-> **Under revision (2026-12-15).** The E8 replication section should not be cited. The quantum head was our own circuit, left untuned (40 full-batch steps), and scored the same as its shuffled-label control, so the result says nothing about IonQ's reported gain or about entanglement in general. E8 ran on CPU, not the RTX 4060 Ti. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C3).
+> **Corrected 15 December 2026.** The first version of this article ended with what it called a replication of IonQ's quantum fine-tuning head, and reported that entanglement made the head collapse to chance and that removing it gained 19 points. Both claims are withdrawn. The circuit was our own, not IonQ's; the quantum heads were trained for 40 steps with no tuning; and the entangled head scored the same as its own shuffled-label control, so no trained quantum model was ever compared. A later check found that our head fits its training data and scores chance on held-out data even on an easy synthetic problem, which points to a broken harness, not to entanglement. The final section has been rewritten to say what survives. It also ran on a CPU, not the GPU we named. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C3) and the [direction review](../../docs/reviews/2026-12-15-direction.md) (section 2.1).
 
-*Article 5 of the series. Updated 10 December 2026 with our 20-seed empirical replication (E8) of the IonQ quantum LLM fine-tuning head.*
+*Article 5 of the series. Updated 10 December 2026 with experiment E8 on the IonQ quantum LLM fine-tuning head; corrected 15 December 2026.*
 
 This is a guide to quantum machine learning for people who already know machine learning. It assumes you know what a gradient is and why a baseline matters, and it assumes no physics.
 
@@ -94,25 +94,26 @@ A checklist, adapted from the reporting standard in the Los Alamos primer ([arXi
 6. **Is the data classical or quantum?** Advantages for quantum data are real. They do not transfer.
 7. **Does the trainable version match the tested version?** Papers sometimes prove trainability for one model and benchmark another.
 
-## A replication you can run (E8: the IonQ fine-tuning head)
+## An attempted replication, and what it taught us (E8)
 
-To put the checklist to work, we replicated the IonQ sentence-classification setup (`arXiv:2504.08732`) on SST-2 (`nyu-mll/glue`, 872-example validation set) using normalized 768-dimensional embeddings from `sentence-transformers/paraphrase-mpnet-base-v2` (a standard SetFit backbone).
+To put the checklist to work, we set up the IonQ sentence-classification task (arXiv:2504.08732) on SST-2 (`nyu-mll/glue`, 872-example validation set) with normalised 768-dimension embeddings from `sentence-transformers/paraphrase-mpnet-base-v2`, and compared classical heads with a 10-qubit simulated quantum head across 20 seeds, at 64 and 512 training examples.
 
-We compared six heads on identical splits across **20 repeated seeds** in both a few-shot regime (`n_train = 64`, `n_val = 32`) and a higher-data regime (`n_train = 512`, `n_val = 128`), running an exact 10-qubit statevector PQC (3 variational `RY+RZ` layers with a CNOT ring) on a desktop RTX 4060 Ti (31 minutes total):
+The classical side worked and is worth keeping:
 
-| Model | `n_train = 64` (N=872, mean ± 95% CI) | `n_train = 512` (N=872, mean ± 95% CI) | `N=77` slice std (`64` / `512`) |
+| Model | `n_train = 64` (mean ± 95% CI) | `n_train = 512` (mean ± 95% CI) | Std on a 77-example slice (`64` / `512`) |
 |---|---:|---:|---:|
-| **Logistic Regression (L2-tuned)** | **85.20% ± 0.86%** | 88.05% ± 0.39% | 4.18% / 3.10% |
-| **SVM (linear/RBF-tuned)** | 84.73% ± 1.17% | **88.84% ± 0.42%** | 5.55% / 3.56% |
-| **Matched MLP (10-unit bottleneck)** | 84.72% ± 1.42% | 88.00% ± 0.91% | 6.05% / 3.46% |
-| **Quantum PQC (10q, 3 layers, CNOT ring)** | 50.18% ± 0.89% | 49.67% ± 0.72% | 5.03% / 6.42% |
-| **Quantum PQC — no entanglement** | 55.42% ± 1.07% | 68.66% ± 1.33% | 5.47% / 5.38% |
-| **Shuffled-label quantum control** | 49.89% ± 0.71% | 50.72% ± 0.84% | 5.94% / 4.54% |
+| Logistic regression (L2-tuned) | 85.20% ± 0.86% | 88.05% ± 0.39% | 4.18% / 3.10% |
+| SVM (linear/RBF-tuned) | 84.73% ± 1.17% | 88.84% ± 0.42% | 5.55% / 3.56% |
+| Matched MLP (10-unit bottleneck) | 84.72% ± 1.42% | 88.00% ± 0.91% | 6.05% / 3.46% |
 
-Three results jump out immediately:
+**A 77-example validation set has a standard deviation of 3 to 6 points**, even for the strongest classical heads. A one-seed gap of 1.3 points on 77 examples, the size of the margin in the paper's comparison with small classical heads, is well inside that noise. That is checklist item 5, measured.
 
-1. **Removing entanglement improved accuracy by 19 percentage points.** With 3 layers of CNOT ring entanglement on 10 qubits, the PQC collapsed to chance (`50.18%` and `49.67%`), indistinguishable from the shuffled-label control (`49.89%` and `50.72%`). Deleting the CNOT gates—leaving a purely classical product-state feature map of single-qubit rotations—lifted accuracy to `55.42%` (`n=64`) and `68.66%` (`n=512`).
-2. **Every tuned classical baseline won by 20 to 39 points.** L2-tuned Logistic Regression (`85.20%` / `88.05%`), tuned SVM (`84.73%` / `88.84%`), and a matched 10-unit classical MLP (`84.72%` / `88.00%`) crushed both quantum heads on the exact same embeddings.
-3. **A 77-example validation set has 3 to 6 points of standard deviation.** Scoring the exact same models on random 77-example slices across 20 seeds produced a standard deviation of `3.10%` to `6.05%` even for the strongest classical baselines. A single-seed gap of 1.3 points on 77 examples is well inside sampling noise.
+The quantum side did not work, and we first reported it as if it had. Our entangled head scored 50.2% and 49.7%, the same as the same head trained on shuffled labels (49.9% and 50.7%). The version without entangling gates reached 55% and 69%. We wrote that up as "entanglement hurt trainability", which commits the exact error this article warns about, in reverse: the quantum model, not the baseline, was the one left untuned. It was our own circuit rather than IonQ's, trained for 40 optimiser steps in total, with no check that it had learned anything.
 
-The full script (`experiments/e08-ionq-llm-head/run.py`) and raw 20-seed results (`results/e08/sst2-20seeds-10q.json`) are in the repository so anyone can rerun or swap in a different ansatz in half an hour on a single GPU.
+When we went back and tested the harness on an easy synthetic problem that every classical head solves at 93%, both quantum heads, with and without entanglement, fit the training set almost perfectly and scored chance on new data, with healthy gradients throughout. So this was not a barren plateau and not an effect of entanglement; the head as built does not generalise, most likely because of how it encodes its inputs. A rebuild that scores chance has not reproduced the method, so it says nothing about IonQ's 92.7%.
+
+That gives the checklist an eighth item, aimed at our own side of the table:
+
+8. **Did the losing method get a fair attempt?** Before reporting that a method fails, show that the harness can make it work somewhere: its published number, its own training distribution, or at least a fit to the training set that carries over to held-out data. A negative result needs a positive control.
+
+The script (`experiments/e08-ionq-llm-head/run.py`) and raw results (`results/e08/sst2-20seeds-10q.json`) are in the repository, and the experiment's README tracks the repair. We will report the quantum rows again only once the head passes that control.

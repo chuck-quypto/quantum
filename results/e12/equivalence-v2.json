@@ -1,0 +1,2132 @@
+{
+ "tally": {
+  "ai_opt3": {
+   "gates correct, reported layout wrong": 9,
+   "equivalent": 3
+  },
+  "ai_opt3_keep_layout": {
+   "equivalent": 12,
+   "gates correct, reported layout wrong": 3
+  },
+  "qiskit_opt1": {
+   "equivalent": 15
+  },
+  "qiskit_opt2": {
+   "equivalent": 15
+  },
+  "qiskit_opt3": {
+   "equivalent": 15
+  },
+  "qiskit_opt3_trivial_layout": {
+   "equivalent": 15
+  }
+ },
+ "rows": [
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 0,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.0018099277453823808,
+   "reported_initial": [
+    89,
+    21,
+    128,
+    36,
+    79
+   ],
+   "reported_final": [
+    90,
+    87,
+    94,
+    88,
+    89
+   ],
+   "equivalent_under": {
+    "initial": [
+     89,
+     88,
+     94,
+     87,
+     90
+    ],
+    "final": [
+     90,
+     87,
+     94,
+     88,
+     89
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 0,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999871,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    33,
+    32,
+    31,
+    18,
+    12
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999862,
+   "reported_initial": [
+    36,
+    48,
+    30,
+    28,
+    29
+   ],
+   "reported_final": [
+    48,
+    36,
+    30,
+    28,
+    29
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    36,
+    29,
+    28,
+    30,
+    48
+   ],
+   "reported_final": [
+    48,
+    30,
+    28,
+    29,
+    36
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999878,
+   "reported_initial": [
+    89,
+    88,
+    94,
+    87,
+    90
+   ],
+   "reported_final": [
+    90,
+    87,
+    94,
+    88,
+    89
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999878,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    3,
+    4,
+    2,
+    1,
+    0
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 1,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.00023744607591268083,
+   "reported_initial": [
+    45,
+    40,
+    24,
+    107,
+    27
+   ],
+   "reported_final": [
+    87,
+    90,
+    89,
+    88,
+    94
+   ],
+   "equivalent_under": {
+    "initial": [
+     88,
+     89,
+     90,
+     87,
+     94
+    ],
+    "final": [
+     87,
+     90,
+     89,
+     88,
+     94
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 1,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999878,
+   "reported_initial": [
+    33,
+    32,
+    31,
+    18,
+    12
+   ],
+   "reported_final": [
+    33,
+    32,
+    31,
+    18,
+    12
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999889,
+   "reported_initial": [
+    80,
+    92,
+    98,
+    99,
+    81
+   ],
+   "reported_final": [
+    99,
+    98,
+    92,
+    80,
+    81
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.999999999999988,
+   "reported_initial": [
+    99,
+    98,
+    100,
+    80,
+    92
+   ],
+   "reported_final": [
+    100,
+    98,
+    99,
+    92,
+    80
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999882,
+   "reported_initial": [
+    88,
+    94,
+    87,
+    90,
+    89
+   ],
+   "reported_final": [
+    87,
+    94,
+    88,
+    89,
+    90
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.999999999999988,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    3,
+    4,
+    2,
+    1,
+    0
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 2,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.0016104705298120767,
+   "reported_initial": [
+    121,
+    23,
+    25,
+    124,
+    18
+   ],
+   "reported_final": [
+    90,
+    87,
+    94,
+    88,
+    89
+   ],
+   "equivalent_under": {
+    "initial": [
+     89,
+     88,
+     94,
+     87,
+     90
+    ],
+    "final": [
+     90,
+     87,
+     94,
+     88,
+     89
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 2,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999851,
+   "reported_initial": [
+    33,
+    32,
+    31,
+    18,
+    12
+   ],
+   "reported_final": [
+    33,
+    32,
+    31,
+    18,
+    12
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999847,
+   "reported_initial": [
+    29,
+    36,
+    48,
+    30,
+    28
+   ],
+   "reported_final": [
+    30,
+    48,
+    36,
+    29,
+    28
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999845,
+   "reported_initial": [
+    29,
+    36,
+    48,
+    30,
+    28
+   ],
+   "reported_final": [
+    30,
+    48,
+    36,
+    29,
+    28
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999849,
+   "reported_initial": [
+    88,
+    89,
+    90,
+    87,
+    94
+   ],
+   "reported_final": [
+    87,
+    90,
+    89,
+    88,
+    94
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999842,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    3,
+    4,
+    2,
+    1,
+    0
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 0,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.046984718678372284,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    31,
+    32,
+    18,
+    33,
+    12
+   ],
+   "equivalent_under": {
+    "initial": [
+     12,
+     18,
+     31,
+     32,
+     33
+    ],
+    "final": [
+     12,
+     33,
+     18,
+     32,
+     31
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999853,
+   "reported_initial": [
+    59,
+    62,
+    54,
+    61,
+    60
+   ],
+   "reported_final": [
+    60,
+    61,
+    62,
+    54,
+    59
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.999999999999986,
+   "reported_initial": [
+    59,
+    62,
+    54,
+    60,
+    61
+   ],
+   "reported_final": [
+    59,
+    54,
+    62,
+    61,
+    60
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.999999999999986,
+   "reported_initial": [
+    90,
+    87,
+    94,
+    89,
+    88
+   ],
+   "reported_final": [
+    90,
+    94,
+    87,
+    88,
+    89
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999858,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    1,
+    4,
+    2,
+    3
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 1,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.0045771699191930314,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    32,
+    31,
+    33,
+    18,
+    12
+   ],
+   "equivalent_under": {
+    "initial": [
+     12,
+     18,
+     31,
+     32,
+     33
+    ],
+    "final": [
+     12,
+     18,
+     33,
+     31,
+     32
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    63,
+    64,
+    67,
+    65,
+    66
+   ],
+   "reported_final": [
+    65,
+    66,
+    67,
+    63,
+    64
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    101,
+    98,
+    100,
+    92,
+    99
+   ],
+   "reported_final": [
+    101,
+    100,
+    98,
+    92,
+    99
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999873,
+   "reported_initial": [
+    90,
+    94,
+    89,
+    87,
+    88
+   ],
+   "reported_final": [
+    90,
+    89,
+    94,
+    87,
+    88
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999873,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    4,
+    1,
+    3,
+    2
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 2,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.04575837772408022,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    31,
+    32,
+    18,
+    33,
+    12
+   ],
+   "equivalent_under": {
+    "initial": [
+     12,
+     18,
+     31,
+     32,
+     33
+    ],
+    "final": [
+     12,
+     33,
+     18,
+     32,
+     31
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999829,
+   "reported_initial": [
+    100,
+    98,
+    80,
+    99,
+    92
+   ],
+   "reported_final": [
+    92,
+    98,
+    100,
+    99,
+    80
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999833,
+   "reported_initial": [
+    80,
+    100,
+    98,
+    99,
+    92
+   ],
+   "reported_final": [
+    80,
+    92,
+    100,
+    98,
+    99
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999829,
+   "reported_initial": [
+    90,
+    94,
+    87,
+    88,
+    89
+   ],
+   "reported_final": [
+    90,
+    89,
+    94,
+    87,
+    88
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999831,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    2,
+    1,
+    4,
+    3
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 0,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.0014666688465297477,
+   "reported_initial": [
+    54,
+    57,
+    64,
+    76,
+    110
+   ],
+   "reported_final": [
+    31,
+    33,
+    12,
+    32,
+    18
+   ],
+   "equivalent_under": {
+    "initial": [
+     31,
+     33,
+     12,
+     18,
+     32
+    ],
+    "final": [
+     31,
+     33,
+     12,
+     32,
+     18
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 0,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.99999999999999,
+   "reported_initial": [
+    33,
+    32,
+    31,
+    18,
+    12
+   ],
+   "reported_final": [
+    31,
+    32,
+    12,
+    33,
+    18
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999902,
+   "reported_initial": [
+    31,
+    33,
+    12,
+    18,
+    32
+   ],
+   "reported_final": [
+    31,
+    33,
+    12,
+    32,
+    18
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999891,
+   "reported_initial": [
+    31,
+    33,
+    12,
+    18,
+    32
+   ],
+   "reported_final": [
+    31,
+    33,
+    12,
+    32,
+    18
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999891,
+   "reported_initial": [
+    31,
+    33,
+    12,
+    18,
+    32
+   ],
+   "reported_final": [
+    31,
+    33,
+    12,
+    32,
+    18
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999898,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    3,
+    1,
+    2,
+    0,
+    4
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 1,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.0002374460759126841,
+   "reported_initial": [
+    54,
+    5,
+    103,
+    16,
+    60
+   ],
+   "reported_final": [
+    32,
+    18,
+    12,
+    33,
+    31
+   ],
+   "equivalent_under": {
+    "initial": [
+     31,
+     18,
+     12,
+     33,
+     32
+    ],
+    "final": [
+     32,
+     18,
+     12,
+     33,
+     31
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 1,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999925,
+   "reported_initial": [
+    33,
+    32,
+    31,
+    18,
+    12
+   ],
+   "reported_final": [
+    33,
+    31,
+    12,
+    32,
+    18
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999905,
+   "reported_initial": [
+    31,
+    18,
+    12,
+    32,
+    33
+   ],
+   "reported_final": [
+    31,
+    18,
+    12,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999933,
+   "reported_initial": [
+    128,
+    127,
+    125,
+    126,
+    132
+   ],
+   "reported_final": [
+    128,
+    126,
+    125,
+    127,
+    132
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.999999999999994,
+   "reported_initial": [
+    90,
+    89,
+    94,
+    88,
+    87
+   ],
+   "reported_final": [
+    90,
+    88,
+    94,
+    89,
+    87
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999922,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    2,
+    4,
+    1,
+    3
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 2,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.0014343287699707069,
+   "reported_initial": [
+    48,
+    56,
+    76,
+    42,
+    12
+   ],
+   "reported_final": [
+    33,
+    12,
+    32,
+    18,
+    31
+   ],
+   "equivalent_under": {
+    "initial": [
+     33,
+     12,
+     32,
+     18,
+     31
+    ],
+    "final": [
+     33,
+     12,
+     32,
+     18,
+     31
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 2,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999871,
+   "reported_initial": [
+    33,
+    32,
+    31,
+    18,
+    12
+   ],
+   "reported_final": [
+    32,
+    12,
+    33,
+    18,
+    31
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.999999999999988,
+   "reported_initial": [
+    33,
+    12,
+    32,
+    18,
+    31
+   ],
+   "reported_final": [
+    33,
+    12,
+    32,
+    18,
+    31
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    33,
+    12,
+    32,
+    18,
+    31
+   ],
+   "reported_final": [
+    33,
+    12,
+    32,
+    18,
+    31
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    33,
+    12,
+    32,
+    18,
+    31
+   ],
+   "reported_final": [
+    33,
+    12,
+    32,
+    18,
+    31
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999873,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 0,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.0014666688465297558,
+   "reported_initial": [
+    25,
+    82,
+    51,
+    92,
+    102
+   ],
+   "reported_final": [
+    12,
+    31,
+    32,
+    18,
+    33
+   ],
+   "equivalent_under": {
+    "initial": [
+     12,
+     33,
+     31,
+     18,
+     32
+    ],
+    "final": [
+     12,
+     31,
+     32,
+     18,
+     33
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 0,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999867,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    18,
+    32,
+    33,
+    31,
+    12
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999862,
+   "reported_initial": [
+    98,
+    99,
+    81,
+    80,
+    92
+   ],
+   "reported_final": [
+    98,
+    92,
+    80,
+    99,
+    81
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999865,
+   "reported_initial": [
+    98,
+    99,
+    81,
+    80,
+    92
+   ],
+   "reported_final": [
+    98,
+    92,
+    80,
+    99,
+    81
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999869,
+   "reported_initial": [
+    12,
+    18,
+    33,
+    32,
+    31
+   ],
+   "reported_final": [
+    12,
+    31,
+    32,
+    18,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999869,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    3,
+    4,
+    1,
+    2
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 1,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.00023744607591268024,
+   "reported_initial": [
+    65,
+    118,
+    108,
+    106,
+    58
+   ],
+   "reported_final": [
+    33,
+    18,
+    31,
+    32,
+    12
+   ],
+   "equivalent_under": {
+    "initial": [
+     32,
+     12,
+     31,
+     33,
+     18
+    ],
+    "final": [
+     33,
+     18,
+     31,
+     32,
+     12
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 1,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.999999999999988,
+   "reported_initial": [
+    18,
+    31,
+    32,
+    33,
+    37
+   ],
+   "reported_final": [
+    18,
+    31,
+    32,
+    33,
+    37
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.999999999999988,
+   "reported_initial": [
+    80,
+    98,
+    81,
+    92,
+    99
+   ],
+   "reported_final": [
+    81,
+    98,
+    99,
+    92,
+    80
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999885,
+   "reported_initial": [
+    80,
+    98,
+    81,
+    92,
+    99
+   ],
+   "reported_final": [
+    81,
+    98,
+    99,
+    92,
+    80
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999885,
+   "reported_initial": [
+    31,
+    37,
+    18,
+    32,
+    33
+   ],
+   "reported_final": [
+    18,
+    37,
+    33,
+    32,
+    31
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999878,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 2,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.0016104705298120917,
+   "reported_initial": [
+    56,
+    44,
+    110,
+    50,
+    78
+   ],
+   "reported_final": [
+    88,
+    89,
+    94,
+    90,
+    87
+   ],
+   "equivalent_under": {
+    "initial": [
+     89,
+     87,
+     94,
+     88,
+     90
+    ],
+    "final": [
+     88,
+     89,
+     94,
+     90,
+     87
+    ]
+   },
+   "verdict": "gates correct, reported layout wrong"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 2,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999845,
+   "reported_initial": [
+    18,
+    31,
+    32,
+    33,
+    37
+   ],
+   "reported_final": [
+    31,
+    37,
+    32,
+    18,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999833,
+   "reported_initial": [
+    80,
+    92,
+    98,
+    99,
+    81
+   ],
+   "reported_final": [
+    80,
+    98,
+    92,
+    81,
+    99
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.999999999999984,
+   "reported_initial": [
+    92,
+    100,
+    98,
+    99,
+    80
+   ],
+   "reported_final": [
+    99,
+    92,
+    98,
+    80,
+    100
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.999999999999984,
+   "reported_initial": [
+    89,
+    87,
+    94,
+    88,
+    90
+   ],
+   "reported_final": [
+    88,
+    89,
+    94,
+    90,
+    87
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999842,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    1,
+    4,
+    2,
+    0,
+    3
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 0,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.9999999999999851,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 0,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999851,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999842,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999851,
+   "reported_initial": [
+    98,
+    99,
+    92,
+    80,
+    81
+   ],
+   "reported_final": [
+    98,
+    99,
+    92,
+    80,
+    81
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999851,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 0,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999851,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 1,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 1,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999867,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    98,
+    99,
+    92,
+    80,
+    81
+   ],
+   "reported_final": [
+    98,
+    99,
+    92,
+    80,
+    81
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 1,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999876,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 2,
+   "method": "ai_opt3",
+   "strict_fidelity": 0.9999999999999833,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 2,
+   "method": "ai_opt3_keep_layout",
+   "strict_fidelity": 0.9999999999999833,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt1",
+   "strict_fidelity": 0.9999999999999831,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt2",
+   "strict_fidelity": 0.9999999999999831,
+   "reported_initial": [
+    98,
+    99,
+    92,
+    80,
+    81
+   ],
+   "reported_final": [
+    98,
+    99,
+    92,
+    80,
+    81
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3",
+   "strict_fidelity": 0.9999999999999833,
+   "reported_initial": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "reported_final": [
+    12,
+    18,
+    31,
+    32,
+    33
+   ],
+   "verdict": "equivalent"
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 2,
+   "method": "qiskit_opt3_trivial_layout",
+   "strict_fidelity": 0.9999999999999833,
+   "reported_initial": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "reported_final": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "equivalent"
+  }
+ ]
+}

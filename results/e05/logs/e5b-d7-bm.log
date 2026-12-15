@@ -1,0 +1,4 @@
+matching               err=0.00244 (4881/2000000) in 14.7s
+correlated_matching    err=0.00179 (3590/2000000) in 33.7s
+belief_matching        err=0.00180 (3606/2000000) in 2334.3s
+wrote results/e05/d7-r7-p0.003-z-baselines-2000000.json in 2390.0s

@@ -1,10 +1,15 @@
 """Memory-experiment helpers shared by the error-correction experiments.
 
-Noise model: `si1000(p)` follows the superconducting-inspired SI1000 convention
-(Gidney et al., arXiv:2108.10457): two-qubit gates depolarize at p, single-qubit
-gates at p/10, resets flip at 2p, measurements flip at 5p, idling at p/10.
-Simulated decoder rankings under uniform depolarizing noise transfer poorly to
-hardware (arXiv:2609.04557), so experiments default to SI1000.
+Noise model: `si1000_memory` is an SI1000-like approximation built from Stim's
+generator, not the full SI1000 model (Gidney et al., arXiv:2108.10457). What it
+applies: every Clifford gate, single-qubit ones included, depolarizes at p; data
+qubits depolarize at p/10 before each round; resets flip at 2p; measurements flip
+at 5p. What SI1000 specifies and this omits: p/10 (not p) after single-qubit
+gates, and 2p idle depolarization on data qubits during measurement and reset.
+Absolute error rates are therefore not comparable with published SI1000 numbers;
+comparisons between decoders on the same shots are unaffected. Simulated decoder
+rankings under uniform depolarizing noise transfer poorly to hardware
+(arXiv:2609.04557), so experiments default to this model.
 """
 from __future__ import annotations
 

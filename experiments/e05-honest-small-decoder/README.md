@@ -2,9 +2,11 @@
 
 A decoder reads the error signals from a quantum memory and guesses whether the stored bit flipped. The best neural decoders are closed and need hundreds of GPU hours. The question here is what a small one can do, measured fairly.
 
+Status: **Complete with reduced scope** (corrected 15 December 2026). The question is answered for distances 3 and 5, Z basis, one error rate, one noise model, with a residual design on top of matching. The field map also asked for distance 7, the X basis, and a pre-decoder design; those were not run. The wording of the distance-5 comparison with correlated matching, the description of the noise model, and the 9 December test set were corrected after the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (M1 to M4) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (H3 to H5).
+
 ## Design
 
-- **Data.** Rotated surface code memory, simulated with Stim under SI1000 noise, which mimics superconducting hardware better than uniform noise.
+- **Data.** Rotated surface code memory, simulated with Stim under an SI1000-like noise model built from Stim's generator (`qwb.referees.qec.si1000_memory`): every Clifford gate, single-qubit ones included, depolarises at p, data qubits depolarise at p/10 before each round, resets flip at 2p and measurements at 5p. True SI1000 uses p/10 after single-qubit gates and adds 2p idle noise on data qubits during measurement and reset, so absolute error rates here are not comparable with published SI1000 numbers. Result files label this noise "SI1000".
 - **Baselines.** Minimum-weight matching and correlated matching (PyMatching), decoded on the same shots.
 - **Model.** A three-layer 3D convolutional network (about 175,000 parameters at distance 3) that sees the error signals as a space-time volume, plus what matching predicted. It outputs the probability that matching is wrong. The final answer is matching's, flipped when the model's score passes a threshold chosen on validation shots. The field map called for a pre-decoder that cleans up signals before matching; this residual design was chosen first because it trains from the final label alone.
 - **Fairness.** Held-out shots from a seed that training never sees. Paired exact McNemar tests. A control trained on shuffled targets, which must not beat matching. Several seeds, all reported. Shots and wall time recorded.
@@ -23,7 +25,7 @@ Rotated surface code memory, p = 0.003, Z basis, rounds equal to distance. 10 mi
 | Shuffled control | 1.247% | 0.600% |
 | Model parameters | 174,737 | 486,033 |
 | Wall time, whole run | 15 minutes | 60 minutes |
-| Peak GPU memory | 3.5 GB | 7.5 GB |
+| Peak GPU memory (read from the monitor, not recorded in the result file) | 3.5 GB | 7.5 GB |
 
 Logical error per held-out shot, with 95% intervals for the baselines. Every model run has an interval about 0.015 points either side at distance 3 and 0.011 at distance 5.
 
@@ -47,17 +49,17 @@ Same setup as above (p = 0.003, Z basis, 5 rounds, 4 epochs, the same 2 million 
 | 100M | 0.529% | 12% better (2,760 / 1,324, p = 5e-114) | tie: wrong alone on 3,038 shots vs 2,913, p = 0.11 | 11.3 h |
 | 300M (`--packed`) | **0.520%** | **13% better** (2,812 / 1,201, p = 2e-146) | **tie**: wrong alone on 2,851 shots vs 2,901, p = 0.52 | 32.2 h |
 
-**More data keeps helping, and at 100 million shots the model catches correlated matching.** The gain over plain matching grows from nothing at 3 million shots to 12% at 100 million, with no sign of levelling off. At 100 million the model is statistically indistinguishable from correlated matching (0.529% vs 0.522%, 95% interval 0.519 to 0.539). It has not beaten it.
+**More data helps, and on this seed at 100 million shots the model is within noise of correlated matching.** The gain over plain matching grows from nothing at 3 million shots to 12% at 100 million. At 100 million this single CPU run is statistically indistinguishable from correlated matching (0.529% vs 0.522%, 95% interval 0.519 to 0.539). It has not beaten it, and the three-seed rerun below puts the model about 2% behind.
 
-**At 300 million shots the model edges just below correlated matching, but not significantly.** It scores 0.520% (95% interval 0.510 to 0.530) against 0.522%, and is wrong alone on 50 fewer shots out of 2 million (p = 0.52). The gain over plain matching grew only from 12% to 13% for three times the data, so the curve is flattening: this model size looks close to its limit at distance 5. Beating correlated matching outright probably needs a larger model or a correlated base, not more shots.
+**At 300 million shots the model is level with correlated matching, on one seed with no control.** It scores 0.520% (95% interval 0.510 to 0.530) against 0.522%, and is wrong alone on 50 fewer shots out of 2 million (p = 0.52). That difference is noise: the seed-to-seed spread at 100 million is as large as it. The gain over plain matching grew only from 12% to 13% for three times the data, so the curve is flattening: this model size looks close to its limit at distance 5. Beating correlated matching outright probably needs a larger model or a correlated base, not more shots.
 
 **Building on correlated matching taught nothing at 10 million shots.** With correlated matching as the base (`--base correlated`), the model never flipped an answer and scored exactly 0.522%, the same as its shuffled-target control. Correlated matching is wrong on only 0.5% of shots, so the residual has fewer and harder mistakes to learn from; the plain-matching residual needed more than 3 million shots before it learned anything either.
 
-Cautions for this section: one seed per point, no shuffled control at 3M, 30M, 100M and 300M, and the 10M point comes from a different machine (same code and seeds).
+Cautions for this section: one seed per point, no shuffled control at 3M, 30M, 100M and 300M, and the 10M point comes from a different machine (same code and seeds). Model initialisation was not seeded (the network is built before `torch.manual_seed` runs), so no model number here can be reproduced exactly and the per-seed spread is not a clean seed effect.
 
 ### 100M-shot multi-seed & shuffled-control verification on GPU (9 December 2026)
 
-Same distance-5 setup (`p = 0.003`, Z basis, 5 rounds, 4 epochs, `--packed`, `--batch 4096`, 2,000,000 held-out shots) run across 3 seeds plus a shuffled-target control on a single RTX 4060 Ti (`torch 2.15.0+cu132`, ~1.8 h per run, result file `results/e05/d5-r5-p0.003-z-100000000-packed-gpu-verify.json`):
+Same distance-5 setup (`p = 0.003`, Z basis, 5 rounds, 4 epochs, `--packed`, `--batch 4096`, 2,000,000 held-out shots from seed 2000) run across 3 seeds plus a shuffled-target control on a single RTX 4060 Ti (`torch 2.15.0+cu132`, ~1.8 h per run, result file `results/e05/d5-r5-p0.003-z-100000000-packed-gpu-verify.json`):
 
 | Run | Logical error | Flip fraction | vs matching ($p$) | vs correlated matching ($p$) | Train time |
 |---|---:|---:|---:|---:|---:|
@@ -68,11 +70,13 @@ Same distance-5 setup (`p = 0.003`, Z basis, 5 rounds, 4 epochs, `--packed`, `--
 | Model, seed 2 | **0.530%** | 0.0020 | $4.94\times 10^{-93}$ | $0.048$ (slightly worse) | 6,442 s |
 | Shuffled control, seed 0 | **0.595%** | 0.0000 | $1.0$ (exact tie) | $1.2\times 10^{-83}$ | 6,431 s |
 
-**Result holds across seeds and the control holds.** All three seeds land tightly at `0.530%–0.536%` (~10–11% fewer errors than plain matching, just behind correlated matching at `0.523%`), and the shuffled-target control flips zero shots and lands exactly on plain matching (`0.595%`).
+**The control holds, and the model is about 2% behind correlated matching at 100 million shots.** All three seeds land at `0.530%–0.536%`, about 10–11% fewer errors than plain matching. Against correlated matching (`0.523%`) seed 0 is significantly worse (p = 0.0004), seed 2 marginally worse (p = 0.048) and seed 1 level (p = 0.058). The shuffled-target control flips zero shots and lands exactly on plain matching.
+
+**These are not the same held-out shots as every other E5 table.** Plain matching scores 0.5952% here (11,904 errors) against 0.6005% (12,010) in every other distance-5 file, and correlated matching 10,452 against 10,449 errors, although the seed is the same. The run came from a different machine and software build, and no result file records the Stim or PyMatching version or a hash of the test set, so the cause cannot be recovered. Comparisons inside this table are paired and valid; comparisons between this table and the others, including the belief-matching and Tesseract table below, are not paired.
 
 ### Stronger classical baselines at distance 5 (9 December 2026)
 
-Evaluated on the **exact same 2,000,000 held-out shots** (`p = 0.003`, Z basis, 5 rounds, SI1000, `seed = 2000`) via `baselines.py` (12 workers in WSL2, result file `results/e05/d5-r5-p0.003-z-baselines-2000000.json`):
+Evaluated on the same 2,000,000 held-out shots as the 4 and 6 December runs (`p = 0.003`, Z basis, 5 rounds, SI1000-like noise, `seed = 2000`; matching gives the same 12,010 errors) via `baselines.py` (12 workers in WSL2, result file `results/e05/d5-r5-p0.003-z-baselines-2000000.json`):
 
 | Decoder | Logical error | 95% Wilson CI | vs matching | vs correlated matching | Decode time (2M shots) |
 |---|---:|---:|---|---|---:|
@@ -81,7 +85,7 @@ Evaluated on the **exact same 2,000,000 held-out shots** (`p = 0.003`, Z basis, 
 | **Belief matching** (`beliefmatching`, 20 BP iters) | **0.485%** (9,704) | 0.476% – 0.495% | **19.2% fewer** ($p = 1.3\times 10^{-189}$) | **7.1% fewer** ($p = 2.9\times 10^{-27}$) | 298.1 s |
 | **Tesseract** (`tesseract-decoder`, `det_beam=15`) | **0.423%** (8,451) | 0.414% – 0.432% | **29.6% fewer** ($p < 10^{-300}$) | **19.1% fewer** ($p = 1.3\times 10^{-195}$) | 796.2 s |
 
-**The takeaway is decisive.** Both free, untrained classical decoders beat correlated matching—and our 300M-shot residual 3D CNN (0.520%, 32.2 h CPU)—by a wide margin. Tesseract cuts logical errors by nearly 30% over plain matching and 19% over correlated matching with zero training. Chasing a 1–2% synthetic-data gain over correlated matching with a larger CPU-trained CNN is the wrong target; the real open gap is real-hardware transfer (E6 on Willow).
+**The takeaway is clear.** Both free, untrained classical decoders beat correlated matching, and our 300M-shot residual 3D CNN (0.520%, 32.2 h CPU), by a wide margin. Tesseract cuts logical errors by nearly 30% over plain matching and 19% over correlated matching with zero training. Chasing a 1–2% synthetic-data gain over correlated matching with a larger CPU-trained CNN is the wrong target. Tesseract is also about 100 times slower than correlated matching, which is where the next question lies (see Next).
 
 ### What changed from the first attempt
 
@@ -89,17 +93,19 @@ The first run used 400,000 shots and the model learned nothing: it never flipped
 
 ### Cautions
 
-- The model was built on top of plain matching. Building it on correlated matching is the obvious next test, and might beat both at distance 5 or might not.
-- One error rate, one basis, one noise model, all simulated.
+- One error rate, one basis, one noise model (SI1000-like, see Design), all simulated.
 - The training budget was fixed, not tuned per distance. Distance 5 has three times the parameters and five times the input size for the same shots.
-- Belief matching and Tesseract, both stronger baselines, are not included yet.
+- Model initialisation is not seeded, and the checkpoint name omits epochs, batch, learning rate and width, so a stale checkpoint from another configuration can be resumed silently.
+- The same 2 million test shots have been used for every design decision since 4 December.
+- At distance 3, correlated matching is significantly worse than plain matching (p = 2e-17), which has not been explained.
 
 ## Next
 
-1. Done: data-scaling curve and the correlated base at distance 5 (section above). 300 million shots added (tie with correlated matching, gains flattening). Next on this line: a larger model, more seeds, and the correlated base with 30M or more shots.
-2. X basis and a second error rate.
-3. Belief matching and Tesseract as baselines.
-4. Then the pre-decoder design, and Google's public Willow data.
+Done: the data-scaling curve, the correlated base at 10M, belief matching and Tesseract, and Willow (E6). More shots or a bigger network on this design is not worth the GPU time: even a clear win over correlated matching would leave the model 19% behind Tesseract. From the [direction review](../../docs/reviews/2026-12-15-direction.md):
+
+1. **Decoder triage (E5b): done, see [TRIAGE.md](TRIAGE.md).** At distance 5, sending the 1% of shots where plain and correlated matching disagree to Tesseract closes 62% of the gap from correlated matching to Tesseract, for about 7% of Tesseract's compute. Ordering those shots by this network's score raises that to 86%. The learned arm beats the free signal at equal escalation (*p* = 10⁻³²), but on CPU its forward pass costs more than the escalations it saves. Free signals also work on distance-7 simulations and on Willow hardware data.
+2. Filler when a GPU would otherwise sit idle: X basis and p = 0.002 at distance 3; distance 7 at 30M shots, one seed plus control.
+3. Seed model construction, and record package versions, commit and a test-set hash in every result file.
 
 ## Run it
 
@@ -116,4 +122,11 @@ uv run python experiments/e05-honest-small-decoder/train.py --distance 5 --train
 uv run python experiments/e05-honest-small-decoder/train.py --distance 5 --train-shots 10000000 --test-shots 2000000 --epochs 4 --batch 4096 --seeds 0 --control-seeds 0 --base correlated --device cpu --label cpu
 ```
 
-100 million shots at distance 5 need about 30 GB of RAM. Add `--packed` to keep training shots bit-packed (25 bytes a shot instead of 136, about 8% slower); the 300M run used it and peaked near 8 GB.
+100 million shots at distance 5 need about 30 GB of RAM. Add `--packed` to keep training shots bit-packed (about 17 bytes a shot instead of 136 at distance 5, about 8% slower; packed samples differ from the default path); the 300M run used it and peaked near 8 GB.
+
+The strong baselines need `beliefmatching` and `tesseract-decoder`, which are not yet declared in `pyproject.toml`:
+
+```
+uv pip install beliefmatching tesseract-decoder
+uv run python experiments/e05-honest-small-decoder/baselines.py --distance 5 --test-shots 2000000 --seed 2000
+```
