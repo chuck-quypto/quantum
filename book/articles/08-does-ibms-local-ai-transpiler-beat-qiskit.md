@@ -1,5 +1,7 @@
 # Does IBM's local AI transpiler beat Qiskit?
 
+> **Under revision (2026-12-15).** This article's comparison rests on E12, whose metric counts different gate sets on each side (the AI pass manager's output is never translated to native gates). The gate-count and depth results and the practical rule should not be relied on until E12 is fixed and rerun; this article will be rewritten from the new numbers. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C1).
+
 *Article 8 of the series. Built from E12 (`experiments/e12-ai-transpiler-bench/`). Every circuit is compiled to the same 133-qubit IBM Heron topology (`FakeTorino`) with two-qubit gate count, depth, and wall-clock time reported together.*
 
 In 2026 IBM moved its AI-powered transpiler passes—learned routing and linear-function synthesis—out of the cloud so they download and run locally on your own machine (`qiskit-ibm-transpiler`). The release notes did not include a benchmark table comparing them against Qiskit's own built-in optimizer.

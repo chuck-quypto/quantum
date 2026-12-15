@@ -1,5 +1,7 @@
 # E12. IBM's local AI transpiler against Qiskit
 
+> **Under revision (2026-12-15).** The two-qubit gate and depth comparison counts different gate sets on each side: the AI pass manager's output is never translated to native gates, so its untranslated `cp` and `unitary` gates are not counted. The −31.8% two-qubit and 59%-shallower headlines, the 21–18 split and the Wilcoxon tests are not supported until the metric is fixed and the benchmark rerun. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C1).
+
 Status: **Complete (11 December 2026).** 42 circuits across 5 families (`qft`, `quantum_volume`, `efficient_su2`, `zz_feature_map`, `random_clifford`; 10–30 qubits, 3 seeds each) compiled to 133-qubit `FakeTorino` (IBM Heron topology) comparing Qiskit `opt1`/`opt2`/`opt3` against IBM's local AI pass manager (`qiskit_ibm_transpiler` 0.19.0, `generate_ai_pass_manager(optimization_level=3, ai_optimization_level=3, coupling_map=backend.coupling_map, ai_layout_mode="keep", include_ai_synthesis=True)`). Raw results: `results/e12/transpiler-bench.json`.
 
 ## Results (42 circuits, `FakeTorino`)

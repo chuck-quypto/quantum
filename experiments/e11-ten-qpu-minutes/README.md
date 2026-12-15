@@ -1,5 +1,7 @@
 # E11. An agent, ten QPU minutes, and a target
 
+> **Under revision (2026-12-15).** The formula F = ½(P₀ + P₁ + ⟨X^⊗12⟩) is not a GHZ fidelity, so "certifies genuine 12-qubit entanglement" is withdrawn. "Depth beat gate count" is confounded by layout, the decoupling comparison is two single runs in separate jobs, and no agent was involved. The "~14 QPU seconds" are hardcoded fallback values, not measured usage. The raw counts stand. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2 and C5).
+
 Status: **Complete (11 December 2026).** 12-qubit GHZ state preparation on real 156-qubit IBM Heron hardware (`ibm_fez`, jobs `dce8tpvamn1s73ar6jfg` & `dce8tugm0k8s738m6280`, 4,096 shots each, ~14 QPU seconds via `BudgetGuard`). Raw results: `results/e11/ghz12-hardware.json`.
 
 ## Results (12-qubit GHZ on `ibm_fez`, 4,096 shots)

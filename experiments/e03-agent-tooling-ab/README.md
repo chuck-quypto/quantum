@@ -1,5 +1,7 @@
 # E3. Do MCP servers and skills make agents better at Qiskit?
 
+> **Under revision (2026-12-15).** In the `docs` and `skills` arms the agent never called the docs server or read a skill (every run was one turn), so this measures the cost of offering tools, not whether they help. With at most three discordant pairs per comparison the test could not detect an effect. Most of the "34 failing references" are our environment, not Qiskit drift. The stale pilot section below contradicts the results; treat this as a pilot. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C6).
+
 IBM ships tool servers and skill packs for coding agents and has published no measurement of whether they help. This experiment runs the same tasks in four setups and compares pass rates on hidden tests.
 
 | Setup | What the agent may use |

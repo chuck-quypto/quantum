@@ -32,18 +32,20 @@ Which extras each experiment needs: E1, E2 and E4 run on the core. E3 needs `age
 
 ## Experiments so far
 
+> **Under revision (2026-12-15).** A [consistency review](docs/reviews/2026-12-15-consistency-review.md) found that the E12 and E8 conclusions, the neural-decoder half of E6, E11's fidelity claims and the QPU seconds reported for E9 and E11 are not supported by the code, and that E3 answers a narrower question than stated. Rows marked *under revision* below should not be cited until fixed.
+
 | | Experiment | State |
 |---|---|---|
 | E1 | [Referee kit](experiments/e01-referee-kit/): can public models find cheaper arithmetic circuits? | Referee and search loop built. One real search run on popcount ($6.59). |
 | E2 | [One arcsin, two numbers](experiments/e02-arcsin-reconciliation/): reconciling 32× and 290× | **Complete.** Reconciled on qubits × T and verified against DeepMind's Lean 4 spec. |
-| E3 | [Do MCP servers and skills help agents at Qiskit?](experiments/e03-agent-tooling-ab/) | **Complete.** 189-run 4-arm A/B (`bare` 89.6%, `docs` 83.3%, `skills` 91.5% at 2.1× cost, `repair` 82.6%; no significant win over `bare`). |
+| E3 | [Do MCP servers and skills help agents at Qiskit?](experiments/e03-agent-tooling-ab/) | **Complete, under revision.** 189-run 4-arm A/B (`bare` 89.6%, `docs` 83.3%, `skills` 91.5% at 2.1× cost, `repair` 82.6%; no significant win over `bare`). |
 | E4 | [A Stim workflow benchmark](experiments/e04-stim-workflow-bench/) | 29 tasks with validated checkers. One model scored 29/29 ($1.43). |
 | E5 | [The honest small decoder](experiments/e05-honest-small-decoder/) | **Complete.** Beats matching at d=3; ties correlated matching at d=5 (300M shots: 0.520% vs 0.522%), behind belief matching (0.485%) and Tesseract (0.423%). |
-| E6 | [Fine-tuning open decoders on real Willow data](experiments/e06-willow-finetune/) | **Complete.** On 10k Willow d=7 shots: Tesseract 1.020%, correlated matching 1.320%, plain matching 2.750%, residual 3D CNN 2.750% (0 flips), fine-tuned NTU `d7.pth` transformer 11.72%–13.32% (5.90 Colab L4 CCUs). |
-| E8 | [Replicating the IonQ LLM head](experiments/e08-ionq-llm-head/) | **Complete.** 20 seeds on SST-2: classical baselines 84.7–88.8%; 10q entangled PQC collapsed to chance (50.2% / 49.7%). |
-| E9 | [Quantum kernel collapse](experiments/e09-quantum-kernel-collapse/) | **Complete.** Simulator variance collapses >38,000×; real `ibm_fez` (10 QPU s) drops 16.6× from 4q to 6q. |
-| E11 | [Ten free minutes on a quantum computer](experiments/e11-ten-qpu-minutes/) | **Complete.** 12-qubit GHZ on `ibm_fez` (14 QPU s): `linear_opt0` 0.5395, `tree_opt3` 0.6714, `tree_opt3_dd` 0.6129. |
-| E12 | [IBM's local AI transpiler vs Qiskit](experiments/e12-ai-transpiler-bench/) | **Complete.** 42 circuits on 133Q `FakeTorino`: cuts median depth 59%, but Qiskit `opt3` wins 21–18 on 2Q gates at 22× the speed. |
+| E6 | [Fine-tuning open decoders on real Willow data](experiments/e06-willow-finetune/) | **Complete, under revision.** On 10k Willow d=7 shots: Tesseract 1.020%, correlated matching 1.320%, plain matching 2.750%, residual 3D CNN 2.750% (0 flips), fine-tuned NTU `d7.pth` transformer 11.72%–13.32% (5.90 Colab L4 CCUs). |
+| E8 | [Replicating the IonQ LLM head](experiments/e08-ionq-llm-head/) | **Complete, under revision.** 20 seeds on SST-2: classical baselines 84.7–88.8%; 10q entangled PQC collapsed to chance (50.2% / 49.7%). |
+| E9 | [Quantum kernel collapse](experiments/e09-quantum-kernel-collapse/) | **Complete, under revision.** Simulator variance collapses >38,000×; real `ibm_fez` (10 QPU s) drops 16.6× from 4q to 6q. |
+| E11 | [Ten free minutes on a quantum computer](experiments/e11-ten-qpu-minutes/) | **Complete, under revision.** 12-qubit GHZ on `ibm_fez` (14 QPU s): `linear_opt0` 0.5395, `tree_opt3` 0.6714, `tree_opt3_dd` 0.6129. |
+| E12 | [IBM's local AI transpiler vs Qiskit](experiments/e12-ai-transpiler-bench/) | **Complete, under revision.** 42 circuits on 133Q `FakeTorino`: cuts median depth 59%, but Qiskit `opt3` wins 21–18 on 2Q gates at 22× the speed. |
 
 ## House rules
 

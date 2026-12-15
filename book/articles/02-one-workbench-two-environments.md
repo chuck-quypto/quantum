@@ -1,5 +1,7 @@
 # One workbench, two environments
 
+> **Under revision (2026-12-15).** The "24.0 QPU seconds" are hardcoded fallback values, not measured usage. The E3 result measures the cost of offering tools the agent never used. No Gemini run is in the ledger, so the sentence calling Gemini the second model in every comparison is not accurate. The API and Colab totals are correct. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, C6 and M7).
+
 *Article 2 of the series. Updated 12 December 2026 with measured ledger totals across nine logged experiments (E1–E12), our local 4-arm E3 agent-tooling experiment, headless Colab L4 runs, and real IBM QPU time.*
 
 This series reruns claims about AI and quantum computing. To do that we need one place where an AI coding agent can write a circuit, simulate it, decode an error-correction experiment, train a small neural network, and occasionally send a job to a real quantum computer, without each task needing its own setup. This article describes that place, why it is shaped the way it is, and what it costs.

@@ -1,5 +1,7 @@
 # E9. Watching a quantum kernel collapse, on a simulator and on a real chip
 
+> **Under revision (2026-12-15).** The "~10 QPU seconds" is a hardcoded fallback value, not measured usage. The quantum kernel was not bandwidth-tuned while the classical baseline was, and the 16.6× hardware drop mirrors the exact simulation of the same points, so it is not independent evidence of collapse. The simulator trend stands with these caveats. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, M5 and M6).
+
 Status: **Complete (11 December 2026).** Simulator concentration sweep ($n = 2 \dots 14$ qubits) + live 156-qubit IBM Heron QPU (`ibm_fez`, job `dce8ti597ukc738s7000`, 56 circuits × 1,024 shots, ~10 QPU seconds via `BudgetGuard`). Raw results: `results/e09/kernel-collapse.json`.
 
 ## Simulator concentration sweep (binary digits 0 vs 1, PCA-projected, 5-fold CV)
