@@ -1,0 +1,21 @@
+self-test mlp_matched                test=0.932 train=1.000
+self-test pqc_no_entangle_bounded    test=0.932 train=1.000
+self-test pqc_no_entangle_tanh_pi    test=0.506 train=1.000
+self-test pqc_entangled_bounded      test=0.533 train=1.000
+self-test logistic_regression          test=0.944
+self-test PASSED
+[n_tr=512] seed 1: logistic_regression=0.881 svm_tuned=0.886 ionq_style=0.834 ionq_style_shuffled_control=0.540
+[n_tr=512] seed 0: logistic_regression=0.878 svm_tuned=0.877 ionq_style=0.825 ionq_style_shuffled_control=0.491
+[n_tr=512] seed 4: logistic_regression=0.880 svm_tuned=0.886 ionq_style=0.799 ionq_style_shuffled_control=0.541
+[n_tr=512] seed 3: logistic_regression=0.893 svm_tuned=0.891 ionq_style=0.796 ionq_style_shuffled_control=0.548
+[n_tr=512] seed 2: logistic_regression=0.877 svm_tuned=0.904 ionq_style=0.815 ionq_style_shuffled_control=0.549
+[n_tr=512] seed 7: logistic_regression=0.881 svm_tuned=0.893 ionq_style=0.849 ionq_style_shuffled_control=0.451
+[n_tr=512] seed 5: logistic_regression=0.865 svm_tuned=0.889 ionq_style=0.841 ionq_style_shuffled_control=0.538
+[n_tr=512] seed 6: logistic_regression=0.878 svm_tuned=0.899 ionq_style=0.812 ionq_style_shuffled_control=0.552
+[n_tr=512] seed 8: logistic_regression=0.877 svm_tuned=0.882 ionq_style=0.842 ionq_style_shuffled_control=0.507
+[n_tr=512] seed 9: logistic_regression=0.882 svm_tuned=0.889 ionq_style=0.807 ionq_style_shuffled_control=0.472
+[n_tr=512] logistic_regression            test=87.92% ± 0.50% train=98.6%
+[n_tr=512] svm_tuned                      test=88.97% ± 0.55% train=98.0%
+[n_tr=512] ionq_style                     test=82.19% ± 1.34% train=91.1%
+[n_tr=512] ionq_style_shuffled_control    test=51.89% ± 2.60% train=76.0%
+wrote results/e08/sst2-10seeds-10q-v2-800ep.json in 7629.5s
