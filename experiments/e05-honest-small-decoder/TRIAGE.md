@@ -38,6 +38,17 @@ Logical errors out of 2,000,000 shots. Correlated matching alone: 10,449 (0.522%
 | 5% | 10,320 | 9,523 | 8,964 (74%) | 8,737 | **8,509 (97%)** | 8,451 |
 | 20% | 10,023 | 8,838 | 8,659 (90%) | 8,456 | **8,450 (100%)** | 8,451 |
 
+**The 100M-shot model** (the GPU thread's checkpoint, `results/e05/models/d5-r5-p0.003-z-100000000-packed-...-s0.pt`, scored by `--model`; result `triage-d5-r5-p0.003-z-2000000-learn100M.json`) picks shots better again. Base: correlated matching.
+
+| Escalated | `disagree` (free) | `learned+disagree`, 10M | `learned+disagree`, 100M | `learned`, 100M |
+|---:|---:|---:|---:|---:|
+| 0.1% | 10,074 | 10,314 | 10,403 | 10,182 |
+| 0.5% | 9,301 | 8,953 | 8,710 (87%) | 9,540 |
+| 1% | 9,212 (62%) | 8,728 (86%) | **8,538 (96%)** | 9,175 |
+| 5% | 8,964 | 8,509 | 8,453 (100%) | 8,646 |
+
+With the 100M model, escalating 1% of shots gets 96% of Tesseract's improvement. Both models are single seeds, and the two have no paired test against each other. Below 0.5% on the correlated base, the free signal still wins: ordering the disagreement set by the network is worse there than ordering it by correlated matching's weight.
+
 With plain matching as the base the curves above 0.5% are the same (the disagreement set already contains every shot where the two matchers differ); below 0.5% `learned+disagree` is better on the plain base (0.1%: 10,789 against 11,079 for `disagree`).
 
 What this shows:
@@ -65,8 +76,9 @@ Total cost as a share of running Tesseract on every shot (417 s wall for 2 milli
 | correlated matching only | 0% | 2% | 2% |
 | `disagree`, 1% escalated | 62% | 7% | 7% |
 | `disagree`, 5% escalated | 74% | 19% | 19% |
-| `learned+disagree`, 1% escalated | 86% | 27% | 6% |
-| `learned+disagree`, 5% escalated | 97% | 35% | 14% |
+| `learned+disagree`, 1% escalated (10M model) | 86% | 27% | 6% |
+| `learned+disagree`, 1% escalated (100M model) | 96% | 28% | 7% |
+| `learned+disagree`, 5% escalated (10M model) | 97% | 35% | 14% |
 | Tesseract on every shot | 100% | 100% | 100% |
 
 So:
@@ -75,11 +87,13 @@ So:
 - **With a cheap forward pass, the learned score is clearly better.** At 1% escalation it closes 86% of the gap for about the same compute as `disagree`, and at 5% it is level with Tesseract (97%, within noise) for about a seventh of the cost.
 - **On this CPU, the network's forward pass dominates the cost.** Then the learned recipe is a point on the trade-off curve, not a clean win: 86% of the gap for 27% of the compute, against 74% for 19%.
 
+The 100M row uses a second timing run (`--time-escalated 2000`, while the distance-7 training shared the CPU). Its two random rows differ by 12%, so its escalated-shot cost of 5.4% of a full run, against 3.9% for the 10M model, is rough. In the timing files, `tesseract_per_shot_cpu_seconds` is 10 times too small: the script multiplied by the timing run's 2 workers, not the 20 that did the decode. The correct value is 0.0042 s, as in the free-signal run. Fixed in `triage.py` for future runs.
+
 These are compute shares from one machine, not a latency budget for real-time decoding.
 
 ## Cautions
 
-- One training seed for the learned arm, one noise model, one error rate, simulated data. The learned model was trained on 10M shots; the 100M checkpoint from the GPU thread will be scored when it lands.
+- One training seed for each learned model (10M on CPU here, 100M on GPU from the GPU thread), one noise model, one error rate, simulated data.
 - The learned network was trained to predict plain matching's errors, not Tesseract's disagreements. Training it directly on "base differs from Tesseract" is the obvious next step and may do better.
 - The matching-weight *gap* (the weight difference to the best solution with the opposite logical outcome) was in the plan but was not built. PyMatching does not give it directly, and making it needs the observable turned into a boundary split. The plain solution weights tested here are a weaker stand-in.
 - The learned model's initial weights are not seeded (as in `train.py`), so a rerun gives a slightly different model.
