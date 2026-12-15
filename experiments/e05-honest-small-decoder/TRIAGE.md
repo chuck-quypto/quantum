@@ -77,7 +77,7 @@ Total cost as a share of running Tesseract on every shot (417 s wall for 2 milli
 | `disagree`, 1% escalated | 62% | 7% | 7% |
 | `disagree`, 5% escalated | 74% | 19% | 19% |
 | `learned+disagree`, 1% escalated (10M model) | 86% | 27% | 6% |
-| `learned+disagree`, 1% escalated (100M model) | 96% | 27% to 28% | 6% to 7% |
+| `learned+disagree`, 1% escalated (100M model) | 96% | 28% | 7% |
 | `learned+disagree`, 5% escalated (10M model) | 97% | 35% | 14% |
 | Tesseract on every shot | 100% | 100% | 100% |
 
