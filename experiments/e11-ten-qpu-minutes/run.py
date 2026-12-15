@@ -21,7 +21,7 @@ from dotenv import load_dotenv
 from qiskit import QuantumCircuit
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from qiskit_aer import AerSimulator
-from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
+from qiskit_ibm_runtime import QiskitRuntimeService
 from qiskit_ibm_runtime.fake_provider import FakeTorino
 
 from qwb.qpu import BudgetGuard, account_usage_seconds, capped_sampler, estimate_sampler_seconds
