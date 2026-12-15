@@ -1,0 +1,2 @@
+belief_matching        err=0.00485 (9704/2000000) in 407.7s
+wrote results/e05/d5-r5-p0.003-z-baselines-2000000-bmcheck-ubuntu.json in 409.1s

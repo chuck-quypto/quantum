@@ -2,7 +2,7 @@
 
 Existing benchmarks test whether a model can write a quantum circuit. None tests the daily loop of error-correction work: build a memory experiment, derive its error model, decode it, and report a number that is right. This benchmark does, with every answer checked numerically.
 
-Status: **Version 1 complete, and too easy** (see First score). Version 2 is in progress.
+Status: **Version 1 complete, and too easy** (see First score). Version 2 is built and scored once: 17 of 17 with the bare setup.
 
 ## What is here
 
@@ -53,15 +53,11 @@ Version 2 is 17 new tasks in `tasks_v2.py`, built for what version 1 lacked. Eac
 
 Checks are exact where the answer is exact, compare detector error models where the answer is a noisy circuit, and use statistical tolerances (5 standard errors or a stated band) for Monte Carlo answers. The threshold band was tested against two other valid methods (bisection and a wider grid fit, three seeds each): all six estimates fell within 0.0008 of the reference.
 
-### First version 2 score (partial, 15 December 2026)
+### First version 2 score (15 December 2026)
 
-Claude Code, default model (Fable 5.2 at the time), no tools, one reply per task, run on the Windows machine because headless Claude cannot sign in from a cloud session. **8 of 8 tasks run so far passed**: code-1 to code-4, noise-1 to noise-3 and fault-1, at about $0.17 a task. The run stopped at its spending cap before fault-2, the threshold, decoder, size and dem tasks. Those are the tasks built to separate setups, so this is not yet a score for the suite. Solutions are on branch `e04-v2-bare-score` (PR 9).
+Claude Code, default model (Fable 5.2 at the time), no tools, one reply per task, run on the Windows machine because headless Claude cannot sign in from a cloud session: **17 of 17** (95% interval 82% to 100%), for $2.93 across the 17 ledger entries. The run was made in two parts because it reached a spending cap after 8 tasks, so `score.json` has costs only for the last 9; the ledger has all 17.
 
-To finish (it skips tasks that already have a saved solution):
-
-```
-uv run python experiments/e04-stim-workflow-bench/agent.py --suite v2 --setup bare
-```
+The bare setup already passes everything, so version 2 cannot show a gain from tools or repair for this model either. One run per task cannot rule out a modest failure rate. Solutions are in `results/e04/claude-default-bare-v2/`.
 
 ### Still open
 

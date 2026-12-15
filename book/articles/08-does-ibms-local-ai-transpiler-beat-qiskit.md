@@ -1,33 +1,59 @@
 # Does IBM's local AI transpiler beat Qiskit?
 
-> **Withdrawn, 15 December 2026.** The first version of this article reported that IBM's local AI transpiler cut median circuit depth by 59% and mean two-qubit gates by 32% against Qiskit `opt3`, and gave a practical rule for when to use it. Those numbers came from a broken metric, explained below, and are withdrawn. We make no claim about how the AI transpiler compares with Qiskit until the benchmark is fixed and rerun; this article will then be rewritten from the new numbers, whatever they show. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C1) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (C1).
+> **Rewritten 15 December 2026.** The first version of this article reported that IBM's local AI transpiler cut median circuit depth by 59% and mean two-qubit gates by 32% against Qiskit `opt3`. Those numbers came from counting the AI's output in different gates from Qiskit's, and they were withdrawn the same morning. This version is built from the corrected benchmark (E12 v2). The short answer changed: on gate count it is a tie, on depth the AI is somewhat better, and it is much slower. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C1) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (C1) for what went wrong.
 
-*Article 8 of the series. Built from E12 (`experiments/e12-ai-transpiler-bench/`). Every circuit is compiled to the same 133-qubit IBM Heron topology (`FakeTorino`) with two-qubit gate count, depth, and wall-clock time reported together.*
+*Article 8 of the series. Built from E12 v2 (`experiments/e12-ai-transpiler-bench/`). Every circuit is compiled for the same 133-qubit IBM Heron device model (`FakeTorino`), and two-qubit gates, depth and compile time are reported together.*
 
-In 2026 IBM moved its AI-powered transpiler passes—learned routing and linear-function synthesis—out of the cloud so they download and run locally on your own machine (`qiskit-ibm-transpiler`). The release notes did not include a benchmark table comparing them against Qiskit's own built-in optimizer.
+In 2026 IBM made its AI transpiler passes (learned routing and learned synthesis of linear functions) run locally through `qiskit-ibm-transpiler`, with the models downloaded to your own machine. We wanted to know whether they beat Qiskit's own optimizer, and by how much.
 
-Compiler benchmarks are notoriously easy to flatter: report whichever single metric improved (depth, or two-qubit gates, or one cherry-picked circuit family) and leave out compile time. We set out to report all three metrics on a 42-circuit suite, and then flattered one side by accident in a different way: by counting its gates in different units.
+## What we got wrong the first time
 
-## The benchmark suite
+A compiler takes a circuit written in convenient gates and rewrites it into the gates a chip actually runs, placing the circuit's qubits on the chip and adding SWAPs where two qubits that must interact are not neighbours. The number that matters most is two-qubit gates on the chip, because they carry most of the error.
 
-We compiled **42 circuits** across five standard families—**QFT**, **Quantum Volume**, **EfficientSU2** (circular entanglement), **ZZFeatureMap** (linear entanglement), and **Random Clifford**—spanning 10 to 30 qubits (3 seeds each) onto Qiskit's 133-qubit `FakeTorino` Heron backend.
+We gave Qiskit the full device description, so its output came back in the chip's native gates (`cz`, `rz`, `sx`). We gave the AI pass manager only the chip's wiring map, so its output came back routed but never translated. Then we counted "two-qubit gates" by name. On the AI side that counted the SWAPs and skipped the controlled-phase and generic two-qubit blocks that do the actual work. A 10-qubit Quantum Volume circuit came out at 110 "two-qubit gates", below the 114 that any exact compilation of that circuit needs. The flattering headline was a units error.
 
-Every circuit was compiled with:
-- Standard Qiskit `transpile(..., optimization_level=1, 2, 3)`
-- IBM's local AI pass manager (`generate_ai_pass_manager(optimization_level=3, ai_optimization_level=3, coupling_map=backend.coupling_map, ai_layout_mode="keep", include_ai_synthesis=True)`)
+## How the rerun works
 
-Note one practical engineering catch: under Qiskit 2.6.3, the default `ai_layout_mode="optimize"` threw a `KeyError` in `ApplyLayout` on `FakeTorino`; switching to `ai_layout_mode="keep"` with the explicit `coupling_map` ran cleanly across all 42 circuits with no IBM API token required.
+We made three changes, and each one is a check that would have caught the first mistake.
 
-## What went wrong
+1. **Same units.** Every method gets the full device, and a referee rejects any output containing a gate the chip cannot run. Two-qubit gates are counted by how many qubits a gate touches, never by its name.
+2. **Same computation.** On 5-qubit versions of every circuit, we simulate the input and each compiled output on random entangled input states, undoing the qubit placement the compiler reports. If that fails, a second check searches every placement, to tell a wrong circuit from right gates with a wrongly reported placement.
+3. **A floor and controls.** Each Quantum Volume output must use at least three two-qubit gates per generic block. And before trusting the referee on the AI, we tested it on Qiskit alone: Qiskit's output passes, deleting one gate fails, and the first run's pipeline fails the native-gate check.
 
-Qiskit's `transpile` was given the full backend, so its output was translated to the chip's native gates (`cz`, `sx`, `rz`). The AI pass manager was given only the coupling map, and its output was never translated. Our metric then counted as "two-qubit gates" only gates with native or SWAP names. On the AI side that meant counting mostly SWAPs and skipping the controlled-phase and two-qubit `unitary` gates that carry the actual computation.
+We also stopped pretending to have 42 independent data points. QFT is the same circuit for every seed, and EfficientSU2 and ZZFeatureMap differ only in rotation angles, which do not change gate counts. Counted honestly, the suite is 24 distinct circuits from five families at 10 to 30 qubits. We compare per circuit with ratios, a bootstrap confidence interval and a sign test, and we exclude the AI's one-time model loading from its timing.
 
-The committed numbers show it by arithmetic. A 10-qubit QFT has 10 H, 45 controlled-phase and 5 SWAP gates. The AI row reported 98 gates in total and 43 "two-qubit gates": 98 − 43 = 55, exactly the 10 H and 45 controlled-phase gates left untranslated and uncounted. A 10-qubit Quantum Volume circuit has 50 generic two-qubit blocks, each needing up to three native two-qubit gates, so no exact compilation can use fewer than 150; we reported 110. Depth was likewise measured in an untranslated gate set on one side and native gates on the other.
+## Results
 
-So every comparison of gate counts and depth in the first version was between unlike quantities, and for QFT and Quantum Volume, where the AI looked strongest, the true comparison may well reverse. The suite also had far fewer independent circuits than its 42 rows suggest (QFT is identical across seeds, and two families differ only in rotation angles, which do not change gate counts), and the AI wall time included loading its models.
+With its default settings, where the AI also chooses the qubit placement, the AI pass manager against Qiskit `opt3`:
 
-## What the rerun will do
+| | AI ÷ Qiskit `opt3` (geometric mean) | 95% CI | AI better / worse / tie |
+|---|---:|---|---|
+| Two-qubit gates | 0.98 | 0.93 to 1.03 | 7 / 9 / 5 |
+| Circuit depth | 0.87 | 0.79 to 0.94 | 14 / 4 / 3 |
+| Compile time | about 14× slower | | median 0.62 s against 0.034 s |
 
-Translate every method's output to the same native gate set, count two-qubit gates by the number of qubits each gate acts on, check that each output is equivalent to its input on small sizes, and count each distinct circuit once. Then report depth, two-qubit gates and compile time together, as this article set out to do.
+That is 21 circuits, not 24, because the AI crashed on every QFT circuit in this mode (more below).
 
-The one lesson that survives is about benchmarks, not transpilers: before comparing two compilers, check that both outputs are in the same gate set and still compute the same thing.
+**Two-qubit gates: a tie.** The AI wins some circuits and loses others, and the interval sits on 1.0. It does better on EfficientSU2 (0.88) and random Cliffords (0.95) and worse on Quantum Volume (1.04, losing 6 of 8). On ZZFeatureMap both produce identical counts.
+
+**Depth: the AI is probably about 13% shallower.** It wins 14 of 18 circuits that differ, and the interval excludes 1.0, though a sign-test p of 0.03 on 21 circuits is not a settled result. The gain shows on every family except ZZFeatureMap.
+
+**Time: the AI is an order of magnitude slower.** Sub-second for most circuits, a few seconds for the largest. That matters in a loop that compiles thousands of circuits and not at all for a single hardware job.
+
+To separate the AI's routing from its choice of placement, we also forced both compilers onto the same fixed placement. There the AI and Qiskit tie on two-qubit gates (1.005) and the AI is about 6% shallower (0.94, interval 0.90 to 0.99). Both are far worse than either compiler choosing its own placement, so the original run's `keep` setting also handicapped the AI.
+
+## What the referee found along the way
+
+The equivalence check found no wrong circuits: every AI output computes its input. But it found three problems a user would hit.
+
+- **A crash.** In its default placement mode the AI pass manager raises a `KeyError` on every QFT circuit we gave it, from 5 to 30 qubits. The first run hit this too and switched modes to get around it.
+- **A wrong reported starting placement.** In 9 of 12 small outputs in default mode, the reported starting placement names qubits the circuit never touches. The reported final placement is correct, and that is the one Qiskit's tools use to map observables, so most workflows will not notice.
+- **A wrong reported final placement.** In the fixed-placement mode, on all three small QFT circuits, the gates are right but the reported final placement is reversed. That pattern fits Qiskit's level-3 optimizer removing the QFT's closing SWAPs without the AI stage recording the permutation. An expectation value computed through that layout would be computed on the wrong qubits.
+
+These come from one device model and one version of each package, and we have not yet confirmed them with IBM.
+
+## So, does it beat Qiskit?
+
+On gate count, no: it ties. On depth, it is likely a modest win, about 13%, at roughly 14 times the compile time, and it cannot compile QFT in its default mode. If depth is your bottleneck and compile time is not, it is worth trying on your circuits. Check the output's layout before you trust it.
+
+The lesson that outlived the first version is about benchmarks, not transpilers. Before comparing two compilers, put both outputs in the same gates, check that both still compute the input, and count how many independent circuits you really have. Each of those checks changed our answer.
