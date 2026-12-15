@@ -103,7 +103,7 @@ These are compute shares from one machine, not a latency budget for real-time de
 
 Baselines on 2,000,000 held-out shots (`results/e05/d7-r7-p0.003-z-baselines-2000000.json`): plain matching 0.244% (4,881), correlated matching 0.180% (3,590), belief matching 0.180% (3,606), Tesseract 0.134% (2,688; 25% fewer errors than correlated matching).
 
-**Belief matching does not beat correlated matching at distance 7** (1,227 against 1,211 discordant shots, *p* = 0.76), although it beat it by 7% at distance 5. A positive control on the same machine and install reproduces the distance-5 result exactly (9,704 errors, `d5-r5-p0.003-z-baselines-2000000-bmcheck-ubuntu.json`), so a broken install is unlikely. The likely cause is the fixed 20 belief-propagation iterations on a larger graph. That was not tested.
+**Belief matching does not beat correlated matching at distance 7** (1,227 against 1,211 discordant shots, *p* = 0.76), although it beat it by 7% at distance 5. A positive control on the same machine and install reproduces the distance-5 result exactly (9,704 errors, `d5-r5-p0.003-z-baselines-2000000-bmcheck-ubuntu.json`), so a broken install is unlikely. More belief-propagation iterations do not change this. On the first 300,000 of those shots, belief matching makes 526 errors at 20 iterations and 529 at 100, against 522 for correlated matching (*p* = 0.87 and 0.75; `bm_iters.py`, `d7-bm-iters-300000.json`). The tie looks real for this setup (SI1000, *p* = 0.003, Z basis). Why belief matching helps at distance 5 and not at 7 is not explained.
 
 Triage, free signals (`triage-d7-r7-p0.003-z-2000000.json`), errors out of 2,000,000:
 
