@@ -1,8 +1,8 @@
 # One workbench, two environments
 
-> **Under revision (2026-12-15).** The "24.0 QPU seconds" are hardcoded fallback values, not measured usage. The E3 result measures the cost of offering tools the agent never used. No Gemini run is in the ledger, so the sentence calling Gemini the second model in every comparison is not accurate. The API and Colab totals are correct. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, C6 and M7).
+> **Corrected 15 December 2026.** Three passages changed. The "24.0 QPU seconds" were fallback constants in our scripts, not measured usage; IBM's own figure, read back on 15 December, is 27 seconds. The E3 paragraph now says what that pilot measured: the cost of offering tools the agent never used, on a test too small to detect an effect. The sentence calling Gemini the second model in every comparison described the plan, not what ran: no Gemini run is in the ledger yet. The API and Colab totals are correct. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, C6, M7, M9 and M12).
 
-*Article 2 of the series. Updated 12 December 2026 with measured ledger totals across nine logged experiments (E1–E12), our local 4-arm E3 agent-tooling experiment, headless Colab L4 runs, and real IBM QPU time.*
+*Article 2 of the series. Updated 12 December 2026 with ledger totals across nine logged experiments (E1–E12), our local 4-arm E3 agent-tooling pilot, headless Colab L4 runs, and real IBM QPU jobs. Corrected 15 December 2026.*
 
 This series reruns claims about AI and quantum computing. To do that we need one place where an AI coding agent can write a circuit, simulate it, decode an error-correction experiment, train a small neural network, and occasionally send a job to a real quantum computer, without each task needing its own setup. This article describes that place, why it is shaped the way it is, and what it costs.
 
@@ -92,9 +92,9 @@ The driver is Claude Code, run either on the local machine or in a cloud session
 
 **Skills.** A skill is a short instruction file the agent loads when a task matches. This repo carries three of its own: how to build and report an error-correction memory experiment, a checklist for fair comparisons, and the rules for hardware. IBM publishes a larger set for Qiskit.
 
-**A second model.** Gemini's command-line agent is the second model under test in every comparison, and a reviewer of the first model's work.
+**A second model.** The plan is for Gemini's command-line agent to be the second model under test in every comparison, and a reviewer of the first model's work. As of mid-December no comparison has used it yet.
 
-Does any of this tooling make the agent better at quantum code? IBM has published no measurement. One independent study found that letting a model run its code and fix the errors was worth far more than giving it documentation ([arXiv:2603.22184](https://arxiv.org/abs/2603.22184)). Our experiment E3 ran the comparison directly on local Windows (189 controlled runs on `qhe-hard`, 27–28 paired tasks per arm, with live `qiskit-docs-mcp-server`):
+Does any of this tooling make the agent better at quantum code? IBM has published no measurement. One independent study found that letting a model run its code and fix the errors was worth far more than giving it documentation ([arXiv:2603.22184](https://arxiv.org/abs/2603.22184)). Our experiment E3 piloted the comparison on local Windows (189 runs on `qhe-hard`, 27–28 paired tasks per arm, with live `qiskit-docs-mcp-server`):
 
 | Setup | Runs | Pass rate | 95% Wilson CI | USD / solved | Sec / task |
 |---|---:|---:|---|---:|---:|
@@ -103,7 +103,7 @@ Does any of this tooling make the agent better at quantum code? IBM has publishe
 | `skills` (IBM skill pack) | 47 | **91.5%** | 80.1% – 96.6% | $0.283 (2.1×) | 6.7 s |
 | `repair` (shell + files) | 46 | 82.6% | 69.3% – 90.9% | $0.217 (1.6×) | 17.3 s |
 
-No tool setup beat `bare` significantly on paired exact McNemar tests (`p >= 0.25`), while `skills` more than doubled cost per solved task. We cover the full benchmark audit in Article 7 (*Do quantum coding benchmarks measure anything?*).
+No setup differed detectably from `bare` (paired exact McNemar tests, `p >= 0.25`), but the pilot could not have detected a real difference: only six tasks ever failed in any arm. And in the `docs` and `skills` setups the agent answered every task in one turn without calling the documentation server or reading a skill, so what it measured is the cost of offering tools on tasks the model already knows, not whether the tools help. That cost is real: `skills` more than doubled the cost per solved task. We cover the full benchmark audit in Article 7 (*Do quantum coding benchmarks measure anything?*).
 
 ## Where the computing happens
 
@@ -121,7 +121,7 @@ The 29-qubit limit is arithmetic. Simulating n qubits in full means storing 2 to
 
 Nothing here needs a research budget. The fixed costs are the two AI subscriptions most readers interested in this will already have: a Claude plan that includes Claude Code, and Google's AI Ultra, which bundles the Gemini agent with Colab units and some cloud credit. Google lists two Ultra tiers at 99.99 and 199.99 dollars a month. Quantum hardware is free at the scale we use it.
 
-The variable cost is model usage for long search loops. Across our first nine logged experiments (257 entries in `results/ledger.jsonl`: E1, E3, E4, E5, E6, E8, E9, E11, and E12), total list-price API spend was **$40.51** ($6.59 for E1, $32.48 for E3, $1.43 for E4, and $0 in API spend for E5, E6, E8, E9, E11, and E12), plus **5.90 Colab compute units** (2h 8m on a Colab L4 for E6's NTU `d7.pth` transformer fine-tuning) and **27 QPU seconds** on IBM's 156-qubit `ibm_fez` (17 s for E9 and 10 s for E11, as measured by IBM; out of our 600-second monthly free allowance). On a subscription the API cost shows up as rate limits: the 189-run E3 sweep reached Claude's weekly usage limit on its final task. Long loops need either a budget for metered usage or patience.
+The variable cost is model usage for long search loops. Across our first nine logged experiments (257 entries in `results/ledger.jsonl`: E1, E3, E4, E5, E6, E8, E9, E11, and E12), total list-price API spend was **$40.51** ($6.59 for E1, $32.48 for E3, $1.43 for E4, and $0 in API spend for E5, E6, E8, E9, E11, and E12), plus **5.90 Colab compute units** (2h 8m on a Colab L4 for E6's NTU `d7.pth` transformer fine-tuning) and **27 QPU seconds** on IBM's 156-qubit `ibm_fez` (17 s for E9 and 10 s for E11, as measured by IBM and read back on 15 December, out of a 600-second monthly free allowance). We first published 24 seconds; that figure was fallback constants our scripts wrote when IBM's usage call returned nothing, and the budget guard now reads usage from IBM and refuses to invent it. These totals cover experiment runs only: the agent sessions that wrote and drove the experiments, which cost more, are not in the ledger. On a subscription the API cost shows up as rate limits: the 189-run E3 sweep reached Claude's weekly usage limit on its final task. Long loops need either a budget for metered usage or patience.
 
 ## Try it
 
@@ -129,6 +129,6 @@ The variable cost is model usage for long search loops. Across our first nine lo
 git clone https://github.com/chuck-quypto/quantum.git
 cd quantum
 uv sync --extra notebooks --extra dev     # core, 0.7 GB
-uv run pytest                             # checks the referees work
+uv run pytest                             # checks the referees, ledger and QPU guard (torch tests skip on the core install)
 uv run python -m qwb.ledger               # prints cumulative cost totals
 ```
