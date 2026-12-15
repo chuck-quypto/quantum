@@ -1,0 +1,349 @@
+{
+ "model": "results/e05/models/d7-r7-p0.003-z-60000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.pt",
+ "train_shots": 60000000,
+ "validation_shots": 3000000,
+ "provenance": {
+  "git_commit": "56a351360f860fbf043e67a52bd0420e2c4f504b",
+  "git_dirty": true,
+  "torch": "2.15.0+cu132",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "numpy": "2.5.5",
+  "test_detectors_sha256": "cd5878b12d0877ef45be363fb105cc20cebb67c64673904e12a7af7e2fbb8e49"
+ },
+ "baselines": {
+  "matching": 0.0024405,
+  "correlated_matching": 0.001795
+ },
+ "original_grid": {
+  "threshold": 3.832885569429286,
+  "validation_error": 0.002336,
+  "error_rate": 0.002406,
+  "wilson95": [
+   0.0023390497368005565,
+   0.002474861816638132
+  ],
+  "flip_fraction": 9.75e-05,
+  "vs_matching": {
+   "only_a_wrong": 63,
+   "only_b_wrong": 132,
+   "p_value": 8.695970402474059e-07,
+   "a_rate": 0.002406,
+   "b_rate": 0.0024405
+  },
+  "vs_correlated_matching": {
+   "only_a_wrong": 2136,
+   "only_b_wrong": 914,
+   "p_value": 2.4027397492191225e-111,
+   "a_rate": 0.002406,
+   "b_rate": 0.001795
+  }
+ },
+ "fine_grid": {
+  "threshold": 3.3990873509931006,
+  "validation_error": 0.0023283333333333333,
+  "error_rate": 0.002406,
+  "wilson95": [
+   0.0023390497368005565,
+   0.002474861816638132
+  ],
+  "flip_fraction": 0.0001935,
+  "vs_matching": {
+   "only_a_wrong": 159,
+   "only_b_wrong": 228,
+   "p_value": 0.0005304778839274391,
+   "a_rate": 0.002406,
+   "b_rate": 0.0024405
+  },
+  "vs_correlated_matching": {
+   "only_a_wrong": 2160,
+   "only_b_wrong": 938,
+   "p_value": 1.492368649517755e-109,
+   "a_rate": 0.002406,
+   "b_rate": 0.001795
+  }
+ },
+ "validation_curve": [
+  {
+   "quantile": 0.9,
+   "threshold": -4.2045547485351555,
+   "validation_error": 0.097732
+  },
+  {
+   "quantile": 0.9205671765275718,
+   "threshold": -3.5945971981603106,
+   "validation_error": 0.077221
+  },
+  {
+   "quantile": 0.9369042655519807,
+   "threshold": -3.0217149403943555,
+   "validation_error": 0.060958
+  },
+  {
+   "quantile": 0.9498812766372727,
+   "threshold": -2.4741784753214615,
+   "validation_error": 0.048085666666666665
+  },
+  {
+   "quantile": 0.95,
+   "threshold": -2.4684090614318848,
+   "validation_error": 0.047967666666666665
+  },
+  {
+   "quantile": 0.9601892829446502,
+   "threshold": -1.965033471890576,
+   "validation_error": 0.03790366666666667
+  },
+  {
+   "quantile": 0.9683772233983162,
+   "threshold": -1.5000896848352476,
+   "validation_error": 0.029887666666666667
+  },
+  {
+   "quantile": 0.9748811356849042,
+   "threshold": -1.0678670388863867,
+   "validation_error": 0.023561
+  },
+  {
+   "quantile": 0.98,
+   "threshold": -0.6851287829875943,
+   "validation_error": 0.018657333333333335
+  },
+  {
+   "quantile": 0.9800473768503112,
+   "threshold": -0.6811992488148194,
+   "validation_error": 0.018612
+  },
+  {
+   "quantile": 0.9841510680753889,
+   "threshold": -0.3296779325368906,
+   "validation_error": 0.014747
+  },
+  {
+   "quantile": 0.9874107458820583,
+   "threshold": -0.008205892029190753,
+   "validation_error": 0.011756666666666667
+  },
+  {
+   "quantile": 0.99,
+   "threshold": 0.2802641421556419,
+   "validation_error": 0.009446666666666667
+  },
+  {
+   "quantile": 0.9920567176527572,
+   "threshold": 0.5476894371200522,
+   "validation_error": 0.007666666666666666
+  },
+  {
+   "quantile": 0.993690426555198,
+   "threshold": 0.7919081155623235,
+   "validation_error": 0.006300333333333333
+  },
+  {
+   "quantile": 0.9949881276637272,
+   "threshold": 1.0251123046236228,
+   "validation_error": 0.005263333333333333
+  },
+  {
+   "quantile": 0.995,
+   "threshold": 1.0281515753268888,
+   "validation_error": 0.005252
+  },
+  {
+   "quantile": 0.996018928294465,
+   "threshold": 1.2359499815705999,
+   "validation_error": 0.004474666666666667
+  },
+  {
+   "quantile": 0.9968377223398316,
+   "threshold": 1.4313618115501778,
+   "validation_error": 0.0038856666666666666
+  },
+  {
+   "quantile": 0.9974881135684904,
+   "threshold": 1.6155007605840823,
+   "validation_error": 0.0034633333333333335
+  },
+  {
+   "quantile": 0.998,
+   "threshold": 1.7883780651092074,
+   "validation_error": 0.0031233333333333334
+  },
+  {
+   "quantile": 0.9980047376850312,
+   "threshold": 1.7900946658970875,
+   "validation_error": 0.003122666666666667
+  },
+  {
+   "quantile": 0.9984151068075389,
+   "threshold": 1.9639877443600078,
+   "validation_error": 0.002877666666666667
+  },
+  {
+   "quantile": 0.9987410745882058,
+   "threshold": 2.1260628929980987,
+   "validation_error": 0.0027036666666666667
+  },
+  {
+   "quantile": 0.999,
+   "threshold": 2.2927222135067358,
+   "validation_error": 0.0025746666666666665
+  },
+  {
+   "quantile": 0.9992056717652757,
+   "threshold": 2.451715128902087,
+   "validation_error": 0.002485
+  },
+  {
+   "quantile": 0.9993690426555198,
+   "threshold": 2.6105838182462335,
+   "validation_error": 0.002423
+  },
+  {
+   "quantile": 0.9994988127663728,
+   "threshold": 2.7765719102579878,
+   "validation_error": 0.002376
+  },
+  {
+   "quantile": 0.9995,
+   "threshold": 2.7780661927461683,
+   "validation_error": 0.0023753333333333335
+  },
+  {
+   "quantile": 0.9996018928294464,
+   "threshold": 2.9413984182657993,
+   "validation_error": 0.0023536666666666667
+  },
+  {
+   "quantile": 0.9996837722339832,
+   "threshold": 3.0861626762838528,
+   "validation_error": 0.002341
+  },
+  {
+   "quantile": 0.999748811356849,
+   "threshold": 3.2459172119572814,
+   "validation_error": 0.0023333333333333335
+  },
+  {
+   "quantile": 0.9998004737685031,
+   "threshold": 3.3990873509931006,
+   "validation_error": 0.0023283333333333333
+  },
+  {
+   "quantile": 0.9998415106807539,
+   "threshold": 3.547623626075877,
+   "validation_error": 0.00233
+  },
+  {
+   "quantile": 0.9998741074588205,
+   "threshold": 3.702265128936324,
+   "validation_error": 0.0023313333333333333
+  },
+  {
+   "quantile": 0.9999,
+   "threshold": 3.832885569429286,
+   "validation_error": 0.002336
+  },
+  {
+   "quantile": 0.9999205671765276,
+   "threshold": 3.958954253009381,
+   "validation_error": 0.002340333333333333
+  },
+  {
+   "quantile": 0.9999369042655519,
+   "threshold": 4.094940034183312,
+   "validation_error": 0.002348666666666667
+  },
+  {
+   "quantile": 0.9999498812766373,
+   "threshold": 4.226545390293557,
+   "validation_error": 0.002351666666666667
+  },
+  {
+   "quantile": 0.9999601892829446,
+   "threshold": 4.371767999850224,
+   "validation_error": 0.002352
+  },
+  {
+   "quantile": 0.9999683772233983,
+   "threshold": 4.492653382262866,
+   "validation_error": 0.0023563333333333335
+  },
+  {
+   "quantile": 0.9999748811356849,
+   "threshold": 4.659239057537382,
+   "validation_error": 0.0023593333333333335
+  },
+  {
+   "quantile": 0.9999800473768503,
+   "threshold": 4.744230703801335,
+   "validation_error": 0.0023606666666666667
+  },
+  {
+   "quantile": 0.9999841510680754,
+   "threshold": 4.87252706697541,
+   "validation_error": 0.0023613333333333333
+  },
+  {
+   "quantile": 0.999987410745882,
+   "threshold": 4.964587346821736,
+   "validation_error": 0.002363333333333333
+  },
+  {
+   "quantile": 0.99999,
+   "threshold": 5.111987422683206,
+   "validation_error": 0.002364
+  },
+  {
+   "quantile": 0.9999920567176528,
+   "threshold": 5.213718513863058,
+   "validation_error": 0.002366
+  },
+  {
+   "quantile": 0.9999936904265552,
+   "threshold": 5.2945666169475345,
+   "validation_error": 0.002367
+  },
+  {
+   "quantile": 0.9999949881276637,
+   "threshold": 5.404058683538777,
+   "validation_error": 0.0023673333333333333
+  },
+  {
+   "quantile": 0.9999960189282945,
+   "threshold": 5.501064363200831,
+   "validation_error": 0.0023686666666666665
+  },
+  {
+   "quantile": 0.9999968377223398,
+   "threshold": 5.61574556735342,
+   "validation_error": 0.0023693333333333335
+  },
+  {
+   "quantile": 0.9999974881135685,
+   "threshold": 5.6570235387952,
+   "validation_error": 0.00237
+  },
+  {
+   "quantile": 0.9999980047376851,
+   "threshold": 5.6734133483820255,
+   "validation_error": 0.0023706666666666668
+  },
+  {
+   "quantile": 0.9999984151068075,
+   "threshold": 5.842691759641562,
+   "validation_error": 0.002371
+  },
+  {
+   "quantile": 0.9999987410745882,
+   "threshold": 5.954788889761241,
+   "validation_error": 0.0023713333333333334
+  },
+  {
+   "quantile": 0.999999,
+   "threshold": 6.049996412199457,
+   "validation_error": 0.0023716666666666665
+  }
+ ],
+ "wall_seconds": 646.6
+}
