@@ -3,3 +3,5 @@
 2026-12-15T06:13:48Z push failed after step d5_100m rc=0 (results are committed locally)
 2026-12-15T06:13:48Z start d3_x: --distance 3 --basis x --train-shots 10000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed --seeds 0 1 2 --control-seeds 0 --save-models --label w5
 2026-12-15T06:28:33Z end d3_x rc=0 after 14 min
+2026-12-15T06:28:35Z start d3_p002: --distance 3 --p 0.002 --train-shots 10000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed --seeds 0 1 2 --control-seeds 0 --save-models --label w5
+2026-12-15T06:42:52Z end d3_p002 rc=0 after 14 min
