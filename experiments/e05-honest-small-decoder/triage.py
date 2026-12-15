@@ -202,7 +202,8 @@ def main() -> None:
 
         split = load_willow_folder(args.willow)
         circuit, dem, det, obs = split.circuit, split.dem, split.det_test, split.obs_test
-        name = f"triage-willow-{split.name}"
+        # <patch>/<basis>/<rounds>: the last part alone (r10) is the same for d5 and d7, which would share a cache
+        name = "triage-willow-" + "-".join(Path(args.willow).resolve().parts[-3:])
         rounds = None
     else:
         rounds = args.rounds or args.distance

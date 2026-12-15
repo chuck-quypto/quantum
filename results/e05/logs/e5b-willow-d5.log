@@ -1,13 +1,13 @@
-triage-willow-r10: 10000 shots, 240 detectors
+triage-willow-d5_at_q4_7-Z-r10: 10000 shots, 240 detectors
 cached plain_pw in 0.0s
 cached corr_pw in 0.1s
-  tesseract 32/10000 shots, 1s, eta 230s
-  tesseract 672/10000 shots, 2s, eta 31s
+  tesseract 32/10000 shots, 1s, eta 244s
+  tesseract 672/10000 shots, 2s, eta 23s
   tesseract 1312/10000 shots, 3s, eta 17s
   tesseract 1952/10000 shots, 4s, eta 17s
   tesseract 2591/10000 shots, 4s, eta 12s
-  tesseract 3211/10000 shots, 6s, eta 12s
-  tesseract 3831/10000 shots, 6s, eta 10s
+  tesseract 3211/10000 shots, 5s, eta 11s
+  tesseract 3831/10000 shots, 6s, eta 9s
   tesseract 4451/10000 shots, 7s, eta 9s
   tesseract 5071/10000 shots, 9s, eta 9s
   tesseract 5691/10000 shots, 9s, eta 7s
@@ -17,7 +17,7 @@ cached corr_pw in 0.1s
   tesseract 8171/10000 shots, 12s, eta 3s
   tesseract 8791/10000 shots, 13s, eta 2s
   tesseract 9411/10000 shots, 14s, eta 1s
-cached tesseract in 14.2s
+cached tesseract in 14.0s
 
 base=matching err=0.04120 tesseract=0.02390 differ=0.0325
 fraction      disagree   corr_weight  plain_weight      n_events        random        oracle
@@ -48,4 +48,4 @@ fraction      disagree   corr_weight  plain_weight      n_events        random  
   0.2000       0.02450       0.02480       0.02460       0.02570       0.02770       0.02390
   0.5000       0.02370       0.02380       0.02390       0.02380       0.02740       0.02390
   1.0000       0.02390       0.02390       0.02390       0.02390       0.02390       0.02390
-wrote results/e05/triage-willow-r10.json in 14s
+wrote results/e05/triage-willow-d5_at_q4_7-Z-r10.json in 14s
