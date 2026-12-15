@@ -1,0 +1,199 @@
+=== W6 run start 2026-12-15T04:05:01Z HEAD 14b9834 backend ibm_fez
+--- a. E11 rehearse (no QPU)
+{
+ "linear_mid": {
+  "valid": true,
+  "qubits": [
+   107,
+   106,
+   105,
+   117,
+   125,
+   124,
+   123,
+   136,
+   143,
+   142,
+   141,
+   140
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 12,
+  "two_qubit_gates": 11,
+  "depth": 21,
+  "duration_us": 0.58
+ },
+ "tree": {
+  "valid": true,
+  "qubits": [
+   142,
+   122,
+   144,
+   117,
+   136,
+   121,
+   145,
+   126,
+   141,
+   123,
+   143,
+   105
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 14,
+  "two_qubit_gates": 26,
+  "depth": 26,
+  "duration_us": 0.9
+ },
+ "tree_dd": {
+  "valid": true,
+  "qubits": [
+   142,
+   122,
+   144,
+   117,
+   136,
+   121,
+   145,
+   126,
+   141,
+   123,
+   143,
+   105
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 14,
+  "two_qubit_gates": 26,
+  "depth": 26,
+  "duration_us": 0.9
+ },
+ "agent_1": {
+  "valid": true,
+  "qubits": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   16,
+   22,
+   23,
+   24
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 12,
+  "two_qubit_gates": 11,
+  "depth": 23,
+  "duration_us": 0.53
+ },
+ "agent_2": {
+  "valid": true,
+  "qubits": [
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   16,
+   21,
+   22,
+   23,
+   24
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 13,
+  "two_qubit_gates": 13,
+  "depth": 23,
+  "duration_us": 0.55
+ },
+ "agent_3": {
+  "valid": true,
+  "qubits": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   16,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 12,
+  "two_qubit_gates": 11,
+  "depth": 23,
+  "duration_us": 0.48
+ }
+}
+84 circuits per repeat; estimate 23.7 QPU s per repeat at 1024 shots (3 repeats: 71.1 s)
+[ideal Aer, 2s]
+| Arm | F pooled | 95% CI | F per repeat | Population | abs coherence | 2-setting bound |
+|---|---:|---|---|---:|---:|---:|
+| linear_mid | 0.998 | 0.992 to 1.004 | 0.998 | 1.000 | 0.498 | 1.000 |
+| tree | 1.000 | 0.994 to 1.006 | 1.000 | 1.000 | 0.500 | 1.000 |
+| tree_dd | 1.002 | 0.995 to 1.008 | 1.002 | 1.000 | 0.502 | 1.000 |
+| agent_1 | 1.004 | 0.998 to 1.010 | 1.004 | 1.000 | 0.504 | 1.000 |
+| agent_2 | 1.003 | 0.997 to 1.009 | 1.003 | 1.000 | 0.503 | 1.000 |
+| agent_3 | 0.999 | 0.994 to 1.006 | 0.999 | 1.000 | 0.499 | 1.000 |
+[noisy Aer, 131s]
+| Arm | F pooled | 95% CI | F per repeat | Population | abs coherence | 2-setting bound |
+|---|---:|---|---|---:|---:|---:|
+| linear_mid | 0.783 | 0.768 to 0.797 | 0.783 | 0.846 | 0.360 | 0.700 |
+| tree | 0.652 | 0.634 to 0.668 | 0.652 | 0.737 | 0.283 | 0.514 |
+| tree_dd | 0.641 | 0.624 to 0.658 | 0.641 | 0.742 | 0.270 | 0.512 |
+| agent_1 | 0.808 | 0.794 to 0.822 | 0.808 | 0.865 | 0.376 | 0.729 |
+| agent_2 | 0.845 | 0.832 to 0.858 | 0.845 | 0.896 | 0.397 | 0.787 |
+| agent_3 | 0.802 | 0.787 to 0.815 | 0.802 | 0.859 | 0.372 | 0.740 |
+wrote results/e11/redo/ibm_fez/rehearsal.json
+--- b. E11 hardware 04:08:08
+IBM allowance before repeat 0: used 27s, remaining 573s; guard remaining 198.0s; estimate 23.7s
+ibm_fez: operational=True pending_jobs=0
+submitted repeat 0: job dcgbq85q9bcs73a90370 (84 circuits, cap 48s)
+repeat 0: job dcgbq85q9bcs73a90370 used 25.00s (estimate 23.7s)
+IBM allowance before repeat 1: used 52s, remaining 548s; guard remaining 173.0s; estimate 23.7s
+ibm_fez: operational=True pending_jobs=0
+submitted repeat 1: job dcgbqi2sm80s73drtq8g (84 circuits, cap 48s)
+repeat 1: job dcgbqi2sm80s73drtq8g used 25.00s (estimate 23.7s)
+IBM allowance before repeat 2: used 77s, remaining 523s; guard remaining 148.0s; estimate 23.7s
+ibm_fez: operational=True pending_jobs=0
+submitted repeat 2: job dcgbqsasm80s73drtqjg (84 circuits, cap 48s)
+repeat 2: job dcgbqsasm80s73drtqjg used 25.00s (estimate 23.7s)
+| Arm | F pooled | 95% CI | F per repeat | Population | abs coherence | 2-setting bound |
+|---|---:|---|---|---:|---:|---:|
+| linear_mid | 0.735 | 0.725 to 0.743 | 0.733, 0.739, 0.733 | 0.798 | 0.336 | 0.642 |
+| tree | 0.663 | 0.654 to 0.673 | 0.660, 0.669, 0.661 | 0.717 | 0.305 | 0.530 |
+| tree_dd | 0.675 | 0.665 to 0.684 | 0.667, 0.685, 0.672 | 0.734 | 0.307 | 0.534 |
+| agent_1 | 0.704 | 0.694 to 0.713 | 0.701, 0.698, 0.713 | 0.783 | 0.312 | 0.610 |
+| agent_2 | 0.675 | 0.666 to 0.685 | 0.675, 0.686, 0.665 | 0.762 | 0.294 | 0.562 |
+| agent_3 | 0.686 | 0.677 to 0.695 | 0.676, 0.692, 0.691 | 0.778 | 0.297 | 0.586 |
+QPU seconds measured: 75.0
+--- c. E9 hardware 04:10:01
+IBM allowance: used 102s, remaining 498s; guard remaining 123.0s; estimate 45.8s; ibm_fez operational=True pending=0
+submitted E9 repeats job dcgbrglq9bcs73a904l0 (168 circuits, cap 60s)
+job dcgbrglq9bcs73a904l0 used 48.00s (estimate 45.8s)
+| n | exact var | QPU var (pooled) | 95% CI shot | 95% CI shot+pairs | debiased var | MAE vs exact | corr |
+|---:|---:|---:|---|---|---:|---:|---:|
+| 4 | 0.024273 | 0.016769 | 0.015906 to 0.017769 | 0.003065 to 0.034127 | 0.016729 | 0.0197 | 0.996 |
+| 6 | 0.003889 | 0.001969 | 0.001728 to 0.002261 | 0.000188 to 0.004799 | 0.001957 | 0.0085 | 0.991 |
+| 8 | 0.000097 | 0.000039 | 0.000029 to 0.000056 | 0.000009 to 0.000081 | 0.000036 | 0.0032 | 0.921 |
+| n | exact var | noisy sim var (pooled) | 95% CI shot | 95% CI shot+pairs | debiased var | MAE vs exact | corr |
+|---:|---:|---:|---|---|---:|---:|---:|
+| 4 | 0.024273 | 0.019714 | 0.018770 to 0.020720 | 0.003826 to 0.039703 | 0.019672 | 0.0109 | 0.999 |
+| 6 | 0.003889 | 0.002787 | 0.002485 to 0.003154 | 0.000238 to 0.007087 | 0.002774 | 0.0048 | 0.999 |
+| 8 | 0.000097 | 0.000072 | 0.000056 to 0.000098 | 0.000021 to 0.000161 | 0.000069 | 0.0014 | 0.986 |
+=== W6 runs done 2026-12-15T04:11:55Z; committing locally, not pushing
