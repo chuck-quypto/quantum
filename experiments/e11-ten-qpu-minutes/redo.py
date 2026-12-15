@@ -285,8 +285,19 @@ def build_arms(backend_name: str, target) -> tuple[dict, dict]:
     d = outdir(backend_name)
     for sol in sorted(d.glob("agent_*/solution.py")):
         name = sol.parent.name
+        cache, cache_q = sol.parent / "circuit.qpy", sol.parent / "qubits.json"
         try:
-            circ, qubits = build_agent_circuit(sol, d / "target.pkl")
+            # Agent code may search at random or against a clock, so the circuit is built once
+            # and frozen; later steps reuse the same circuit.
+            if cache.exists() and cache_q.exists():
+                with open(cache, "rb") as f:
+                    circ = qpy.load(f)[0]
+                qubits = json.loads(cache_q.read_text())
+            else:
+                circ, qubits = build_agent_circuit(sol, d / "target.pkl")
+                with open(cache, "wb") as f:
+                    qpy.dump(circ, f)
+                cache_q.write_text(json.dumps(qubits))
             arms[name] = (circ, qubits, False)
         except Exception as err:  # noqa: BLE001  a failed attempt is a result, recorded below
             report[name] = {"valid": False, "error": f"{type(err).__name__}: {err}"[:2000]}
