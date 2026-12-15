@@ -22,3 +22,4 @@ build/
 *.b8
 .DS_Store
 Thumbs.db
+!results/e05/models/*.pt
