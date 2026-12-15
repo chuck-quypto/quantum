@@ -35,7 +35,7 @@ ROOT = HERE.parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from ntu_model import (  # noqa: E402
+from ntu_model import (
     final_logits,
     layout_tensors,
     load_ntu_classes,
@@ -44,8 +44,8 @@ from ntu_model import (  # noqa: E402
     use_layout,
 )
 
-from qwb.ledger import Entry, Ledger  # noqa: E402
-from qwb.referees import stats  # noqa: E402
+from qwb.ledger import Entry, Ledger
+from qwb.referees import stats
 
 # Kept for the old tests and callers.
 predict_probs = predict_logits

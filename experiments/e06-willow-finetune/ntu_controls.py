@@ -30,10 +30,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
-from ntu_layout import choose_layout, reference_circuit, same_type_neighbour_fill  # noqa: E402
-from ntu_model import load_ntu_classes, load_ntu_model, predict_logits  # noqa: E402
+from ntu_layout import choose_layout, reference_circuit, same_type_neighbour_fill
+from ntu_model import load_ntu_classes, load_ntu_model, predict_logits
 
-from qwb.referees import stats  # noqa: E402
+from qwb.referees import stats
 
 
 def _write(path: Path, data: dict) -> None:

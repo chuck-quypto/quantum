@@ -8,7 +8,7 @@ import numpy as np
 import stim
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import ntu_layout  # noqa: E402
+import ntu_layout
 
 
 def _rotated_copy(circuit: stim.Circuit, A: np.ndarray, offset=(3.0, 5.0)) -> stim.Circuit:
