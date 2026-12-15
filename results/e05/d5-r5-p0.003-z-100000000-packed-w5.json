@@ -1,0 +1,100 @@
+{
+ "config": {
+  "distance": 5,
+  "rounds": 5,
+  "p": 0.003,
+  "basis": "z",
+  "train_shots": 100000000,
+  "test_shots": 2000000,
+  "epochs": 4,
+  "batch": 4096,
+  "lr": 0.002,
+  "width": 32,
+  "seeds": [
+   0
+  ],
+  "control_seeds": [],
+  "pos_weight": 0.0,
+  "device": "cuda",
+  "base": "matching",
+  "packed": true,
+  "label": "w5",
+  "save_models": true,
+  "noise": "SI1000",
+  "grid": [
+   6,
+   6,
+   6
+  ],
+  "detectors": 120,
+  "parameters": 486033
+ },
+ "baselines": {
+  "matching": {
+   "error_rate": 0.006005,
+   "wilson95": [
+    0.005898869368891152,
+    0.006113028358655692
+   ],
+   "per_round": 0.001206811532515173
+  },
+  "correlated_matching": {
+   "error_rate": 0.0052245,
+   "wilson95": [
+    0.005125532023246766,
+    0.005325368702663119
+   ],
+   "per_round": 0.0010492948460353868
+  }
+ },
+ "baseline_pair": {
+  "only_a_wrong": 2135,
+  "only_b_wrong": 3696,
+  "p_value": 7.075590391639995e-94,
+  "a_rate": 0.0052245,
+  "b_rate": 0.006005
+ },
+ "pos_weight": 12.974445560344716,
+ "validation_shots": 5000000,
+ "runs": [
+  {
+   "kind": "model",
+   "seed": 0,
+   "error_rate": 0.0053775,
+   "wilson95": [
+    0.0052770871559745395,
+    0.005479812982171675
+   ],
+   "flip_fraction": 0.0020215,
+   "threshold": 2.6906376266479555,
+   "train_seconds": 8811.0,
+   "vs_matching": {
+    "only_a_wrong": 1394,
+    "only_b_wrong": 2649,
+    "p_value": 5.467680542738369e-88,
+    "a_rate": 0.0053775,
+    "b_rate": 0.006005
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 3149,
+    "only_b_wrong": 2843,
+    "p_value": 8.115704307227111e-05,
+    "a_rate": 0.0053775,
+    "b_rate": 0.0052245
+   },
+   "model_file": "results/e05/models/d5-r5-p0.003-z-100000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.pt"
+  }
+ ],
+ "wall_seconds": 8992.8,
+ "torch": "2.15.0+cu132",
+ "provenance": {
+  "git_commit": "06a0602874dbbfd451a34f1cbadadd0bcff467d9",
+  "git_dirty": false,
+  "torch": "2.15.0+cu132",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "numpy": "2.5.5",
+  "test_detectors_sha256": "13088f7f375128e5a8832d8b034f7651ddd7eb39db5cbf97afea9ae1b25b5105"
+ },
+ "complete": true
+}

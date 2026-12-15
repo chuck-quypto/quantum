@@ -1,0 +1,185 @@
+{
+ "config": {
+  "distance": 3,
+  "rounds": 3,
+  "p": 0.003,
+  "basis": "x",
+  "train_shots": 10000000,
+  "test_shots": 2000000,
+  "epochs": 4,
+  "batch": 4096,
+  "lr": 0.002,
+  "width": 32,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "control_seeds": [
+   0
+  ],
+  "pos_weight": 0.0,
+  "device": "cuda",
+  "base": "matching",
+  "packed": true,
+  "label": "w5",
+  "save_models": true,
+  "noise": "SI1000",
+  "grid": [
+   4,
+   4,
+   4
+  ],
+  "detectors": 24,
+  "parameters": 174737
+ },
+ "baselines": {
+  "matching": {
+   "error_rate": 0.012574,
+   "wilson95": [
+    0.012420504121974322,
+    0.012729368370150596
+   ],
+   "per_round": 0.004226967136637005
+  },
+  "correlated_matching": {
+   "error_rate": 0.012964,
+   "wilson95": [
+    0.012808157758341375,
+    0.013121713235562422
+   ],
+   "per_round": 0.004359228631356127
+  }
+ },
+ "baseline_pair": {
+  "only_a_wrong": 4242,
+  "only_b_wrong": 3462,
+  "p_value": 6.524643818147024e-19,
+  "a_rate": 0.012964,
+  "b_rate": 0.012574
+ },
+ "pos_weight": 8.879263813530402,
+ "validation_shots": 500000,
+ "runs": [
+  {
+   "kind": "model",
+   "seed": 0,
+   "error_rate": 0.0117115,
+   "wilson95": [
+    0.011563331126561438,
+    0.011861544678937113
+   ],
+   "flip_fraction": 0.0020285,
+   "threshold": 2.4839799404144287,
+   "train_seconds": 216.4,
+   "vs_matching": {
+    "only_a_wrong": 1166,
+    "only_b_wrong": 2891,
+    "p_value": 1.6388361232441307e-166,
+    "a_rate": 0.0117115,
+    "b_rate": 0.012574
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 2429,
+    "only_b_wrong": 4934,
+    "p_value": 6.06478261236609e-191,
+    "a_rate": 0.0117115,
+    "b_rate": 0.012964
+   },
+   "model_file": "results/e05/models/d3-r3-p0.003-x-10000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.pt"
+  },
+  {
+   "kind": "shuffled_control",
+   "seed": 0,
+   "error_rate": 0.012574,
+   "wilson95": [
+    0.012420504121974322,
+    0.012729368370150596
+   ],
+   "flip_fraction": 0.0,
+   "threshold": 1000000000.0,
+   "train_seconds": 216.1,
+   "vs_matching": {
+    "only_a_wrong": 0,
+    "only_b_wrong": 0,
+    "p_value": 1.0,
+    "a_rate": 0.012574,
+    "b_rate": 0.012574
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 3462,
+    "only_b_wrong": 4242,
+    "p_value": 6.524643818147024e-19,
+    "a_rate": 0.012574,
+    "b_rate": 0.012964
+   },
+   "model_file": "results/e05/models/d3-r3-p0.003-x-10000000-packed-w5-e4-b4096-lr0.002-w32-shuffled_control-s0.pt"
+  },
+  {
+   "kind": "model",
+   "seed": 1,
+   "error_rate": 0.0117405,
+   "wilson95": [
+    0.011592148773954035,
+    0.011890726920138333
+   ],
+   "flip_fraction": 0.0020305,
+   "threshold": 2.45462054538721,
+   "train_seconds": 216.6,
+   "vs_matching": {
+    "only_a_wrong": 1197,
+    "only_b_wrong": 2864,
+    "p_value": 3.97834637853244e-155,
+    "a_rate": 0.0117405,
+    "b_rate": 0.012574
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 2454,
+    "only_b_wrong": 4901,
+    "p_value": 2.505583392646662e-182,
+    "a_rate": 0.0117405,
+    "b_rate": 0.012964
+   },
+   "model_file": "results/e05/models/d3-r3-p0.003-x-10000000-packed-w5-e4-b4096-lr0.002-w32-model-s1.pt"
+  },
+  {
+   "kind": "model",
+   "seed": 2,
+   "error_rate": 0.0116885,
+   "wilson95": [
+    0.011540475917385046,
+    0.011838399976470135
+   ],
+   "flip_fraction": 0.0020565,
+   "threshold": 2.5125352368354705,
+   "train_seconds": 215.8,
+   "vs_matching": {
+    "only_a_wrong": 1171,
+    "only_b_wrong": 2942,
+    "p_value": 3.4043303606828065e-173,
+    "a_rate": 0.0116885,
+    "b_rate": 0.012574
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 2389,
+    "only_b_wrong": 4940,
+    "p_value": 4.781779506193155e-199,
+    "a_rate": 0.0116885,
+    "b_rate": 0.012964
+   },
+   "model_file": "results/e05/models/d3-r3-p0.003-x-10000000-packed-w5-e4-b4096-lr0.002-w32-model-s2.pt"
+  }
+ ],
+ "wall_seconds": 870.5,
+ "torch": "2.15.0+cu132",
+ "provenance": {
+  "git_commit": "0027cafe875bd074bae406be0b18e03c22f66045",
+  "git_dirty": true,
+  "torch": "2.15.0+cu132",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "numpy": "2.5.5",
+  "test_detectors_sha256": "5cfd0c6a0db8bcd4f412db848cd439c085631acc3cf7099038bb46500b819cd6"
+ },
+ "complete": true
+}
