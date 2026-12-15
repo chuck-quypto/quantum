@@ -1,0 +1,4249 @@
+{
+ "version": 2,
+ "backend": "FakeTorino (133Q Heron), all methods given the full backend",
+ "methods": [
+  "qiskit_opt1",
+  "qiskit_opt2",
+  "qiskit_opt3",
+  "qiskit_opt3_trivial_layout",
+  "ai_opt3",
+  "ai_opt3_keep_layout"
+ ],
+ "ai_build_errors": {},
+ "warm_up_seconds": {
+  "qiskit_opt1": 0.022,
+  "qiskit_opt2": 0.021,
+  "qiskit_opt3": 0.019,
+  "qiskit_opt3_trivial_layout": 0.014,
+  "ai_opt3": 0.922,
+  "ai_opt3_keep_layout": 0.136
+ },
+ "referee_failures": [
+  [
+   "qft",
+   "5",
+   "0",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "5",
+   "0",
+   "ai_opt3_keep_layout",
+   "not equivalent",
+   "0.04698471867837212"
+  ],
+  [
+   "quantum_volume",
+   "5",
+   "0",
+   "ai_opt3",
+   "not equivalent",
+   "0.0029541377365656343"
+  ],
+  [
+   "efficient_su2",
+   "5",
+   "0",
+   "ai_opt3",
+   "not equivalent",
+   "0.0014666688465297612"
+  ],
+  [
+   "random_clifford",
+   "5",
+   "0",
+   "ai_opt3",
+   "not equivalent",
+   "0.0014666688465297584"
+  ],
+  [
+   "qft",
+   "5",
+   "1",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "5",
+   "1",
+   "ai_opt3_keep_layout",
+   "not equivalent",
+   "0.004577169919193041"
+  ],
+  [
+   "quantum_volume",
+   "5",
+   "1",
+   "ai_opt3",
+   "not equivalent",
+   "0.00023744607591268382"
+  ],
+  [
+   "efficient_su2",
+   "5",
+   "1",
+   "ai_opt3",
+   "not equivalent",
+   "0.00023744607591267997"
+  ],
+  [
+   "random_clifford",
+   "5",
+   "1",
+   "ai_opt3",
+   "not equivalent",
+   "0.00023744607591268013"
+  ],
+  [
+   "qft",
+   "5",
+   "2",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "5",
+   "2",
+   "ai_opt3_keep_layout",
+   "not equivalent",
+   "0.04575837772408046"
+  ],
+  [
+   "quantum_volume",
+   "5",
+   "2",
+   "ai_opt3",
+   "not equivalent",
+   "0.0018409557136388457"
+  ],
+  [
+   "efficient_su2",
+   "5",
+   "2",
+   "ai_opt3",
+   "not equivalent",
+   "0.002411752105790165"
+  ],
+  [
+   "random_clifford",
+   "5",
+   "2",
+   "ai_opt3",
+   "not equivalent",
+   "0.001610470529812093"
+  ],
+  [
+   "qft",
+   "10",
+   "0",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "20",
+   "0",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "30",
+   "0",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "10",
+   "1",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "20",
+   "1",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "30",
+   "1",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "10",
+   "2",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "20",
+   "2",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ],
+  [
+   "qft",
+   "30",
+   "2",
+   "ai_opt3",
+   "compile error",
+   "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+  ]
+ ],
+ "summary": {
+  "qiskit_opt1": {
+   "circuits": 42,
+   "mean_2q": 869.26,
+   "mean_depth": 849.17,
+   "mean_2q_depth": 259.07,
+   "mean_seconds": 0.0189,
+   "median_seconds": 0.0138
+  },
+  "qiskit_opt2": {
+   "circuits": 42,
+   "mean_2q": 720.98,
+   "mean_depth": 676.71,
+   "mean_2q_depth": 223.07,
+   "mean_seconds": 0.0582,
+   "median_seconds": 0.0212
+  },
+  "qiskit_opt3": {
+   "circuits": 42,
+   "mean_2q": 705.95,
+   "mean_depth": 666.14,
+   "mean_2q_depth": 216.95,
+   "mean_seconds": 0.0897,
+   "median_seconds": 0.0442
+  },
+  "qiskit_opt3_trivial_layout": {
+   "circuits": 42,
+   "mean_2q": 967.69,
+   "mean_depth": 866.38,
+   "mean_2q_depth": 304.02,
+   "mean_seconds": 0.0327,
+   "median_seconds": 0.0227
+  },
+  "ai_opt3": {
+   "circuits": 33,
+   "mean_2q": 726.61,
+   "mean_depth": 601.58,
+   "mean_2q_depth": 194.82,
+   "mean_seconds": 3.0208,
+   "median_seconds": 0.6245
+  },
+  "ai_opt3_keep_layout": {
+   "circuits": 42,
+   "mean_2q": 1003.98,
+   "mean_depth": 849.17,
+   "mean_2q_depth": 294.71,
+   "mean_seconds": 1.8542,
+   "median_seconds": 0.4086
+  }
+ },
+ "comparisons": {
+  "qiskit_opt1_vs_qiskit_opt3": {
+   "two_qubit_gates": {
+    "instances": 24,
+    "geomean_ratio": 1.1527,
+    "geomean_ratio_ci95": [
+     1.0967,
+     1.2218
+    ],
+    "wins": 0,
+    "losses": 20,
+    "ties": 4,
+    "sign_test_p": 1.9073486328125e-06,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 1.0384,
+      "wins": 0,
+      "losses": 2
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.5797,
+      "wins": 0,
+      "losses": 3
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.1135,
+      "wins": 0,
+      "losses": 9
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.1732,
+      "wins": 0,
+      "losses": 6
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.0,
+      "wins": 0,
+      "losses": 0
+     }
+    }
+   },
+   "depth": {
+    "instances": 24,
+    "geomean_ratio": 1.2633,
+    "geomean_ratio_ci95": [
+     1.2186,
+     1.3097
+    ],
+    "wins": 0,
+    "losses": 24,
+    "ties": 0,
+    "sign_test_p": 1.1920928955078125e-07,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 1.2095,
+      "wins": 0,
+      "losses": 3
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.4497,
+      "wins": 0,
+      "losses": 3
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.2738,
+      "wins": 0,
+      "losses": 9
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.1681,
+      "wins": 0,
+      "losses": 6
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.3117,
+      "wins": 0,
+      "losses": 3
+     }
+    }
+   },
+   "two_qubit_depth": {
+    "instances": 24,
+    "geomean_ratio": 1.1434,
+    "geomean_ratio_ci95": [
+     1.0966,
+     1.1944
+    ],
+    "wins": 1,
+    "losses": 19,
+    "ties": 4,
+    "sign_test_p": 4.00543212890625e-05,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 1.0435,
+      "wins": 0,
+      "losses": 2
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.3867,
+      "wins": 0,
+      "losses": 3
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.1466,
+      "wins": 1,
+      "losses": 8
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.1573,
+      "wins": 0,
+      "losses": 6
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.0,
+      "wins": 0,
+      "losses": 0
+     }
+    }
+   }
+  },
+  "qiskit_opt2_vs_qiskit_opt3": {
+   "two_qubit_gates": {
+    "instances": 24,
+    "geomean_ratio": 0.9975,
+    "geomean_ratio_ci95": [
+     0.9798,
+     1.0164
+    ],
+    "wins": 9,
+    "losses": 9,
+    "ties": 6,
+    "sign_test_p": 1.0,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 1.002,
+      "wins": 0,
+      "losses": 1
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 0.9996,
+      "wins": 2,
+      "losses": 1
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 0.9978,
+      "wins": 4,
+      "losses": 4
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 0.9927,
+      "wins": 3,
+      "losses": 3
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.0,
+      "wins": 0,
+      "losses": 0
+     }
+    }
+   },
+   "depth": {
+    "instances": 24,
+    "geomean_ratio": 0.9919,
+    "geomean_ratio_ci95": [
+     0.9534,
+     1.0233
+    ],
+    "wins": 8,
+    "losses": 11,
+    "ties": 5,
+    "sign_test_p": 0.6476058959960938,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 1.0021,
+      "wins": 0,
+      "losses": 1
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.0204,
+      "wins": 1,
+      "losses": 2
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 0.9533,
+      "wins": 5,
+      "losses": 4
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.0287,
+      "wins": 2,
+      "losses": 4
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.0,
+      "wins": 0,
+      "losses": 0
+     }
+    }
+   },
+   "two_qubit_depth": {
+    "instances": 24,
+    "geomean_ratio": 0.9869,
+    "geomean_ratio_ci95": [
+     0.9402,
+     1.0272
+    ],
+    "wins": 7,
+    "losses": 12,
+    "ties": 5,
+    "sign_test_p": 0.359283447265625,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 1.0022,
+      "wins": 0,
+      "losses": 1
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.0034,
+      "wins": 2,
+      "losses": 1
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 0.9599,
+      "wins": 3,
+      "losses": 6
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.006,
+      "wins": 2,
+      "losses": 4
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.0,
+      "wins": 0,
+      "losses": 0
+     }
+    }
+   }
+  },
+  "qiskit_opt3_trivial_layout_vs_qiskit_opt3": {
+   "two_qubit_gates": {
+    "instances": 24,
+    "geomean_ratio": 1.5483,
+    "geomean_ratio_ci95": [
+     1.3588,
+     1.8045
+    ],
+    "wins": 1,
+    "losses": 22,
+    "ties": 1,
+    "sign_test_p": 5.7220458984375e-06,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 2.9341,
+      "wins": 0,
+      "losses": 3
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.2361,
+      "wins": 1,
+      "losses": 2
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.2667,
+      "wins": 0,
+      "losses": 9
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.5697,
+      "wins": 0,
+      "losses": 6
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.8177,
+      "wins": 0,
+      "losses": 2
+     }
+    }
+   },
+   "depth": {
+    "instances": 24,
+    "geomean_ratio": 1.3196,
+    "geomean_ratio_ci95": [
+     1.2025,
+     1.4624
+    ],
+    "wins": 2,
+    "losses": 21,
+    "ties": 1,
+    "sign_test_p": 6.604194641113281e-05,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 2.1652,
+      "wins": 0,
+      "losses": 3
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.1806,
+      "wins": 1,
+      "losses": 2
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.1311,
+      "wins": 1,
+      "losses": 8
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.3653,
+      "wins": 0,
+      "losses": 6
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.3338,
+      "wins": 0,
+      "losses": 2
+     }
+    }
+   },
+   "two_qubit_depth": {
+    "instances": 24,
+    "geomean_ratio": 1.4118,
+    "geomean_ratio_ci95": [
+     1.2595,
+     1.6076
+    ],
+    "wins": 2,
+    "losses": 21,
+    "ties": 1,
+    "sign_test_p": 6.604194641113281e-05,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 2.4638,
+      "wins": 0,
+      "losses": 3
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.1829,
+      "wins": 1,
+      "losses": 2
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.2156,
+      "wins": 1,
+      "losses": 8
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.3985,
+      "wins": 0,
+      "losses": 6
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.5412,
+      "wins": 0,
+      "losses": 2
+     }
+    }
+   }
+  },
+  "ai_opt3_vs_qiskit_opt3": {
+   "two_qubit_gates": {
+    "instances": 21,
+    "geomean_ratio": 0.9848,
+    "geomean_ratio_ci95": [
+     0.9345,
+     1.0279
+    ],
+    "wins": 7,
+    "losses": 9,
+    "ties": 5,
+    "sign_test_p": 0.803619384765625,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 0.8833,
+      "wins": 1,
+      "losses": 1
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.0396,
+      "wins": 2,
+      "losses": 6
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 0.9514,
+      "wins": 4,
+      "losses": 2
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.0,
+      "wins": 0,
+      "losses": 0
+     }
+    }
+   },
+   "depth": {
+    "instances": 21,
+    "geomean_ratio": 0.8674,
+    "geomean_ratio_ci95": [
+     0.7906,
+     0.9395
+    ],
+    "wins": 14,
+    "losses": 4,
+    "ties": 3,
+    "sign_test_p": 0.0308837890625,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 0.8289,
+      "wins": 3,
+      "losses": 0
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 0.8421,
+      "wins": 5,
+      "losses": 4
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 0.8639,
+      "wins": 6,
+      "losses": 0
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.0,
+      "wins": 0,
+      "losses": 0
+     }
+    }
+   },
+   "two_qubit_depth": {
+    "instances": 21,
+    "geomean_ratio": 0.8562,
+    "geomean_ratio_ci95": [
+     0.7734,
+     0.9365
+    ],
+    "wins": 12,
+    "losses": 5,
+    "ties": 4,
+    "sign_test_p": 0.143463134765625,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 0.7807,
+      "wins": 2,
+      "losses": 0
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 0.8445,
+      "wins": 4,
+      "losses": 5
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 0.8469,
+      "wins": 6,
+      "losses": 0
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.0,
+      "wins": 0,
+      "losses": 0
+     }
+    }
+   }
+  },
+  "ai_opt3_keep_layout_vs_qiskit_opt3": {
+   "two_qubit_gates": {
+    "instances": 24,
+    "geomean_ratio": 1.5559,
+    "geomean_ratio_ci95": [
+     1.3753,
+     1.7996
+    ],
+    "wins": 0,
+    "losses": 23,
+    "ties": 1,
+    "sign_test_p": 2.384185791015625e-07,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 2.9188,
+      "wins": 0,
+      "losses": 3
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.3374,
+      "wins": 0,
+      "losses": 3
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.3318,
+      "wins": 0,
+      "losses": 9
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.4382,
+      "wins": 0,
+      "losses": 6
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.8006,
+      "wins": 0,
+      "losses": 2
+     }
+    }
+   },
+   "depth": {
+    "instances": 24,
+    "geomean_ratio": 1.2436,
+    "geomean_ratio_ci95": [
+     1.1507,
+     1.3571
+    ],
+    "wins": 3,
+    "losses": 20,
+    "ties": 1,
+    "sign_test_p": 0.00048828125,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 1.7688,
+      "wins": 0,
+      "losses": 3
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.1953,
+      "wins": 1,
+      "losses": 2
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.1736,
+      "wins": 1,
+      "losses": 8
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.1474,
+      "wins": 1,
+      "losses": 5
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.2713,
+      "wins": 0,
+      "losses": 2
+     }
+    }
+   },
+   "two_qubit_depth": {
+    "instances": 24,
+    "geomean_ratio": 1.3219,
+    "geomean_ratio_ci95": [
+     1.1935,
+     1.4814
+    ],
+    "wins": 3,
+    "losses": 20,
+    "ties": 1,
+    "sign_test_p": 0.00048828125,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 1.9755,
+      "wins": 0,
+      "losses": 3
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.2404,
+      "wins": 1,
+      "losses": 2
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.2575,
+      "wins": 1,
+      "losses": 8
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 1.1455,
+      "wins": 1,
+      "losses": 5
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 1.4581,
+      "wins": 0,
+      "losses": 2
+     }
+    }
+   }
+  },
+  "ai_opt3_keep_layout_vs_qiskit_opt3_trivial_layout": {
+   "two_qubit_gates": {
+    "instances": 24,
+    "geomean_ratio": 1.0049,
+    "geomean_ratio_ci95": [
+     0.9731,
+     1.0351
+    ],
+    "wins": 9,
+    "losses": 14,
+    "ties": 1,
+    "sign_test_p": 0.4048728942871094,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 0.9948,
+      "wins": 2,
+      "losses": 1
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.082,
+      "wins": 0,
+      "losses": 3
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.0514,
+      "wins": 1,
+      "losses": 8
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 0.9162,
+      "wins": 5,
+      "losses": 1
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 0.9906,
+      "wins": 1,
+      "losses": 1
+     }
+    }
+   },
+   "depth": {
+    "instances": 24,
+    "geomean_ratio": 0.9424,
+    "geomean_ratio_ci95": [
+     0.895,
+     0.9902
+    ],
+    "wins": 15,
+    "losses": 8,
+    "ties": 1,
+    "sign_test_p": 0.21003961563110352,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 0.8169,
+      "wins": 3,
+      "losses": 0
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.0125,
+      "wins": 2,
+      "losses": 1
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.0376,
+      "wins": 3,
+      "losses": 6
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 0.8404,
+      "wins": 6,
+      "losses": 0
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 0.9531,
+      "wins": 1,
+      "losses": 1
+     }
+    }
+   },
+   "two_qubit_depth": {
+    "instances": 24,
+    "geomean_ratio": 0.9363,
+    "geomean_ratio_ci95": [
+     0.8863,
+     0.9859
+    ],
+    "wins": 12,
+    "losses": 10,
+    "ties": 2,
+    "sign_test_p": 0.8318119049072266,
+    "by_family": {
+     "efficient_su2": {
+      "instances": 3,
+      "geomean_ratio": 0.8018,
+      "wins": 3,
+      "losses": 0
+     },
+     "qft": {
+      "instances": 3,
+      "geomean_ratio": 1.0486,
+      "wins": 0,
+      "losses": 3
+     },
+     "quantum_volume": {
+      "instances": 9,
+      "geomean_ratio": 1.0345,
+      "wins": 2,
+      "losses": 6
+     },
+     "random_clifford": {
+      "instances": 6,
+      "geomean_ratio": 0.8191,
+      "wins": 6,
+      "losses": 0
+     },
+     "zz_feature_map": {
+      "instances": 3,
+      "geomean_ratio": 0.9461,
+      "wins": 1,
+      "losses": 1
+     }
+    }
+   }
+  }
+ },
+ "equivalence_rows": [
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 41,
+     "depth": 115,
+     "two_qubit_depth": 34,
+     "total_gates": 204,
+     "wall_seconds": 0.0078,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999853
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 30,
+     "depth": 77,
+     "two_qubit_depth": 27,
+     "total_gates": 132,
+     "wall_seconds": 0.0122,
+     "non_native": {},
+     "equivalence_fidelity": 0.999999999999986
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 30,
+     "depth": 75,
+     "two_qubit_depth": 27,
+     "total_gates": 131,
+     "wall_seconds": 0.0175,
+     "non_native": {},
+     "equivalence_fidelity": 0.999999999999986
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 36,
+     "depth": 108,
+     "two_qubit_depth": 31,
+     "total_gates": 168,
+     "wall_seconds": 0.0132,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999858
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 38,
+     "depth": 97,
+     "two_qubit_depth": 30,
+     "total_gates": 170,
+     "wall_seconds": 0.0327,
+     "non_native": {},
+     "equivalence_fidelity": 0.04698471867837212
+    }
+   }
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 39,
+     "depth": 110,
+     "two_qubit_depth": 21,
+     "total_gates": 342,
+     "wall_seconds": 0.0109,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999902
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 33,
+     "depth": 85,
+     "two_qubit_depth": 18,
+     "total_gates": 253,
+     "wall_seconds": 0.0114,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999891
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 33,
+     "depth": 85,
+     "two_qubit_depth": 18,
+     "total_gates": 253,
+     "wall_seconds": 0.0168,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999891
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 45,
+     "depth": 125,
+     "two_qubit_depth": 30,
+     "total_gates": 308,
+     "wall_seconds": 0.0111,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999898
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 33,
+     "depth": 85,
+     "two_qubit_depth": 18,
+     "total_gates": 253,
+     "wall_seconds": 0.2445,
+     "non_native": {},
+     "equivalence_fidelity": 0.0029541377365656343
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 42,
+     "depth": 119,
+     "two_qubit_depth": 27,
+     "total_gates": 300,
+     "wall_seconds": 0.0315,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999909
+    }
+   },
+   "qv_two_qubit_floor": 27
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 31,
+     "depth": 81,
+     "two_qubit_depth": 22,
+     "total_gates": 177,
+     "wall_seconds": 0.0082,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999862
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 26,
+     "depth": 67,
+     "two_qubit_depth": 18,
+     "total_gates": 155,
+     "wall_seconds": 0.0162,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 26,
+     "depth": 67,
+     "two_qubit_depth": 18,
+     "total_gates": 155,
+     "wall_seconds": 0.0137,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999878
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 35,
+     "depth": 100,
+     "two_qubit_depth": 32,
+     "total_gates": 204,
+     "wall_seconds": 0.0115,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999878
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 22,
+     "depth": 63,
+     "two_qubit_depth": 17,
+     "total_gates": 133,
+     "wall_seconds": 0.2723,
+     "non_native": {},
+     "equivalence_fidelity": 0.0014666688465297612
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 31,
+     "depth": 65,
+     "two_qubit_depth": 23,
+     "total_gates": 166,
+     "wall_seconds": 0.0804,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999869
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 16,
+     "depth": 67,
+     "two_qubit_depth": 12,
+     "total_gates": 121,
+     "wall_seconds": 0.0035,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999842
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 16,
+     "depth": 53,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0083,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999851
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 16,
+     "depth": 53,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0093,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999851
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 16,
+     "depth": 53,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0091,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999851
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 16,
+     "depth": 53,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0252,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999851
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 16,
+     "depth": 53,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0282,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999851
+    }
+   }
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 21,
+     "depth": 64,
+     "two_qubit_depth": 20,
+     "total_gates": 108,
+     "wall_seconds": 0.0079,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999862
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 18,
+     "depth": 45,
+     "two_qubit_depth": 17,
+     "total_gates": 78,
+     "wall_seconds": 0.0092,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999865
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 18,
+     "depth": 45,
+     "two_qubit_depth": 17,
+     "total_gates": 76,
+     "wall_seconds": 0.015,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999869
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 27,
+     "depth": 65,
+     "two_qubit_depth": 26,
+     "total_gates": 105,
+     "wall_seconds": 0.0164,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999869
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 14,
+     "depth": 43,
+     "two_qubit_depth": 13,
+     "total_gates": 68,
+     "wall_seconds": 0.2586,
+     "non_native": {},
+     "equivalence_fidelity": 0.0014666688465297584
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 27,
+     "depth": 56,
+     "two_qubit_depth": 23,
+     "total_gates": 102,
+     "wall_seconds": 0.0501,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999869
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 50,
+     "depth": 123,
+     "two_qubit_depth": 38,
+     "total_gates": 234,
+     "wall_seconds": 0.0102,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 31,
+     "depth": 96,
+     "two_qubit_depth": 28,
+     "total_gates": 145,
+     "wall_seconds": 0.0129,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 31,
+     "depth": 96,
+     "two_qubit_depth": 28,
+     "total_gates": 145,
+     "wall_seconds": 0.0195,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999873
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 36,
+     "depth": 92,
+     "two_qubit_depth": 26,
+     "total_gates": 167,
+     "wall_seconds": 0.0145,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999873
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 36,
+     "depth": 93,
+     "two_qubit_depth": 28,
+     "total_gates": 162,
+     "wall_seconds": 0.0326,
+     "non_native": {},
+     "equivalence_fidelity": 0.004577169919193041
+    }
+   }
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 42,
+     "depth": 144,
+     "two_qubit_depth": 27,
+     "total_gates": 353,
+     "wall_seconds": 0.0085,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999905
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 36,
+     "depth": 105,
+     "two_qubit_depth": 24,
+     "total_gates": 274,
+     "wall_seconds": 0.0163,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999933
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 36,
+     "depth": 105,
+     "two_qubit_depth": 24,
+     "total_gates": 274,
+     "wall_seconds": 0.0147,
+     "non_native": {},
+     "equivalence_fidelity": 0.999999999999994
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 42,
+     "depth": 111,
+     "two_qubit_depth": 27,
+     "total_gates": 295,
+     "wall_seconds": 0.0095,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999922
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 36,
+     "depth": 95,
+     "two_qubit_depth": 21,
+     "total_gates": 274,
+     "wall_seconds": 0.2499,
+     "non_native": {},
+     "equivalence_fidelity": 0.00023744607591268382
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 42,
+     "depth": 111,
+     "two_qubit_depth": 27,
+     "total_gates": 295,
+     "wall_seconds": 0.0264,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999925
+    }
+   },
+   "qv_two_qubit_floor": 27
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 34,
+     "depth": 84,
+     "two_qubit_depth": 29,
+     "total_gates": 189,
+     "wall_seconds": 0.0087,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999889
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 26,
+     "depth": 67,
+     "two_qubit_depth": 18,
+     "total_gates": 158,
+     "wall_seconds": 0.0109,
+     "non_native": {},
+     "equivalence_fidelity": 0.999999999999988
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 26,
+     "depth": 67,
+     "two_qubit_depth": 18,
+     "total_gates": 158,
+     "wall_seconds": 0.0162,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999882
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 35,
+     "depth": 99,
+     "two_qubit_depth": 32,
+     "total_gates": 202,
+     "wall_seconds": 0.0112,
+     "non_native": {},
+     "equivalence_fidelity": 0.999999999999988
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 22,
+     "depth": 62,
+     "two_qubit_depth": 17,
+     "total_gates": 134,
+     "wall_seconds": 0.2996,
+     "non_native": {},
+     "equivalence_fidelity": 0.00023744607591267997
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 31,
+     "depth": 63,
+     "two_qubit_depth": 23,
+     "total_gates": 162,
+     "wall_seconds": 0.0813,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 16,
+     "depth": 67,
+     "two_qubit_depth": 12,
+     "total_gates": 121,
+     "wall_seconds": 0.0035,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999867
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 16,
+     "depth": 50,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0092,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 16,
+     "depth": 50,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0113,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 16,
+     "depth": 50,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0132,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 16,
+     "depth": 50,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0268,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 16,
+     "depth": 50,
+     "two_qubit_depth": 12,
+     "total_gates": 93,
+     "wall_seconds": 0.0277,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    }
+   }
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 26,
+     "depth": 67,
+     "two_qubit_depth": 23,
+     "total_gates": 109,
+     "wall_seconds": 0.0084,
+     "non_native": {},
+     "equivalence_fidelity": 0.999999999999988
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 24,
+     "depth": 55,
+     "two_qubit_depth": 21,
+     "total_gates": 95,
+     "wall_seconds": 0.0143,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999885
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 24,
+     "depth": 53,
+     "two_qubit_depth": 21,
+     "total_gates": 93,
+     "wall_seconds": 0.0194,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999885
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 28,
+     "depth": 48,
+     "two_qubit_depth": 20,
+     "total_gates": 112,
+     "wall_seconds": 0.0135,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999878
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 22,
+     "depth": 47,
+     "two_qubit_depth": 19,
+     "total_gates": 94,
+     "wall_seconds": 0.2677,
+     "non_native": {},
+     "equivalence_fidelity": 0.00023744607591268013
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 26,
+     "depth": 51,
+     "two_qubit_depth": 20,
+     "total_gates": 114,
+     "wall_seconds": 0.0534,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999882
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 5,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 44,
+     "depth": 119,
+     "two_qubit_depth": 36,
+     "total_gates": 213,
+     "wall_seconds": 0.0084,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999829
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 31,
+     "depth": 105,
+     "two_qubit_depth": 28,
+     "total_gates": 142,
+     "wall_seconds": 0.0118,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999833
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 31,
+     "depth": 105,
+     "two_qubit_depth": 28,
+     "total_gates": 142,
+     "wall_seconds": 0.0145,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999829
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 36,
+     "depth": 99,
+     "two_qubit_depth": 28,
+     "total_gates": 168,
+     "wall_seconds": 0.0151,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999831
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 38,
+     "depth": 97,
+     "two_qubit_depth": 30,
+     "total_gates": 170,
+     "wall_seconds": 0.0261,
+     "non_native": {},
+     "equivalence_fidelity": 0.04575837772408046
+    }
+   }
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 5,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 36,
+     "depth": 110,
+     "two_qubit_depth": 21,
+     "total_gates": 329,
+     "wall_seconds": 0.011,
+     "non_native": {},
+     "equivalence_fidelity": 0.999999999999988
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 27,
+     "depth": 71,
+     "two_qubit_depth": 15,
+     "total_gates": 213,
+     "wall_seconds": 0.0145,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 27,
+     "depth": 71,
+     "two_qubit_depth": 15,
+     "total_gates": 213,
+     "wall_seconds": 0.0145,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999876
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 39,
+     "depth": 107,
+     "two_qubit_depth": 27,
+     "total_gates": 251,
+     "wall_seconds": 0.0105,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999873
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 27,
+     "depth": 85,
+     "two_qubit_depth": 18,
+     "total_gates": 213,
+     "wall_seconds": 0.2452,
+     "non_native": {},
+     "equivalence_fidelity": 0.0018409557136388457
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 30,
+     "depth": 77,
+     "two_qubit_depth": 18,
+     "total_gates": 222,
+     "wall_seconds": 0.0287,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999873
+    }
+   },
+   "qv_two_qubit_floor": 21
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 5,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 28,
+     "depth": 70,
+     "two_qubit_depth": 19,
+     "total_gates": 170,
+     "wall_seconds": 0.0097,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999847
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 24,
+     "depth": 64,
+     "two_qubit_depth": 17,
+     "total_gates": 154,
+     "wall_seconds": 0.0155,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999845
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 24,
+     "depth": 64,
+     "two_qubit_depth": 17,
+     "total_gates": 154,
+     "wall_seconds": 0.0169,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999849
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 35,
+     "depth": 100,
+     "two_qubit_depth": 32,
+     "total_gates": 204,
+     "wall_seconds": 0.0103,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999842
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 26,
+     "depth": 66,
+     "two_qubit_depth": 18,
+     "total_gates": 144,
+     "wall_seconds": 0.312,
+     "non_native": {},
+     "equivalence_fidelity": 0.002411752105790165
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 31,
+     "depth": 65,
+     "two_qubit_depth": 23,
+     "total_gates": 168,
+     "wall_seconds": 0.1029,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999853
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 5,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 16,
+     "depth": 67,
+     "two_qubit_depth": 12,
+     "total_gates": 121,
+     "wall_seconds": 0.0043,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999831
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 16,
+     "depth": 51,
+     "two_qubit_depth": 12,
+     "total_gates": 91,
+     "wall_seconds": 0.0106,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999831
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 16,
+     "depth": 51,
+     "two_qubit_depth": 12,
+     "total_gates": 91,
+     "wall_seconds": 0.0141,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999833
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 16,
+     "depth": 51,
+     "two_qubit_depth": 12,
+     "total_gates": 91,
+     "wall_seconds": 0.0103,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999833
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 16,
+     "depth": 51,
+     "two_qubit_depth": 12,
+     "total_gates": 91,
+     "wall_seconds": 0.0289,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999833
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 16,
+     "depth": 51,
+     "two_qubit_depth": 12,
+     "total_gates": 91,
+     "wall_seconds": 0.0278,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999833
+    }
+   }
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 5,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 35,
+     "depth": 82,
+     "two_qubit_depth": 27,
+     "total_gates": 162,
+     "wall_seconds": 0.0103,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999833
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 19,
+     "depth": 52,
+     "two_qubit_depth": 17,
+     "total_gates": 100,
+     "wall_seconds": 0.0165,
+     "non_native": {},
+     "equivalence_fidelity": 0.999999999999984
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 19,
+     "depth": 52,
+     "two_qubit_depth": 17,
+     "total_gates": 100,
+     "wall_seconds": 0.018,
+     "non_native": {},
+     "equivalence_fidelity": 0.999999999999984
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 39,
+     "depth": 77,
+     "two_qubit_depth": 29,
+     "total_gates": 163,
+     "wall_seconds": 0.0152,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999842
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 19,
+     "depth": 49,
+     "two_qubit_depth": 18,
+     "total_gates": 79,
+     "wall_seconds": 0.3316,
+     "non_native": {},
+     "equivalence_fidelity": 0.001610470529812093
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 38,
+     "depth": 76,
+     "two_qubit_depth": 27,
+     "total_gates": 160,
+     "wall_seconds": 0.0819,
+     "non_native": {},
+     "equivalence_fidelity": 0.9999999999999847
+    }
+   }
+  }
+ ],
+ "rows": [
+  {
+   "family": "qft",
+   "qubits": 10,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 264,
+     "depth": 455,
+     "two_qubit_depth": 149,
+     "total_gates": 1153,
+     "wall_seconds": 0.0077,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 166,
+     "depth": 311,
+     "two_qubit_depth": 97,
+     "total_gates": 744,
+     "wall_seconds": 0.0182,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 166,
+     "depth": 292,
+     "two_qubit_depth": 96,
+     "total_gates": 718,
+     "wall_seconds": 0.0258,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 153,
+     "depth": 283,
+     "two_qubit_depth": 81,
+     "total_gates": 787,
+     "wall_seconds": 0.0222,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 172,
+     "depth": 264,
+     "two_qubit_depth": 81,
+     "total_gates": 790,
+     "wall_seconds": 0.1554,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 20,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 1064,
+     "depth": 1184,
+     "two_qubit_depth": 365,
+     "total_gates": 4717,
+     "wall_seconds": 0.0194,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 583,
+     "depth": 541,
+     "two_qubit_depth": 175,
+     "total_gates": 3077,
+     "wall_seconds": 0.0353,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 760,
+     "depth": 782,
+     "two_qubit_depth": 267,
+     "total_gates": 3247,
+     "wall_seconds": 0.0505,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 967,
+     "depth": 818,
+     "two_qubit_depth": 291,
+     "total_gates": 4283,
+     "wall_seconds": 0.036,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 1035,
+     "depth": 992,
+     "two_qubit_depth": 344,
+     "total_gates": 4237,
+     "wall_seconds": 1.1123,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 30,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 2445,
+     "depth": 1699,
+     "two_qubit_depth": 538,
+     "total_gates": 10809,
+     "wall_seconds": 0.0319,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 1710,
+     "depth": 1475,
+     "two_qubit_depth": 511,
+     "total_gates": 6931,
+     "wall_seconds": 0.0715,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 1408,
+     "depth": 1032,
+     "two_qubit_depth": 319,
+     "total_gates": 6678,
+     "wall_seconds": 0.1132,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 2196,
+     "depth": 1905,
+     "two_qubit_depth": 661,
+     "total_gates": 8907,
+     "wall_seconds": 0.0621,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 2278,
+     "depth": 1795,
+     "two_qubit_depth": 654,
+     "total_gates": 9061,
+     "wall_seconds": 4.3983,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 10,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 261,
+     "depth": 562,
+     "two_qubit_depth": 117,
+     "total_gates": 1916,
+     "wall_seconds": 0.0127,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 213,
+     "depth": 383,
+     "two_qubit_depth": 93,
+     "total_gates": 1346,
+     "wall_seconds": 0.0293,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 222,
+     "depth": 463,
+     "two_qubit_depth": 120,
+     "total_gates": 1363,
+     "wall_seconds": 0.0248,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 297,
+     "depth": 397,
+     "two_qubit_depth": 111,
+     "total_gates": 1612,
+     "wall_seconds": 0.0185,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 216,
+     "depth": 233,
+     "two_qubit_depth": 60,
+     "total_gates": 1346,
+     "wall_seconds": 0.6245,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 293,
+     "depth": 390,
+     "two_qubit_depth": 107,
+     "total_gates": 1647,
+     "wall_seconds": 0.2497,
+     "non_native": {}
+    }
+   },
+   "qv_two_qubit_floor": 114
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 20,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 1698,
+     "depth": 1741,
+     "two_qubit_depth": 477,
+     "total_gates": 9946,
+     "wall_seconds": 0.0263,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 1554,
+     "depth": 1297,
+     "two_qubit_depth": 375,
+     "total_gates": 8278,
+     "wall_seconds": 0.0633,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 1476,
+     "depth": 1249,
+     "two_qubit_depth": 369,
+     "total_gates": 7982,
+     "wall_seconds": 0.0674,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 1887,
+     "depth": 1579,
+     "two_qubit_depth": 483,
+     "total_gates": 9309,
+     "wall_seconds": 0.072,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 1638,
+     "depth": 1414,
+     "two_qubit_depth": 399,
+     "total_gates": 8861,
+     "wall_seconds": 5.6095,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 2008,
+     "depth": 1550,
+     "two_qubit_depth": 489,
+     "total_gates": 10053,
+     "wall_seconds": 2.4216,
+     "non_native": {}
+    }
+   },
+   "qv_two_qubit_floor": 570
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 30,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 4638,
+     "depth": 3190,
+     "two_qubit_depth": 939,
+     "total_gates": 24944,
+     "wall_seconds": 0.0589,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 4209,
+     "depth": 2775,
+     "two_qubit_depth": 876,
+     "total_gates": 21028,
+     "wall_seconds": 0.1426,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 4158,
+     "depth": 2565,
+     "two_qubit_depth": 786,
+     "total_gates": 20826,
+     "wall_seconds": 0.1699,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 4974,
+     "depth": 2975,
+     "two_qubit_depth": 954,
+     "total_gates": 23369,
+     "wall_seconds": 0.0683,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 4490,
+     "depth": 2658,
+     "two_qubit_depth": 829,
+     "total_gates": 22749,
+     "wall_seconds": 20.7362,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 5278,
+     "depth": 3255,
+     "two_qubit_depth": 1047,
+     "total_gates": 25748,
+     "wall_seconds": 10.9615,
+     "non_native": {}
+    }
+   },
+   "qv_two_qubit_floor": 1302
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 10,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 47,
+     "depth": 135,
+     "two_qubit_depth": 44,
+     "total_gates": 299,
+     "wall_seconds": 0.0127,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 43,
+     "depth": 116,
+     "two_qubit_depth": 40,
+     "total_gates": 271,
+     "wall_seconds": 0.0196,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 43,
+     "depth": 116,
+     "two_qubit_depth": 40,
+     "total_gates": 271,
+     "wall_seconds": 0.0262,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 96,
+     "depth": 225,
+     "two_qubit_depth": 84,
+     "total_gates": 480,
+     "wall_seconds": 0.0139,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 67,
+     "depth": 122,
+     "two_qubit_depth": 42,
+     "total_gates": 360,
+     "wall_seconds": 0.4103,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 102,
+     "depth": 176,
+     "two_qubit_depth": 62,
+     "total_gates": 490,
+     "wall_seconds": 0.1823,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 20,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 40,
+     "depth": 167,
+     "two_qubit_depth": 40,
+     "total_gates": 438,
+     "wall_seconds": 0.0045,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 40,
+     "depth": 129,
+     "two_qubit_depth": 40,
+     "total_gates": 380,
+     "wall_seconds": 0.0145,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 40,
+     "depth": 129,
+     "two_qubit_depth": 40,
+     "total_gates": 380,
+     "wall_seconds": 0.0338,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 201,
+     "depth": 365,
+     "two_qubit_depth": 153,
+     "total_gates": 919,
+     "wall_seconds": 0.0197,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 40,
+     "depth": 128,
+     "two_qubit_depth": 40,
+     "total_gates": 380,
+     "wall_seconds": 0.222,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 192,
+     "depth": 307,
+     "two_qubit_depth": 126,
+     "total_gates": 900,
+     "wall_seconds": 0.3595,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 30,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 168,
+     "depth": 430,
+     "two_qubit_depth": 156,
+     "total_gates": 983,
+     "wall_seconds": 0.0542,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 167,
+     "depth": 379,
+     "two_qubit_depth": 155,
+     "total_gates": 910,
+     "wall_seconds": 0.3474,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 167,
+     "depth": 372,
+     "two_qubit_depth": 152,
+     "total_gates": 911,
+     "wall_seconds": 0.5871,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 367,
+     "depth": 708,
+     "two_qubit_depth": 292,
+     "total_gates": 1658,
+     "wall_seconds": 0.0224,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 124,
+     "depth": 287,
+     "two_qubit_depth": 111,
+     "total_gates": 774,
+     "wall_seconds": 1.192,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 320,
+     "depth": 560,
+     "two_qubit_depth": 228,
+     "total_gates": 1497,
+     "wall_seconds": 0.6516,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 10,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 36,
+     "depth": 117,
+     "two_qubit_depth": 22,
+     "total_gates": 271,
+     "wall_seconds": 0.0042,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 36,
+     "depth": 90,
+     "two_qubit_depth": 22,
+     "total_gates": 205,
+     "wall_seconds": 0.0112,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 36,
+     "depth": 90,
+     "two_qubit_depth": 22,
+     "total_gates": 205,
+     "wall_seconds": 0.0148,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 36,
+     "depth": 90,
+     "two_qubit_depth": 22,
+     "total_gates": 206,
+     "wall_seconds": 0.0111,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 36,
+     "depth": 90,
+     "two_qubit_depth": 22,
+     "total_gates": 205,
+     "wall_seconds": 0.0558,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 36,
+     "depth": 90,
+     "two_qubit_depth": 22,
+     "total_gates": 205,
+     "wall_seconds": 0.0504,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 20,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 76,
+     "depth": 217,
+     "two_qubit_depth": 42,
+     "total_gates": 571,
+     "wall_seconds": 0.0054,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 76,
+     "depth": 166,
+     "two_qubit_depth": 42,
+     "total_gates": 426,
+     "wall_seconds": 0.015,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 76,
+     "depth": 166,
+     "two_qubit_depth": 42,
+     "total_gates": 426,
+     "wall_seconds": 0.0255,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 187,
+     "depth": 225,
+     "two_qubit_depth": 69,
+     "total_gates": 772,
+     "wall_seconds": 0.0218,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 76,
+     "depth": 166,
+     "two_qubit_depth": 42,
+     "total_gates": 426,
+     "wall_seconds": 0.1255,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 189,
+     "depth": 234,
+     "two_qubit_depth": 68,
+     "total_gates": 783,
+     "wall_seconds": 0.2991,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 30,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 116,
+     "depth": 317,
+     "two_qubit_depth": 62,
+     "total_gates": 871,
+     "wall_seconds": 0.0046,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 116,
+     "depth": 238,
+     "two_qubit_depth": 62,
+     "total_gates": 641,
+     "wall_seconds": 0.0131,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 116,
+     "depth": 238,
+     "two_qubit_depth": 62,
+     "total_gates": 643,
+     "wall_seconds": 0.0731,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 284,
+     "depth": 434,
+     "two_qubit_depth": 146,
+     "total_gates": 1183,
+     "wall_seconds": 0.0193,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 116,
+     "depth": 238,
+     "two_qubit_depth": 62,
+     "total_gates": 643,
+     "wall_seconds": 0.2659,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 264,
+     "depth": 345,
+     "two_qubit_depth": 117,
+     "total_gates": 1128,
+     "wall_seconds": 0.4951,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 10,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 172,
+     "depth": 290,
+     "two_qubit_depth": 112,
+     "total_gates": 651,
+     "wall_seconds": 0.0118,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 125,
+     "depth": 236,
+     "two_qubit_depth": 93,
+     "total_gates": 499,
+     "wall_seconds": 0.0211,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 134,
+     "depth": 229,
+     "two_qubit_depth": 91,
+     "total_gates": 533,
+     "wall_seconds": 0.0247,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 217,
+     "depth": 303,
+     "two_qubit_depth": 129,
+     "total_gates": 777,
+     "wall_seconds": 0.0253,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 122,
+     "depth": 202,
+     "two_qubit_depth": 79,
+     "total_gates": 482,
+     "wall_seconds": 0.6493,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 189,
+     "depth": 256,
+     "two_qubit_depth": 104,
+     "total_gates": 729,
+     "wall_seconds": 0.3097,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 20,
+   "seed": 0,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 1131,
+     "depth": 1286,
+     "two_qubit_depth": 537,
+     "total_gates": 3927,
+     "wall_seconds": 0.0158,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 1047,
+     "depth": 1302,
+     "two_qubit_depth": 553,
+     "total_gates": 3729,
+     "wall_seconds": 0.0288,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 1018,
+     "depth": 1197,
+     "two_qubit_depth": 500,
+     "total_gates": 3653,
+     "wall_seconds": 0.0533,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 1500,
+     "depth": 1634,
+     "two_qubit_depth": 681,
+     "total_gates": 5298,
+     "wall_seconds": 0.0434,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 1028,
+     "depth": 1052,
+     "two_qubit_depth": 414,
+     "total_gates": 3950,
+     "wall_seconds": 4.1021,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 1503,
+     "depth": 1473,
+     "two_qubit_depth": 606,
+     "total_gates": 5759,
+     "wall_seconds": 4.0135,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 10,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 252,
+     "depth": 415,
+     "two_qubit_depth": 117,
+     "total_gates": 1114,
+     "wall_seconds": 0.0113,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 150,
+     "depth": 291,
+     "two_qubit_depth": 88,
+     "total_gates": 703,
+     "wall_seconds": 0.0162,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 167,
+     "depth": 268,
+     "two_qubit_depth": 93,
+     "total_gates": 712,
+     "wall_seconds": 0.0274,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 147,
+     "depth": 256,
+     "two_qubit_depth": 72,
+     "total_gates": 779,
+     "wall_seconds": 0.023,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 178,
+     "depth": 261,
+     "two_qubit_depth": 82,
+     "total_gates": 819,
+     "wall_seconds": 0.1599,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 20,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 1163,
+     "depth": 1027,
+     "two_qubit_depth": 324,
+     "total_gates": 5009,
+     "wall_seconds": 0.0166,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 670,
+     "depth": 680,
+     "two_qubit_depth": 197,
+     "total_gates": 3318,
+     "wall_seconds": 0.0386,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 627,
+     "depth": 560,
+     "two_qubit_depth": 171,
+     "total_gates": 3184,
+     "wall_seconds": 0.0639,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 995,
+     "depth": 900,
+     "two_qubit_depth": 323,
+     "total_gates": 4313,
+     "wall_seconds": 0.0234,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 1031,
+     "depth": 948,
+     "two_qubit_depth": 329,
+     "total_gates": 4241,
+     "wall_seconds": 0.9675,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 30,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 2346,
+     "depth": 1725,
+     "two_qubit_depth": 523,
+     "total_gates": 10485,
+     "wall_seconds": 0.0279,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 1566,
+     "depth": 1257,
+     "two_qubit_depth": 416,
+     "total_gates": 6649,
+     "wall_seconds": 0.0629,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 1392,
+     "depth": 1269,
+     "two_qubit_depth": 385,
+     "total_gates": 6524,
+     "wall_seconds": 0.0986,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 2271,
+     "depth": 1822,
+     "two_qubit_depth": 640,
+     "total_gates": 9010,
+     "wall_seconds": 0.0558,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 2494,
+     "depth": 1744,
+     "two_qubit_depth": 637,
+     "total_gates": 9866,
+     "wall_seconds": 4.4071,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 10,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 300,
+     "depth": 566,
+     "two_qubit_depth": 132,
+     "total_gates": 2040,
+     "wall_seconds": 0.0125,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 273,
+     "depth": 303,
+     "two_qubit_depth": 81,
+     "total_gates": 1656,
+     "wall_seconds": 0.0213,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 288,
+     "depth": 431,
+     "two_qubit_depth": 120,
+     "total_gates": 1739,
+     "wall_seconds": 0.0308,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 369,
+     "depth": 483,
+     "two_qubit_depth": 141,
+     "total_gates": 1990,
+     "wall_seconds": 0.0148,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 258,
+     "depth": 273,
+     "two_qubit_depth": 72,
+     "total_gates": 1604,
+     "wall_seconds": 0.7057,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 381,
+     "depth": 487,
+     "two_qubit_depth": 141,
+     "total_gates": 2112,
+     "wall_seconds": 0.3271,
+     "non_native": {}
+    }
+   },
+   "qv_two_qubit_floor": 141
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 20,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 1710,
+     "depth": 1494,
+     "two_qubit_depth": 393,
+     "total_gates": 9975,
+     "wall_seconds": 0.0235,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 1509,
+     "depth": 1305,
+     "two_qubit_depth": 396,
+     "total_gates": 8152,
+     "wall_seconds": 0.0499,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 1563,
+     "depth": 1321,
+     "two_qubit_depth": 375,
+     "total_gates": 8326,
+     "wall_seconds": 0.0558,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 1995,
+     "depth": 1643,
+     "two_qubit_depth": 519,
+     "total_gates": 9682,
+     "wall_seconds": 0.033,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 1674,
+     "depth": 1344,
+     "two_qubit_depth": 413,
+     "total_gates": 8989,
+     "wall_seconds": 5.179,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 2176,
+     "depth": 1884,
+     "two_qubit_depth": 577,
+     "total_gates": 10875,
+     "wall_seconds": 2.6917,
+     "non_native": {}
+    }
+   },
+   "qv_two_qubit_floor": 579
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 30,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 4539,
+     "depth": 3261,
+     "two_qubit_depth": 945,
+     "total_gates": 24649,
+     "wall_seconds": 0.0633,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 4212,
+     "depth": 2811,
+     "two_qubit_depth": 903,
+     "total_gates": 20944,
+     "wall_seconds": 0.1402,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 4254,
+     "depth": 2843,
+     "two_qubit_depth": 876,
+     "total_gates": 21093,
+     "wall_seconds": 0.1586,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 4986,
+     "depth": 3033,
+     "two_qubit_depth": 996,
+     "total_gates": 23393,
+     "wall_seconds": 0.1789,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 4641,
+     "depth": 2806,
+     "two_qubit_depth": 893,
+     "total_gates": 23366,
+     "wall_seconds": 20.4076,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 5258,
+     "depth": 3291,
+     "two_qubit_depth": 1069,
+     "total_gates": 25888,
+     "wall_seconds": 11.8291,
+     "non_native": {}
+    }
+   },
+   "qv_two_qubit_floor": 1296
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 10,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 47,
+     "depth": 138,
+     "two_qubit_depth": 44,
+     "total_gates": 300,
+     "wall_seconds": 0.0141,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 43,
+     "depth": 116,
+     "two_qubit_depth": 40,
+     "total_gates": 272,
+     "wall_seconds": 0.0174,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 43,
+     "depth": 116,
+     "two_qubit_depth": 40,
+     "total_gates": 272,
+     "wall_seconds": 0.0304,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 96,
+     "depth": 218,
+     "two_qubit_depth": 81,
+     "total_gates": 479,
+     "wall_seconds": 0.015,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 35,
+     "depth": 84,
+     "two_qubit_depth": 26,
+     "total_gates": 253,
+     "wall_seconds": 0.3927,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 104,
+     "depth": 180,
+     "two_qubit_depth": 69,
+     "total_gates": 491,
+     "wall_seconds": 0.1735,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 20,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 40,
+     "depth": 167,
+     "two_qubit_depth": 40,
+     "total_gates": 438,
+     "wall_seconds": 0.0056,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 40,
+     "depth": 129,
+     "two_qubit_depth": 40,
+     "total_gates": 379,
+     "wall_seconds": 0.0168,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 40,
+     "depth": 129,
+     "two_qubit_depth": 40,
+     "total_gates": 379,
+     "wall_seconds": 0.0288,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 204,
+     "depth": 369,
+     "two_qubit_depth": 154,
+     "total_gates": 931,
+     "wall_seconds": 0.0244,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 40,
+     "depth": 128,
+     "two_qubit_depth": 40,
+     "total_gates": 379,
+     "wall_seconds": 0.1971,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 212,
+     "depth": 342,
+     "two_qubit_depth": 134,
+     "total_gates": 972,
+     "wall_seconds": 0.4201,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 30,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 171,
+     "depth": 430,
+     "two_qubit_depth": 156,
+     "total_gates": 992,
+     "wall_seconds": 0.0443,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 164,
+     "depth": 367,
+     "two_qubit_depth": 152,
+     "total_gates": 898,
+     "wall_seconds": 0.3537,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 164,
+     "depth": 367,
+     "two_qubit_depth": 152,
+     "total_gates": 897,
+     "wall_seconds": 0.5953,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 371,
+     "depth": 686,
+     "two_qubit_depth": 284,
+     "total_gates": 1657,
+     "wall_seconds": 0.0199,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 102,
+     "depth": 237,
+     "two_qubit_depth": 82,
+     "total_gates": 725,
+     "wall_seconds": 1.0485,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 375,
+     "depth": 521,
+     "two_qubit_depth": 213,
+     "total_gates": 1635,
+     "wall_seconds": 0.7687,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 10,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 36,
+     "depth": 117,
+     "two_qubit_depth": 22,
+     "total_gates": 271,
+     "wall_seconds": 0.0036,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 36,
+     "depth": 87,
+     "two_qubit_depth": 22,
+     "total_gates": 200,
+     "wall_seconds": 0.0101,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 36,
+     "depth": 87,
+     "two_qubit_depth": 22,
+     "total_gates": 200,
+     "wall_seconds": 0.0153,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 36,
+     "depth": 87,
+     "two_qubit_depth": 22,
+     "total_gates": 200,
+     "wall_seconds": 0.0136,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 36,
+     "depth": 87,
+     "two_qubit_depth": 22,
+     "total_gates": 200,
+     "wall_seconds": 0.0442,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 36,
+     "depth": 87,
+     "two_qubit_depth": 22,
+     "total_gates": 200,
+     "wall_seconds": 0.0461,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 20,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 76,
+     "depth": 217,
+     "two_qubit_depth": 42,
+     "total_gates": 571,
+     "wall_seconds": 0.0047,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 76,
+     "depth": 171,
+     "two_qubit_depth": 42,
+     "total_gates": 443,
+     "wall_seconds": 0.0156,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 76,
+     "depth": 171,
+     "two_qubit_depth": 42,
+     "total_gates": 443,
+     "wall_seconds": 0.0288,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 185,
+     "depth": 226,
+     "two_qubit_depth": 66,
+     "total_gates": 791,
+     "wall_seconds": 0.0163,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 76,
+     "depth": 171,
+     "two_qubit_depth": 42,
+     "total_gates": 443,
+     "wall_seconds": 0.1382,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 194,
+     "depth": 230,
+     "two_qubit_depth": 67,
+     "total_gates": 805,
+     "wall_seconds": 0.32,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 30,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 116,
+     "depth": 317,
+     "two_qubit_depth": 62,
+     "total_gates": 871,
+     "wall_seconds": 0.0044,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 116,
+     "depth": 241,
+     "two_qubit_depth": 62,
+     "total_gates": 645,
+     "wall_seconds": 0.0146,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 116,
+     "depth": 241,
+     "two_qubit_depth": 62,
+     "total_gates": 645,
+     "wall_seconds": 0.0712,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 287,
+     "depth": 442,
+     "two_qubit_depth": 147,
+     "total_gates": 1205,
+     "wall_seconds": 0.0216,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 116,
+     "depth": 241,
+     "two_qubit_depth": 62,
+     "total_gates": 645,
+     "wall_seconds": 0.268,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 274,
+     "depth": 351,
+     "two_qubit_depth": 116,
+     "total_gates": 1153,
+     "wall_seconds": 0.4905,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 10,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 161,
+     "depth": 309,
+     "two_qubit_depth": 123,
+     "total_gates": 621,
+     "wall_seconds": 0.0107,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 147,
+     "depth": 291,
+     "two_qubit_depth": 108,
+     "total_gates": 580,
+     "wall_seconds": 0.0218,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 137,
+     "depth": 272,
+     "two_qubit_depth": 105,
+     "total_gates": 560,
+     "wall_seconds": 0.0231,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 258,
+     "depth": 386,
+     "two_qubit_depth": 158,
+     "total_gates": 963,
+     "wall_seconds": 0.0177,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 122,
+     "depth": 202,
+     "two_qubit_depth": 78,
+     "total_gates": 488,
+     "wall_seconds": 0.6263,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 234,
+     "depth": 306,
+     "two_qubit_depth": 129,
+     "total_gates": 875,
+     "wall_seconds": 0.3181,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 20,
+   "seed": 1,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 1137,
+     "depth": 1434,
+     "two_qubit_depth": 612,
+     "total_gates": 3960,
+     "wall_seconds": 0.0198,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 1000,
+     "depth": 1261,
+     "two_qubit_depth": 517,
+     "total_gates": 3656,
+     "wall_seconds": 0.0319,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 1025,
+     "depth": 1285,
+     "two_qubit_depth": 531,
+     "total_gates": 3679,
+     "wall_seconds": 0.0538,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 1494,
+     "depth": 1657,
+     "two_qubit_depth": 701,
+     "total_gates": 5250,
+     "wall_seconds": 0.0489,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 959,
+     "depth": 1133,
+     "two_qubit_depth": 449,
+     "total_gates": 3745,
+     "wall_seconds": 3.8342,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 1486,
+     "depth": 1541,
+     "two_qubit_depth": 621,
+     "total_gates": 5626,
+     "wall_seconds": 3.5743,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 10,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 246,
+     "depth": 407,
+     "two_qubit_depth": 138,
+     "total_gates": 1093,
+     "wall_seconds": 0.0175,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 157,
+     "depth": 268,
+     "two_qubit_depth": 93,
+     "total_gates": 715,
+     "wall_seconds": 0.0188,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 175,
+     "depth": 301,
+     "two_qubit_depth": 101,
+     "total_gates": 749,
+     "wall_seconds": 0.0248,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 153,
+     "depth": 281,
+     "two_qubit_depth": 81,
+     "total_gates": 787,
+     "wall_seconds": 0.0243,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 167,
+     "depth": 258,
+     "two_qubit_depth": 78,
+     "total_gates": 761,
+     "wall_seconds": 0.1601,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 20,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 1088,
+     "depth": 1102,
+     "two_qubit_depth": 327,
+     "total_gates": 4756,
+     "wall_seconds": 0.0152,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 812,
+     "depth": 936,
+     "two_qubit_depth": 310,
+     "total_gates": 3321,
+     "wall_seconds": 0.0267,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 797,
+     "depth": 845,
+     "two_qubit_depth": 297,
+     "total_gates": 3331,
+     "wall_seconds": 0.0519,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 1017,
+     "depth": 909,
+     "two_qubit_depth": 319,
+     "total_gates": 4305,
+     "wall_seconds": 0.0293,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 1056,
+     "depth": 1019,
+     "two_qubit_depth": 365,
+     "total_gates": 4212,
+     "wall_seconds": 1.034,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "qft",
+   "qubits": 30,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 2589,
+     "depth": 1717,
+     "two_qubit_depth": 573,
+     "total_gates": 11223,
+     "wall_seconds": 0.028,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 1559,
+     "depth": 1309,
+     "two_qubit_depth": 413,
+     "total_gates": 6736,
+     "wall_seconds": 0.0611,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 1462,
+     "depth": 1490,
+     "two_qubit_depth": 476,
+     "total_gates": 6408,
+     "wall_seconds": 0.0858,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 2151,
+     "depth": 1726,
+     "two_qubit_depth": 606,
+     "total_gates": 8731,
+     "wall_seconds": 0.0509,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "error": "KeyError: 'The item <Qubit register=(133, \"q\"), index=0> does not exist in the Layout'"
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 2236,
+     "depth": 1723,
+     "two_qubit_depth": 628,
+     "total_gates": 8972,
+     "wall_seconds": 3.9027,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 10,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 261,
+     "depth": 536,
+     "two_qubit_depth": 120,
+     "total_gates": 1897,
+     "wall_seconds": 0.0142,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 225,
+     "depth": 402,
+     "two_qubit_depth": 105,
+     "total_gates": 1403,
+     "wall_seconds": 0.0194,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 225,
+     "depth": 385,
+     "two_qubit_depth": 96,
+     "total_gates": 1386,
+     "wall_seconds": 0.0229,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 297,
+     "depth": 455,
+     "two_qubit_depth": 129,
+     "total_gates": 1631,
+     "wall_seconds": 0.0151,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 225,
+     "depth": 239,
+     "two_qubit_depth": 57,
+     "total_gates": 1377,
+     "wall_seconds": 0.568,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 313,
+     "depth": 478,
+     "two_qubit_depth": 138,
+     "total_gates": 1764,
+     "wall_seconds": 0.2436,
+     "non_native": {}
+    }
+   },
+   "qv_two_qubit_floor": 120
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 20,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 1644,
+     "depth": 1874,
+     "two_qubit_depth": 483,
+     "total_gates": 9704,
+     "wall_seconds": 0.0226,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 1497,
+     "depth": 1289,
+     "two_qubit_depth": 375,
+     "total_gates": 7964,
+     "wall_seconds": 0.0485,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 1470,
+     "depth": 1380,
+     "two_qubit_depth": 399,
+     "total_gates": 7926,
+     "wall_seconds": 0.0691,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 1929,
+     "depth": 1580,
+     "two_qubit_depth": 507,
+     "total_gates": 9410,
+     "wall_seconds": 0.0369,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 1537,
+     "depth": 1228,
+     "two_qubit_depth": 363,
+     "total_gates": 8256,
+     "wall_seconds": 4.7941,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 2111,
+     "depth": 1594,
+     "two_qubit_depth": 512,
+     "total_gates": 10359,
+     "wall_seconds": 2.6895,
+     "non_native": {}
+    }
+   },
+   "qv_two_qubit_floor": 555
+  },
+  {
+   "family": "quantum_volume",
+   "qubits": 30,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 4590,
+     "depth": 3476,
+     "two_qubit_depth": 1005,
+     "total_gates": 24766,
+     "wall_seconds": 0.0568,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 4314,
+     "depth": 2787,
+     "two_qubit_depth": 867,
+     "total_gates": 21404,
+     "wall_seconds": 0.1195,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 4152,
+     "depth": 2668,
+     "two_qubit_depth": 831,
+     "total_gates": 20789,
+     "wall_seconds": 0.1411,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 5133,
+     "depth": 3196,
+     "two_qubit_depth": 1038,
+     "total_gates": 23844,
+     "wall_seconds": 0.0669,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 4615,
+     "depth": 2738,
+     "two_qubit_depth": 875,
+     "total_gates": 23452,
+     "wall_seconds": 20.7074,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 5281,
+     "depth": 3175,
+     "two_qubit_depth": 1020,
+     "total_gates": 25804,
+     "wall_seconds": 11.8445,
+     "non_native": {}
+    }
+   },
+   "qv_two_qubit_floor": 1305
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 10,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 47,
+     "depth": 135,
+     "two_qubit_depth": 44,
+     "total_gates": 299,
+     "wall_seconds": 0.0135,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 43,
+     "depth": 115,
+     "two_qubit_depth": 40,
+     "total_gates": 270,
+     "wall_seconds": 0.0163,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 43,
+     "depth": 115,
+     "two_qubit_depth": 40,
+     "total_gates": 270,
+     "wall_seconds": 0.0229,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 96,
+     "depth": 224,
+     "two_qubit_depth": 84,
+     "total_gates": 480,
+     "wall_seconds": 0.0125,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 33,
+     "depth": 82,
+     "two_qubit_depth": 25,
+     "total_gates": 242,
+     "wall_seconds": 0.3563,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 102,
+     "depth": 171,
+     "two_qubit_depth": 65,
+     "total_gates": 462,
+     "wall_seconds": 0.1906,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 20,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 40,
+     "depth": 167,
+     "two_qubit_depth": 40,
+     "total_gates": 438,
+     "wall_seconds": 0.0073,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 40,
+     "depth": 129,
+     "two_qubit_depth": 40,
+     "total_gates": 379,
+     "wall_seconds": 0.0118,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 40,
+     "depth": 129,
+     "two_qubit_depth": 40,
+     "total_gates": 379,
+     "wall_seconds": 0.0269,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 201,
+     "depth": 360,
+     "two_qubit_depth": 150,
+     "total_gates": 920,
+     "wall_seconds": 0.0343,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 40,
+     "depth": 129,
+     "two_qubit_depth": 40,
+     "total_gates": 379,
+     "wall_seconds": 0.1946,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 192,
+     "depth": 327,
+     "two_qubit_depth": 129,
+     "total_gates": 903,
+     "wall_seconds": 0.3972,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "efficient_su2",
+   "qubits": 30,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 168,
+     "depth": 436,
+     "two_qubit_depth": 159,
+     "total_gates": 981,
+     "wall_seconds": 0.042,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 167,
+     "depth": 376,
+     "two_qubit_depth": 152,
+     "total_gates": 916,
+     "wall_seconds": 0.3824,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 164,
+     "depth": 376,
+     "two_qubit_depth": 152,
+     "total_gates": 905,
+     "wall_seconds": 0.5463,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 371,
+     "depth": 689,
+     "two_qubit_depth": 287,
+     "total_gates": 1652,
+     "wall_seconds": 0.0201,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 100,
+     "depth": 245,
+     "two_qubit_depth": 87,
+     "total_gates": 703,
+     "wall_seconds": 1.0555,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 343,
+     "depth": 530,
+     "two_qubit_depth": 223,
+     "total_gates": 1530,
+     "wall_seconds": 0.6524,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 10,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 36,
+     "depth": 117,
+     "two_qubit_depth": 22,
+     "total_gates": 271,
+     "wall_seconds": 0.0043,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 36,
+     "depth": 88,
+     "two_qubit_depth": 22,
+     "total_gates": 203,
+     "wall_seconds": 0.0105,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 36,
+     "depth": 88,
+     "two_qubit_depth": 22,
+     "total_gates": 203,
+     "wall_seconds": 0.0142,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 36,
+     "depth": 88,
+     "two_qubit_depth": 22,
+     "total_gates": 203,
+     "wall_seconds": 0.0165,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 36,
+     "depth": 88,
+     "two_qubit_depth": 22,
+     "total_gates": 203,
+     "wall_seconds": 0.0513,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 36,
+     "depth": 88,
+     "two_qubit_depth": 22,
+     "total_gates": 203,
+     "wall_seconds": 0.053,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 20,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 76,
+     "depth": 217,
+     "two_qubit_depth": 42,
+     "total_gates": 571,
+     "wall_seconds": 0.0062,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 76,
+     "depth": 167,
+     "two_qubit_depth": 42,
+     "total_gates": 427,
+     "wall_seconds": 0.0153,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 76,
+     "depth": 167,
+     "two_qubit_depth": 42,
+     "total_gates": 425,
+     "wall_seconds": 0.0281,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 184,
+     "depth": 220,
+     "two_qubit_depth": 65,
+     "total_gates": 758,
+     "wall_seconds": 0.0235,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 76,
+     "depth": 167,
+     "two_qubit_depth": 42,
+     "total_gates": 425,
+     "wall_seconds": 0.1316,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 196,
+     "depth": 237,
+     "two_qubit_depth": 72,
+     "total_gates": 802,
+     "wall_seconds": 0.3131,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "zz_feature_map",
+   "qubits": 30,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 116,
+     "depth": 317,
+     "two_qubit_depth": 62,
+     "total_gates": 871,
+     "wall_seconds": 0.0048,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 116,
+     "depth": 242,
+     "two_qubit_depth": 62,
+     "total_gates": 648,
+     "wall_seconds": 0.0158,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 116,
+     "depth": 242,
+     "two_qubit_depth": 62,
+     "total_gates": 647,
+     "wall_seconds": 0.0704,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 286,
+     "depth": 409,
+     "two_qubit_depth": 136,
+     "total_gates": 1199,
+     "wall_seconds": 0.0178,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 116,
+     "depth": 242,
+     "two_qubit_depth": 62,
+     "total_gates": 647,
+     "wall_seconds": 0.2868,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 262,
+     "depth": 369,
+     "two_qubit_depth": 118,
+     "total_gates": 1143,
+     "wall_seconds": 0.3804,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 10,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 174,
+     "depth": 335,
+     "two_qubit_depth": 123,
+     "total_gates": 681,
+     "wall_seconds": 0.0114,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 138,
+     "depth": 247,
+     "two_qubit_depth": 91,
+     "total_gates": 568,
+     "wall_seconds": 0.0163,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 147,
+     "depth": 258,
+     "two_qubit_depth": 105,
+     "total_gates": 589,
+     "wall_seconds": 0.0378,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 222,
+     "depth": 365,
+     "two_qubit_depth": 147,
+     "total_gates": 839,
+     "wall_seconds": 0.0188,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 135,
+     "depth": 226,
+     "two_qubit_depth": 94,
+     "total_gates": 540,
+     "wall_seconds": 0.7161,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 180,
+     "depth": 251,
+     "two_qubit_depth": 97,
+     "total_gates": 726,
+     "wall_seconds": 0.2826,
+     "non_native": {}
+    }
+   }
+  },
+  {
+   "family": "random_clifford",
+   "qubits": 20,
+   "seed": 2,
+   "methods": {
+    "qiskit_opt1": {
+     "two_qubit_gates": 1184,
+     "depth": 1422,
+     "two_qubit_depth": 608,
+     "total_gates": 4105,
+     "wall_seconds": 0.0174,
+     "non_native": {}
+    },
+    "qiskit_opt2": {
+     "two_qubit_gates": 1014,
+     "depth": 1319,
+     "two_qubit_depth": 559,
+     "total_gates": 3658,
+     "wall_seconds": 0.0403,
+     "non_native": {}
+    },
+    "qiskit_opt3": {
+     "two_qubit_gates": 999,
+     "depth": 1254,
+     "two_qubit_depth": 529,
+     "total_gates": 3629,
+     "wall_seconds": 0.0551,
+     "non_native": {}
+    },
+    "qiskit_opt3_trivial_layout": {
+     "two_qubit_gates": 1511,
+     "depth": 1737,
+     "two_qubit_depth": 737,
+     "total_gates": 5280,
+     "wall_seconds": 0.0459,
+     "non_native": {}
+    },
+    "ai_opt3": {
+     "two_qubit_gates": 1053,
+     "depth": 1172,
+     "two_qubit_depth": 483,
+     "total_gates": 4080,
+     "wall_seconds": 3.9914,
+     "non_native": {}
+    },
+    "ai_opt3_keep_layout": {
+     "two_qubit_gates": 1400,
+     "depth": 1585,
+     "two_qubit_depth": 650,
+     "total_gates": 5317,
+     "wall_seconds": 3.5796,
+     "non_native": {}
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "git_commit": "a241554282737573030b38100f8383b58d2ebe17",
+  "git_dirty": false,
+  "python": "3.12.3",
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu_count": 16,
+  "qiskit": "2.6.3",
+  "qiskit-ibm-runtime": "0.52.1",
+  "qiskit-ibm-transpiler": "0.19.0",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "argv": [
+   "experiments/e12-ai-transpiler-bench/run.py",
+   "--seeds",
+   "3"
+  ]
+ },
+ "wall_seconds": 246.6
+}
