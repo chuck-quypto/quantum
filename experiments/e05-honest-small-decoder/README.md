@@ -2,7 +2,7 @@
 
 A decoder reads the error signals from a quantum memory and guesses whether the stored bit flipped. The best neural decoders are closed and need hundreds of GPU hours. The question here is what a small one can do, measured fairly.
 
-Status: **Complete with reduced scope** (corrected 15 December 2026). The question is answered for distances 3 and 5 with a residual design on top of matching (distance 3 also in the X basis and at p = 0.002), and the strong baselines were run at distance 7. A distance-7 model and the pre-decoder design from the field map are not done. The follow-on triage study is in [TRIAGE.md](TRIAGE.md). The wording of the distance-5 comparison with correlated matching, the description of the noise model, and the 9 December test set were corrected after the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (M1 to M4) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (H3 to H5).
+Status: **Complete with reduced scope** (corrected 15 December 2026). The question is answered for distances 3 and 5 with a residual design on top of matching (distance 3 also in the X basis and at p = 0.002), and the strong baselines were run at distance 7. A distance-7 model was trained at 30M shots and barely learns; the pre-decoder design from the field map is not done. The follow-on triage study is in [TRIAGE.md](TRIAGE.md). The wording of the distance-5 comparison with correlated matching, the description of the noise model, and the 9 December test set were corrected after the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (M1 to M4) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (H3 to H5).
 
 ## Design
 
@@ -124,7 +124,7 @@ The first run used 400,000 shots and the model learned nothing: it never flipped
 Done: the data-scaling curve, the correlated base at 10M, belief matching and Tesseract, and Willow (E6). More shots or a bigger network on this design is not worth the GPU time: even a clear win over correlated matching would leave the model 19% behind Tesseract. From the [direction review](../../docs/reviews/2026-12-15-direction.md):
 
 1. **Decoder triage (E5b): done, see [TRIAGE.md](TRIAGE.md).** At distance 5, sending the 1% of shots where plain and correlated matching disagree to Tesseract closes 62% of the gap from correlated matching to Tesseract, for about 7% of Tesseract's compute. Ordering those shots by this network's score raises that to 86% (10M training shots) or 96% (100M). The learned arm beats the free signal at equal escalation (*p* = 10⁻³²), but on CPU its forward pass costs more than the escalations it saves. Free signals also work on distance-7 simulations and on Willow hardware data. At distance 7, a network trained on 10M shots adds nothing over the free signal.
-2. Filler when a GPU would otherwise sit idle: X basis and p = 0.002 at distance 3 (done, above); distance 7 at 30M shots, one seed plus control (running).
+2. Filler when a GPU would otherwise sit idle: X basis and p = 0.002 at distance 3 (done, above); distance 7 at 30M shots, one seed plus control (done, above: barely learns).
 3. Seed model construction, and record package versions, commit and a test-set hash in every result file (done).
 
 ## Run it
