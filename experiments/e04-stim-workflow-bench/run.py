@@ -4,6 +4,9 @@
     python run.py --self-test                 # references must pass, null and perturbed answers must fail
     python run.py --export prompts.jsonl      # prompts for an agent harness
     python run.py --solutions path/to/dir     # grade a directory of <task-id>.py files
+
+Add --suite v2 to any of these for version 2 (tasks_v2.py, expected_v2.json). In version 2 the
+self-test also requires every task's plausible wrong solution to be rejected.
 """
 from __future__ import annotations
 
@@ -18,21 +21,29 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(HERE))
 
-import tasks as task_defs  # noqa: E402
+import importlib
 
-from qwb.sandbox import run_candidate  # noqa: E402
+from qwb.sandbox import run_candidate
 
-EXPECTED = HERE / "expected.json"
+SUITES = {"v1": ("tasks", "expected.json"), "v2": ("tasks_v2", "expected_v2.json")}
+EXPECTED = HERE / "expected.json"  # version 1, kept for callers that import it
+
+
+def suite(name: str):
+    """Return (task module, expected-answers path) for a suite name."""
+    mod, exp = SUITES[name]
+    return importlib.import_module(mod), HERE / exp
 
 
 def evaluate(candidate, args: dict):
     """Runs inside the sandbox: call solve() and either return it (build mode) or check it."""
     sys.path.insert(0, args["here"])
-    import numpy as np
-    import stim
+    import importlib
 
     import checkers
-    import tasks
+    import numpy as np
+    import stim
+    tasks = importlib.import_module(args.get("module", "tasks"))
 
     task = next(t for t in tasks.build() if t.id == args["task"])
     got = candidate.solve()
@@ -40,6 +51,9 @@ def evaluate(candidate, args: dict):
         if task.check == "handbuilt" and "ler_shots" in task.params:
             a, b = checkers._stats(got, 2_000_000)
             return {"any_detection": a, "raw_observable": b}
+        if task.check == "dem_matches":
+            dem = got.detector_error_model(decompose_errors=False, flatten_loops=True, approximate_disjoint_errors=True)
+            return {"dem": str(dem), "detectors": got.num_detectors, "observables": got.num_observables}
         if isinstance(got, stim.Circuit):
             return None
         if task.check == "sinter_table":
@@ -49,9 +63,20 @@ def evaluate(candidate, args: dict):
     return {"passed": bool(ok), "detail": detail}
 
 
-def _run(task, path: Path, mode: str, expected=None, timeout: float = 300.0):
-    return run_candidate(path, Path(__file__).resolve(),
-                         {"task": task.id, "mode": mode, "expected": expected, "here": str(HERE)}, timeout=timeout)
+def _with_consts(task, path: Path) -> Path:
+    """Copy the solution with the task's string constants defined at the top, as the prompt promises."""
+    if not task.consts:
+        return path
+    head = "".join(f"{k} = {v!r}\n" for k, v in task.consts.items())
+    out = Path(tempfile.mkdtemp(prefix="stimbench-")) / path.name
+    out.write_text(head + path.read_text())
+    return out
+
+
+def _run(task, path: Path, mode: str, expected=None, timeout: float | None = None):
+    return run_candidate(_with_consts(task, path), Path(__file__).resolve(),
+                         {"task": task.id, "mode": mode, "expected": expected, "here": str(HERE), "module": task.module},
+                         timeout=timeout or task.timeout)
 
 
 def grade(task, path: Path, expected) -> dict:
@@ -68,43 +93,56 @@ def main() -> None:
     ap.add_argument("--export")
     ap.add_argument("--solutions")
     ap.add_argument("--out")
+    ap.add_argument("--suite", default="v1", choices=sorted(SUITES))
+    ap.add_argument("--only", nargs="*", help="task ids to run (build-expected and self-test)")
     a = ap.parse_args()
+    task_defs, expected_path = suite(a.suite)
     all_tasks = task_defs.build()
+    picked = [t for t in all_tasks if not a.only or t.id in a.only]
 
     if a.export:
         with open(a.export, "w") as f:
-            for t in all_tasks:
-                f.write(json.dumps({"id": t.id, "family": t.family, "level": t.level, "prompt": t.full_prompt()}) + "\n")
+            f.writelines(json.dumps({"id": t.id, "family": t.family, "level": t.level, "prompt": t.full_prompt()}) + "\n" for t in all_tasks)
         print(f"exported {len(all_tasks)} prompts")
         return
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         if a.build_expected:
-            expected = {}
-            for t in all_tasks:
+            expected = json.loads(expected_path.read_text()) if a.only and expected_path.exists() else {}
+            for t in picked:
                 p = tmp / f"{t.id}.py"; p.write_text(t.reference)
                 r = _run(t, p, "build", timeout=900)
                 if not r.ok:
                     raise SystemExit(f"reference for {t.id} failed: {r.error}")
                 expected[t.id] = r.value
                 print(f"{t.id:10} {str(r.value)[:70]}  ({r.seconds:.1f}s)", flush=True)
-            EXPECTED.write_text(json.dumps(expected, indent=1))
+            expected = {t.id: expected[t.id] for t in all_tasks if t.id in expected}
+            expected_path.write_text(json.dumps(expected, indent=1) + "\n")
             return
 
-        expected = json.loads(EXPECTED.read_text())
+        expected = json.loads(expected_path.read_text())
         if a.self_test:
             bad = 0
-            for t in all_tasks:
+            for t in picked:
                 p = tmp / f"{t.id}.py"; p.write_text(t.reference)
                 ref = grade(t, p, expected)
                 n = tmp / f"{t.id}_null.py"; n.write_text("def solve():\n    return None\n")
                 null = grade(t, n, expected)
                 ok = ref["passed"] and not null["passed"]
+                line = (f"{t.id:10} reference={'pass' if ref['passed'] else 'FAIL'} "
+                        f"null={'rejected' if not null['passed'] else 'ACCEPTED'}")
+                if a.suite != "v1":
+                    if not t.wrong:
+                        ok, wrong = False, {"passed": True, "detail": "no wrong solution defined"}
+                    else:
+                        w = tmp / f"{t.id}_wrong.py"; w.write_text(t.wrong)
+                        wrong = grade(t, w, expected)
+                        ok = ok and not wrong["passed"]
+                    line += f" wrong={'rejected' if not wrong['passed'] else 'ACCEPTED'} ({str(wrong['detail'])[:50]})"
                 bad += not ok
-                print(f"{t.id:10} reference={'pass' if ref['passed'] else 'FAIL'} null={'rejected' if not null['passed'] else 'ACCEPTED'} "
-                      f"{ref['seconds']:.1f}s {'' if ok else ref['detail']}", flush=True)
-            print(f"{len(all_tasks) - bad}/{len(all_tasks)} tasks behave correctly")
+                print(f"{line} {ref['seconds']:.1f}s {'' if ref['passed'] else ref['detail']}", flush=True)
+            print(f"{len(picked) - bad}/{len(picked)} tasks behave correctly")
             raise SystemExit(1 if bad else 0)
 
         if a.solutions:
