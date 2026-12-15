@@ -1,0 +1,5 @@
+seed 0 LR 0.9357798165137615
+  mlp grad0=0.2271 (steps,train,test): [(40, 1.0, 0.932), (150, 1.0, 0.937)]
+  pqc_ent grad0=0.4669 (steps,train,test): [(40, 0.984, 0.499), (150, 0.992, 0.506)]
+  pqc_noent grad0=1.3644 (steps,train,test): [(40, 1.0, 0.503), (150, 1.0, 0.508)]
+finished
