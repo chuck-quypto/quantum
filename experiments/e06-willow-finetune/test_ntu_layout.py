@@ -65,7 +65,7 @@ def _ntu_dir() -> Path | None:
 def test_layout_swap_matches_fresh_model(tmp_path):
     """Swapping round-count buffers on one model gives the same outputs as building it for that count."""
     import pytest
-    import torch
+    torch = pytest.importorskip("torch")  # needs the `ml` extra
 
     nd = _ntu_dir()
     if nd is None:
@@ -89,7 +89,7 @@ def test_layout_swap_matches_fresh_model(tmp_path):
 
 def test_partial_checkpoint_is_rejected(tmp_path):
     import pytest
-    import torch
+    torch = pytest.importorskip("torch")  # needs the `ml` extra
 
     nd = _ntu_dir()
     if nd is None:

@@ -1,8 +1,8 @@
 # If you can train it, can you simulate it?
 
-> **Corrected 15 December 2026.** The first version of this article ended with what it called a replication of IonQ's quantum fine-tuning head, and reported that entanglement made the head collapse to chance and that removing it gained 19 points. Both claims are withdrawn. The circuit was our own, not IonQ's; the quantum heads were trained for 40 steps with no tuning; and the entangled head scored the same as its own shuffled-label control, so no trained quantum model was ever compared. A later check found that our head fits its training data and scores chance on held-out data even on an easy synthetic problem, which points to a broken harness, not to entanglement. The final section has been rewritten to say what survives. It also ran on a CPU, not the GPU we named. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C3) and the [direction review](../../docs/reviews/2026-12-15-direction.md) (section 2.1).
+> **Corrected and rerun, 15 December 2026.** The first version of this article ended with what it called a replication of IonQ's quantum fine-tuning head, and reported that entanglement made the head collapse to chance and that removing it gained 19 points. Both claims were wrong: the circuit was our own, and an encoding bug meant it could only memorise. The final section now reports the rerun with the bug fixed, a positive control, and a head built from IonQ's description. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C3) and the [direction review](../../docs/reviews/2026-12-15-direction.md) (section 2.1).
 
-*Article 5 of the series. Updated 10 December 2026 with experiment E8 on the IonQ quantum LLM fine-tuning head; corrected 15 December 2026.*
+*Article 5 of the series. Updated 10 December 2026 with experiment E8 on the IonQ quantum LLM fine-tuning head; corrected and rerun 15 December 2026.*
 
 This is a guide to quantum machine learning for people who already know machine learning. It assumes you know what a gradient is and why a baseline matters, and it assumes no physics.
 
@@ -94,26 +94,36 @@ A checklist, adapted from the reporting standard in the Los Alamos primer ([arXi
 6. **Is the data classical or quantum?** Advantages for quantum data are real. They do not transfer.
 7. **Does the trainable version match the tested version?** Papers sometimes prove trainability for one model and benchmark another.
 
-## An attempted replication, and what it taught us (E8)
+## A replication, a bug, and a rerun (E8)
 
-To put the checklist to work, we set up the IonQ sentence-classification task (arXiv:2504.08732) on SST-2 (`nyu-mll/glue`, 872-example validation set) with normalised 768-dimension embeddings from `sentence-transformers/paraphrase-mpnet-base-v2`, and compared classical heads with a 10-qubit simulated quantum head across 20 seeds, at 64 and 512 training examples.
+To put the checklist to work, we set up the IonQ sentence-classification task (arXiv:2504.08732) on SST-2 (`nyu-mll/glue`, 872-example validation set used as the test set) with normalised 768-dimension embeddings from `sentence-transformers/paraphrase-mpnet-base-v2`, and compared classical heads with simulated 10-qubit quantum heads across 20 seeds, at 64 and 512 training examples.
 
-The classical side worked and is worth keeping:
+**The first version was broken, and we published it anyway.** Our first quantum head scored 50%, the same as the same head trained on shuffled labels, and we wrote that up as "entanglement hurt trainability". That committed the error this article warns about, in reverse: the quantum model was the one left untuned, and nobody checked it could learn anything. When we tested it on an easy synthetic problem that logistic regression solves at 94%, the head with no entanglement at all scored 51%. The cause was the input map. We encoded each input as a rotation `RY(π·tanh(w·x))` and read out ⟨Z⟩, which is cos of that angle. Cosine is even, so an input and its mirror image look the same, and the sign of `w·x`, which is exactly where a linear class boundary lives, was thrown away. The head could memorise its training set but not generalise. With the angle kept in [0, π], where cosine is monotone, the same head scores 93% on the synthetic problem, and every run now has to pass that check before it starts.
 
-| Model | `n_train = 64` (mean ± 95% CI) | `n_train = 512` (mean ± 95% CI) | Std on a 77-example slice (`64` / `512`) |
+**The rerun.** Mini-batch training for 100 epochs, the same learning-rate and epoch selection for every trained head, training accuracy recorded, and two quantum designs: our angle-encoded head, and an IonQ-style head built from the paper's description (the embedding amplitude-encoded on 10 qubits, a trained encoder circuit, then three re-uploading blocks of rotations and CNOTs). The paper leaves some details out, so the second is our reading of it, simulated exactly with no noise.
+
+| Head | `n_train = 64` test (95% CI) | `n_train = 512` test (95% CI) | Train accuracy at 512 |
 |---|---:|---:|---:|
-| Logistic regression (L2-tuned) | 85.20% ± 0.86% | 88.05% ± 0.39% | 4.18% / 3.10% |
-| SVM (linear/RBF-tuned) | 84.73% ± 1.17% | 88.84% ± 0.42% | 5.55% / 3.56% |
-| Matched MLP (10-unit bottleneck) | 84.72% ± 1.42% | 88.00% ± 0.91% | 6.05% / 3.46% |
+| Logistic regression | 85.20% ± 0.92 | 88.05% ± 0.41 | 98.8% |
+| SVM (linear or RBF) | 84.73% ± 1.25 | 88.84% ± 0.45 | 97.5% |
+| Matched MLP (10 hidden) | 84.86% ± 1.08 | 87.71% ± 0.61 | 99.7% |
+| Angle head, no CNOTs | 85.20% ± 1.00 | 87.98% ± 0.35 | 98.3% |
+| Angle head, CNOT ring | 52.67% ± 1.44 | 66.33% ± 3.05 | 97.1% |
+| IonQ-style head | 73.41% ± 1.34 | 81.92% ± 0.77 | 89.1% |
+| IonQ-style head, no CNOTs | 55.81% ± 1.82 | 57.90% ± 0.22 | 57.3% |
+| Shuffled-label controls | 50–53% | 50–53% | |
 
-**A 77-example validation set has a standard deviation of 3 to 6 points**, even for the strongest classical heads. A one-seed gap of 1.3 points on 77 examples, the size of the margin in the paper's comparison with small classical heads, is well inside that noise. That is checklist item 5, measured.
+What it shows:
 
-The quantum side did not work, and we first reported it as if it had. Our entangled head scored 50.2% and 49.7%, the same as the same head trained on shuffled labels (49.9% and 50.7%). The version without entangling gates reached 55% and 69%. We wrote that up as "entanglement hurt trainability", which commits the exact error this article warns about, in reverse: the quantum model, not the baseline, was the one left untuned. It was our own circuit rather than IonQ's, trained for 40 optimiser steps in total, with no check that it had learned anything.
+1. **The harness works.** The angle head without CNOTs ties logistic regression. It is in effect a classical model with a bounded nonlinearity, so that is the expected answer, and the positive control the first version lacked.
+2. **No quantum head beats the classical heads.** The best, the IonQ-style head, is 12 points below logistic regression at 64 examples and 6 points below at 512, significantly so across the 20 seeds.
+3. **Entanglement is not simply good or bad; it depends on the circuit.** In our angle head the CNOT ring makes each measured value a parity of many inputs, a feature with no linear part, and on a linearly separable task the head fits its training data (97%) and generalises poorly (66%). In the IonQ-style head the opposite holds: without CNOTs the readout barely sees the amplitude-encoded input (58%), and with them it learns (82%). The first version's conclusion is reversed for the architecture IonQ actually describes.
+4. **A 77-example validation set has a standard deviation of 3 to 8 points** for every head. A one-seed gap of 1.3 points on 77 examples, the size of the margin in the paper's comparison with small classical heads, is well inside that noise. That is checklist item 5, measured.
 
-When we went back and tested the harness on an easy synthetic problem that every classical head solves at 93%, both quantum heads, with and without entanglement, fit the training set almost perfectly and scored chance on new data, with healthy gradients throughout. So this was not a barren plateau and not an effect of entanglement; the head as built does not generalise, most likely because of how it encodes its inputs. A rebuild that scores chance has not reproduced the method, so it says nothing about IonQ's 92.7%.
+The IonQ-style head is undertrained at 100 epochs (89% training accuracy at 512 examples; IonQ trained for 800). A longer run is in progress, and this section will be updated with it. Until then, the fair summary is: on these embeddings, a faithful-as-we-can-make-it quantum head, simulated without noise, does not reach a tuned logistic regression.
 
 That gives the checklist an eighth item, aimed at our own side of the table:
 
-8. **Did the losing method get a fair attempt?** Before reporting that a method fails, show that the harness can make it work somewhere: its published number, its own training distribution, or at least a fit to the training set that carries over to held-out data. A negative result needs a positive control.
+8. **Did the losing method get a fair attempt?** Before reporting that a method fails, show that the harness can make it work somewhere: its published number, its own training distribution, or at least an easy problem it should solve. A negative result needs a positive control.
 
-The script (`experiments/e08-ionq-llm-head/run.py`) and raw results (`results/e08/sst2-20seeds-10q.json`) are in the repository, and the experiment's README tracks the repair. We will report the quantum rows again only once the head passes that control.
+The script (`experiments/e08-ionq-llm-head/run.py`, with `--self-test` for the positive control) and raw results (`results/e08/sst2-20seeds-10q-v2.json`) are in the repository.
