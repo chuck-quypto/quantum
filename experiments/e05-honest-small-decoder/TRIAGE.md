@@ -1,6 +1,6 @@
 # E5b. Decoder triage: which shots need the slow decoder?
 
-Status: **distance 5 done (15 December 2026); distance 7 and Willow running.** Plan: `docs/reviews/2026-12-15-direction.md`, workstream W4.
+Status: **distance 5, distance 7 (free signals) and Willow done (15 December 2026); learned arm at distance 7 running.** Plan: `docs/reviews/2026-12-15-direction.md`, workstream W4.
 
 ## Question
 
@@ -83,9 +83,38 @@ These are compute shares from one machine, not a latency budget for real-time de
 - The learned network was trained to predict plain matching's errors, not Tesseract's disagreements. Training it directly on "base differs from Tesseract" is the obvious next step and may do better.
 - The 2,000,000 test shots are the same ones every E5 decoder is scored on, so all numbers are paired.
 
-## Distance 7
+## Distance 7 (simulated)
 
-Baselines on 2,000,000 held-out shots (`results/e05/d7-r7-p0.003-z-baselines-2000000.json`): plain matching 0.244% (4,881), correlated matching 0.180% (3,590), belief matching 0.180% (3,606). **Belief matching does not beat correlated matching at distance 7** (1,227 against 1,211 discordant shots, *p* = 0.76), although it beat it by 7% at distance 5. A positive control on the same machine and install reproduces the distance-5 result exactly (9,704 errors, `d5-r5-p0.003-z-baselines-2000000-bmcheck-ubuntu.json`), so a broken install is unlikely. The likely cause is the fixed 20 belief-propagation iterations on a larger graph, which was not tested. Tesseract and the triage curves at distance 7 are running.
+Baselines on 2,000,000 held-out shots (`results/e05/d7-r7-p0.003-z-baselines-2000000.json`): plain matching 0.244% (4,881), correlated matching 0.180% (3,590), belief matching 0.180% (3,606), Tesseract 0.134% (2,688; 25% fewer errors than correlated matching).
+
+**Belief matching does not beat correlated matching at distance 7** (1,227 against 1,211 discordant shots, *p* = 0.76), although it beat it by 7% at distance 5. A positive control on the same machine and install reproduces the distance-5 result exactly (9,704 errors, `d5-r5-p0.003-z-baselines-2000000-bmcheck-ubuntu.json`), so a broken install is unlikely. The likely cause is the fixed 20 belief-propagation iterations on a larger graph. That was not tested.
+
+Triage, free signals (`triage-d7-r7-p0.003-z-2000000.json`), errors out of 2,000,000:
+
+| Escalated | Random | `corr_weight` | `disagree` | Oracle |
+|---:|---:|---:|---:|---:|
+| 0.1% | 3,589 | 3,556 | 3,269 (36%) | 2,688 |
+| 1% | 3,581 | 3,442 | 3,073 (57%) | 2,688 |
+| 5% | 3,547 | 3,203 | 2,958 (70%) | 2,688 |
+| 20% | 3,384 | 2,927 | 2,822 (85%) | 2,688 |
+
+Base: correlated matching. Percentages are the share of the 902-error gap to Tesseract that is closed. Disagreement again beats random by a wide margin at every fraction (1%: 198 against 706 discordant shots, *p* ≈ 10⁻⁶⁷). Tesseract differs from correlated matching on only 0.096% of shots, so the oracle needs just 0.1%. The free signal falls well short of that: it closes 57% of the gap at 1%, against 62% at distance 5. Tesseract costs 25 ms per shot per worker at distance 7, against 4.2 ms at distance 5, so the saving from triage grows with distance. The learned arm at distance 7 is running.
+
+## Willow hardware data
+
+Google's Willow 105-qubit runs `d5_at_q4_7/Z/r10` and `d7_at_q6_7/Z/r10` (Zenodo 13273331), with the same 10,000 held-out test shots and the hardware DEM as E6 (`results/e05/triage-willow-*.json`). The error counts match E6's baselines exactly.
+
+| Base, data | Base alone | `disagree` 1% | `disagree` 5% | `disagree` 20% | Tesseract on all |
+|---|---:|---:|---:|---:|---:|
+| matching, d5 | 412 | 368 | 263 | 245 | 239 |
+| correlated, d5 | 284 | 274 | 263 | 245 | 239 |
+| matching, d7 | 275 | 210 | 110 | 106 | 102 |
+| correlated, d7 | 132 | 127 | 110 | 106 | 102 |
+
+- From plain matching, the free signal works on hardware data too. At distance 7, escalating 5% of shots cuts errors from 275 to 110, against 102 for Tesseract on every shot (34 against 26 discordant shots, *p* = 0.37). That is not distinguishable from Tesseract, which is not the same as equal.
+- From correlated matching, the free signal is weak on hardware. At 1% it is not distinguishable from random (d5 *p* = 0.11, d7 *p* = 0.38). Only at 5% and above does it separate (d7 *p* = 0.0015). On Willow, Tesseract and correlated matching differ on 1.2% to 1.8% of shots, against 0.1% to 0.2% in simulation, so a larger share of the useful shots sit outside the disagreement set.
+- On hardware data, Tesseract costs 28 ms (d5) and 156 ms (d7) per shot per worker, 6 to 7 times more than at the same distance in simulation. That makes triage more valuable there.
+- 10,000 shots give intervals of about ±20 errors here. These are indications, not measurements. No learned signal was run on Willow (the E5 network is trained on simulated SI1000 data, and E6 showed that transfer is the hard part).
 
 ## Run it
 
