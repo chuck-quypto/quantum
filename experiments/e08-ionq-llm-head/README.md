@@ -2,7 +2,7 @@
 
 > **Corrected 15 December 2026.** The first version of this README called this a replication of IonQ's quantum fine-tuning head and concluded that entanglement hurt trainability. Neither held: the circuit was our own, the training was 40 full-batch steps, and the entangled head scored the same as its shuffled-label control. The cause has since been found and fixed, and the experiment rerun (version 2, below). The version 1 numbers are kept further down as the record of a broken harness. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C3), the [code review](../../docs/reviews/2026-12-15-code-review.md) (C4, M5) and the [direction review](../../docs/reviews/2026-12-15-direction.md) (section 2.1).
 
-Status: **Version 2 complete (15 December 2026)**; a longer (800-epoch) run of the IonQ-style head is in progress.
+Status: **Version 2 complete (15 December 2026)**, including an 800-epoch check of the IonQ-style head.
 
 ## Version 2 (15 December 2026)
 
@@ -41,7 +41,7 @@ Every paired comparison between the IonQ-style head and another head is signific
 2. **No quantum head beats the classical heads.** The best, the IonQ-style head, is 12 points below logistic regression at 64 examples and 6 points below at 512.
 3. **The CNOT ring in the angle head generalises badly, and this is not a trainability failure.** It fits its training set (97 to 99%) and scores 53% and 66% on test. After a ring of CNOTs each measured ⟨Z⟩ is a parity of many encoded qubits, a feature with no linear component, which suits a linearly separable task poorly. This is a statement about this circuit's inductive bias on this task, not about entanglement in general.
 4. **In the IonQ-style head, entanglement is what makes it work.** Without CNOTs, amplitude encoding plus single-qubit rotations gives the readout almost no access to the input (57% train, 58% test). With them it learns (82% at 512). The first version's conclusion is reversed for the architecture IonQ actually describes.
-5. **The IonQ-style head is undertrained at 100 epochs** (89% training accuracy at 512 examples). IonQ trained for 800 epochs and reports 90.2% for a 10-qubit single-encoder head. A 10-seed, 800-epoch run is in progress to see how much of the gap to logistic regression training closes.
+5. **Longer training does not close the gap.** IonQ trained for 800 epochs and reports 90.2% for a 10-qubit single-encoder head. Rerun with 800 epochs on seeds 0 to 9 at `n_train = 512` (`results/e08/sst2-10seeds-10q-v2-800ep.json`, 2.1 hours on 5 CPU workers), the IonQ-style head scores 82.19% ± 1.34, against 82.31% for the same seeds at 100 epochs and 87.92% for logistic regression. Training accuracy rises only from 89% to 91%, and validation picks an epoch between 10 and 310 on every seed. Our reading of the circuit plateaus about 6 points below logistic regression; the difference from IonQ's 90.2% lies in the architecture details, shot-based training or their evaluation, not in training length.
 6. **The 77-example variance result stands**: 3 to 8 points of standard deviation for every head.
 7. The IonQ-style shuffled-label control sits 2 to 3 points above 50%, because the epoch is selected on validation with true labels. It is still far below the trained head.
 
