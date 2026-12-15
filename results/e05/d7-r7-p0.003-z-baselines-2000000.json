@@ -1,0 +1,83 @@
+{
+ "config": {
+  "distance": 7,
+  "rounds": 7,
+  "p": 0.003,
+  "basis": "z",
+  "test_shots": 2000000,
+  "seed": 2000,
+  "decoders": [
+   "matching",
+   "correlated_matching",
+   "belief_matching"
+  ],
+  "workers": 10,
+  "label": "",
+  "noise": "SI1000"
+ },
+ "decoders": {
+  "matching": {
+   "error_rate": 0.0024405,
+   "errors": 4881,
+   "shots": 2000000,
+   "wilson95": [
+    0.0023730658249556265,
+    0.002509845595948117
+   ],
+   "per_round": 0.0003493743795712767,
+   "decode_seconds": 14.71,
+   "vs_correlated_matching": {
+    "only_a_wrong": 2186,
+    "only_b_wrong": 895,
+    "p_value": 3.6108428955536675e-123,
+    "a_rate": 0.0024405,
+    "b_rate": 0.001795
+   }
+  },
+  "correlated_matching": {
+   "error_rate": 0.001795,
+   "errors": 3590,
+   "shots": 2000000,
+   "wilson95": [
+    0.001737283649092679,
+    0.0018546302515591007
+   ],
+   "per_round": 0.00025682398416077,
+   "decode_seconds": 33.73,
+   "vs_matching": {
+    "only_a_wrong": 895,
+    "only_b_wrong": 2186,
+    "p_value": 3.6108428955536675e-123,
+    "a_rate": 0.001795,
+    "b_rate": 0.0024405
+   }
+  },
+  "belief_matching": {
+   "error_rate": 0.001803,
+   "errors": 3606,
+   "shots": 2000000,
+   "wilson95": [
+    0.0017451533013092344,
+    0.0018627605686098042
+   ],
+   "per_round": 0.0002579703776911524,
+   "decode_seconds": 2334.27,
+   "vs_matching": {
+    "only_a_wrong": 1153,
+    "only_b_wrong": 2428,
+    "p_value": 9.174025810689593e-103,
+    "a_rate": 0.001803,
+    "b_rate": 0.0024405
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 1227,
+    "only_b_wrong": 1211,
+    "p_value": 0.7612945737580137,
+    "a_rate": 0.001803,
+    "b_rate": 0.001795
+   }
+  }
+ },
+ "skipped": {},
+ "wall_seconds": 2390.0
+}
