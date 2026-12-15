@@ -120,7 +120,7 @@ What it shows:
 3. **Entanglement is not simply good or bad; it depends on the circuit.** In our angle head the CNOT ring makes each measured value a parity of many inputs, a feature with no linear part, and on a linearly separable task the head fits its training data (97%) and generalises poorly (66%). In the IonQ-style head the opposite holds: without CNOTs the readout barely sees the amplitude-encoded input (58%), and with them it learns (82%). The first version's conclusion is reversed for the architecture IonQ actually describes.
 4. **A 77-example validation set has a standard deviation of 3 to 8 points** for every head. A one-seed gap of 1.3 points on 77 examples, the size of the margin in the paper's comparison with small classical heads, is well inside that noise. That is checklist item 5, measured.
 
-The IonQ-style head is undertrained at 100 epochs (89% training accuracy at 512 examples; IonQ trained for 800). A longer run is in progress, and this section will be updated with it. Until then, the fair summary is: on these embeddings, a faithful-as-we-can-make-it quantum head, simulated without noise, does not reach a tuned logistic regression.
+Longer training does not close the gap. IonQ trained for 800 epochs and reports 90.2% for a 10-qubit single-encoder head. Rerun for 800 epochs on 10 seeds at 512 examples, our IonQ-style head scores 82.19% ± 1.34, against 82.31% for the same seeds at 100 epochs and 87.92% for logistic regression. So the fair summary is: on these embeddings, a faithful-as-we-can-make-it quantum head, simulated without noise, does not reach a tuned logistic regression.
 
 That gives the checklist an eighth item, aimed at our own side of the table:
 

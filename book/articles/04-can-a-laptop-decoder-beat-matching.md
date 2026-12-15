@@ -78,7 +78,9 @@ It would be tempting here to widen the CNN, train for another 50 GPU hours, and 
 
 **Tesseract cuts logical errors by nearly 30% over plain matching and 19% over correlated matching with zero training.** Belief matching beats correlated matching and our 300M-shot CNN by 7%.
 
-At distance 7 (2 million held-out shots), Tesseract again leads: 0.134% against 0.180% for correlated matching, 25% fewer errors. Belief matching does not help there (0.180%, `p = 0.76`), probably because 20 iterations of belief propagation are too few for the larger graph; that was not tested.
+At distance 7 (2 million held-out shots), Tesseract again leads: 0.134% against 0.180% for correlated matching, 25% fewer errors. Belief matching does not help there (0.180%, `p = 0.76`), and five times as many belief-propagation iterations do not change that (on 300,000 shots: 526 errors at 20 iterations, 529 at 100, 522 for correlated matching). Why it helps at distance 5 and not at 7 is not explained.
+
+The network itself barely learns at distance 7. Trained on 30 million shots, it changes matching's answer on 0.01% of shots and scores 0.242% against plain matching's 0.244% (1% better, `p = 0.014`), far behind correlated matching's 0.180%. Positive examples are rarer at distance 7 (matching is wrong on 0.24% of shots, against 0.60% at distance 5) and the input is larger, so the distance-5 scaling curve suggests it needs many more shots.
 
 ## Using the slow decoder only where it matters
 
@@ -93,7 +95,7 @@ Every shot is decoded by correlated matching; the top fraction, ranked by some s
 
 Two things stand out. First, **a signal that costs nothing works well**: send the 1% of shots on which plain and correlated matching disagree, and you get 62% of Tesseract's improvement for about 7% of its compute. Second, **the trained network earns its keep here, where it could not as a decoder**: ordering the doubtful shots by its score closes 86% to 96% of the gap at the same 1%, a significant gain over the free signal (`p = 1e-32` for the 10M model). The catch is cost on a CPU: the network's forward pass then costs more than the escalations it saves (27% of Tesseract's compute against 7%). On a GPU that pass would be nearly free, but we have not measured it.
 
-The free signal also works at distance 7 (57% of the gap at 1%) and on Willow hardware data, where escalating 5% of shots from plain matching brought errors from 275 to 110, against 102 for Tesseract on every shot. Details are in [E5b](../../experiments/e05-honest-small-decoder/TRIAGE.md).
+At distance 7 the free signal still works (57% of the gap at 1%), but the network trained on 10 million distance-7 shots adds nothing on top of it (`p = 0.39` at 1%), consistent with how little that network learned. A distance-7 network trained on 100 million shots would show whether the distance-5 result carries over. The free signal also works on Willow hardware data, where escalating 5% of shots from plain matching brought errors from 275 to 110, against 102 for Tesseract on every shot. Details are in [E5b](../../experiments/e05-honest-small-decoder/TRIAGE.md).
 
 ## Conclusions
 
@@ -101,4 +103,4 @@ A laptop-scale neural decoder *can* beat plain matching: by 7 to 8% at distance 
 
 What it **cannot** do on simulated circuit noise is beat the best free classical decoders. Even a 1–2% gain over correlated matching from a larger CNN would still leave it behind belief matching (0.485%) and Tesseract (0.423%).
 
-Where a small network did prove useful is as a triage signal: deciding which few shots deserve the slow, accurate decoder. Combined with a free disagreement signal, it gets nearly all of Tesseract's accuracy while sending only 1% of shots to Tesseract. Whether that saves compute depends on running the network somewhere cheap. Article 6 takes the decoders to Google's real Willow data.
+Where a small network did prove useful is as a triage signal: deciding which few shots deserve the slow, accurate decoder. At distance 5, combined with a free disagreement signal, it gets nearly all of Tesseract's accuracy while sending only 1% of shots to Tesseract. At distance 7, with a network that had barely learned, it added nothing; the free signal alone is the robust result. Whether that saves compute depends on running the network somewhere cheap. Article 6 takes the decoders to Google's real Willow data.
