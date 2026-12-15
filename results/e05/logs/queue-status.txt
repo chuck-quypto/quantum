@@ -1,2 +1,9 @@
 2026-12-15T03:43:42Z start d5_100m: --distance 5 --train-shots 100000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed --seeds 0 --control-seeds --save-models --label w5
 2026-12-15T06:11:19Z end d5_100m rc=0 after 147 min
+2026-12-15T06:13:48Z push failed after step d5_100m rc=0 (results are committed locally)
+2026-12-15T06:13:48Z start d3_x: --distance 3 --basis x --train-shots 10000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed --seeds 0 1 2 --control-seeds 0 --save-models --label w5
+2026-12-15T06:28:33Z end d3_x rc=0 after 14 min
+2026-12-15T06:28:35Z start d3_p002: --distance 3 --p 0.002 --train-shots 10000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed --seeds 0 1 2 --control-seeds 0 --save-models --label w5
+2026-12-15T06:42:52Z end d3_p002 rc=0 after 14 min
+2026-12-15T06:42:54Z start d7_bench: --distance 7 --train-shots 300000 --test-shots 200000 --epochs 4 --batch 4096 --packed --seeds 0 --control-seeds --label w5-bench
+2026-12-15T06:43:51Z end d7_bench rc=0 after 0 min

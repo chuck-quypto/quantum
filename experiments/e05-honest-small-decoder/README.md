@@ -87,6 +87,23 @@ Evaluated on the same 2,000,000 held-out shots as the 4 and 6 December runs (`p 
 
 **The takeaway is clear.** Both free, untrained classical decoders beat correlated matching, and our 300M-shot residual 3D CNN (0.520%, 32.2 h CPU), by a wide margin. Tesseract cuts logical errors by nearly 30% over plain matching and 19% over correlated matching with zero training. Chasing a 1–2% synthetic-data gain over correlated matching with a larger CPU-trained CNN is the wrong target. Tesseract is also about 100 times slower than correlated matching, which is where the next question lies (see Next).
 
+### Seeded reruns, another basis and a lower error rate (15 December 2026)
+
+`train.py` now seeds the model before constructing it (initial weights used to differ in every process), names checkpoints by their hyperparameters, writes partial results after every model, saves trained weights with `--save-models`, and records the commit, package versions and a SHA-256 of the held-out detectors in each result file. The runs below were chained by `gpu_queue.sh` on the RTX 4060 Ti, all with `--packed`, 4 epochs, batch 4096, and the 2 million seed-2000 held-out shots.
+
+| Setting | Matching | Correlated matching | Model, seeds 0 / 1 / 2 | Shuffled control | Model vs matching (worst seed) |
+|---|---:|---:|---:|---:|---|
+| d = 3, X basis, p = 0.003, 10M shots | 1.257% | 1.296% | **1.171% / 1.174% / 1.169%** | 1.257% (no flips) | 7% fewer errors, *p* = 4e-155 |
+| d = 3, Z basis, p = 0.002, 10M shots | 0.558% | 0.565% | **0.516% / 0.515% / 0.513%** | 0.558% (no flips) | 8% fewer errors, *p* = 8e-78 |
+| d = 5, Z basis, p = 0.003, 100M shots | 0.600% | **0.522%** | 0.538% (seed 0 only) | | 10% fewer; worse than correlated matching, *p* = 8e-5 |
+
+- **The distance-3 result holds in the other basis and at a lower error rate.** All three seeds beat both matchers by 7 to 8%, the three seeds agree to within 0.005 points, and the shuffled controls flip nothing.
+- **Correlated matching is again worse than plain matching at distance 3**, in both new settings, as it was in the Z basis at p = 0.003. It is better at distance 5 and 7. So at distance 3, plain matching is the baseline to beat.
+- **The 100M distance-5 model** (0.538%) agrees with the three seeds from 9 December (0.530% to 0.536%) and again falls just short of correlated matching. Its weights are in `results/e05/models/` and feed the [triage study](TRIAGE.md).
+- Wall time: about 15 minutes per distance-3 setting (four models) and 2.5 hours for the 100M run.
+
+Result files: `results/e05/*-w5.json`. A distance-7 run (30M shots, seed 0 plus control) is in progress.
+
 ### What changed from the first attempt
 
 The first run used 400,000 shots and the model learned nothing: it never flipped an answer and tied matching exactly (1.246% both; result file `d3-r3-p0.003-z-400000.json`). Three things changed: 25 times more data, a weight on the rare "matching was wrong" class, and a flip threshold chosen on validation shots. We did not separate their effects.
@@ -95,17 +112,17 @@ The first run used 400,000 shots and the model learned nothing: it never flipped
 
 - One error rate, one basis, one noise model (SI1000-like, see Design), all simulated.
 - The training budget was fixed, not tuned per distance. Distance 5 has three times the parameters and five times the input size for the same shots.
-- Model initialisation is not seeded, and the checkpoint name omits epochs, batch, learning rate and width, so a stale checkpoint from another configuration can be resumed silently.
+- Results before 15 December were trained with unseeded initial weights, so they cannot be reproduced exactly; later files are seeded and record provenance.
 - The same 2 million test shots have been used for every design decision since 4 December.
-- At distance 3, correlated matching is significantly worse than plain matching (p = 2e-17), which has not been explained.
+- At distance 3, correlated matching is significantly worse than plain matching in all three settings tried, which has not been explained.
 
 ## Next
 
 Done: the data-scaling curve, the correlated base at 10M, belief matching and Tesseract, and Willow (E6). More shots or a bigger network on this design is not worth the GPU time: even a clear win over correlated matching would leave the model 19% behind Tesseract. From the [direction review](../../docs/reviews/2026-12-15-direction.md):
 
 1. **Decoder triage (E5b): done, see [TRIAGE.md](TRIAGE.md).** At distance 5, sending the 1% of shots where plain and correlated matching disagree to Tesseract closes 62% of the gap from correlated matching to Tesseract, for about 7% of Tesseract's compute. Ordering those shots by this network's score raises that to 86% (10M training shots) or 96% (100M). The learned arm beats the free signal at equal escalation (*p* = 10⁻³²), but on CPU its forward pass costs more than the escalations it saves. Free signals also work on distance-7 simulations and on Willow hardware data.
-2. Filler when a GPU would otherwise sit idle: X basis and p = 0.002 at distance 3; distance 7 at 30M shots, one seed plus control.
-3. Seed model construction, and record package versions, commit and a test-set hash in every result file.
+2. Filler when a GPU would otherwise sit idle: X basis and p = 0.002 at distance 3 (done, above); distance 7 at 30M shots, one seed plus control (running).
+3. Seed model construction, and record package versions, commit and a test-set hash in every result file (done).
 
 ## Run it
 

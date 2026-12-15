@@ -1,0 +1,4 @@
+model             seed=0 err=0.00241 flips=0.0000 p_vs_matching=1 p_vs_corr=8.23e-16 (48s)
+matching             err=0.00241
+correlated_matching  err=0.00172
+wrote results/e05/d7-r7-p0.003-z-300000-packed-w5-bench.json in 55s
