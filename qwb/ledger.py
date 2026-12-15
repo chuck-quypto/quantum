@@ -11,13 +11,25 @@ from __future__ import annotations
 import json
 import os
 import time
+from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Iterator
 
-DEFAULT_PATH = Path(os.environ.get("QWB_LEDGER", "results/ledger.jsonl"))
+REPO_ROOT = Path(__file__).resolve().parents[1]
+# Anchored to the repository, not the working directory: the QPU budget guard reads past
+# spend from this file, so running from another directory must not make it look empty.
+REPO_LEDGER = REPO_ROOT / "results" / "ledger.jsonl"
+
+
+def default_path() -> Path:
+    """The ledger path: $QWB_LEDGER if set (made absolute), otherwise the repository's ledger."""
+    env = os.environ.get("QWB_LEDGER")
+    return Path(env).expanduser().resolve() if env else REPO_LEDGER
+
+
+DEFAULT_PATH = REPO_LEDGER  # kept for backward compatibility; use default_path()
 
 
 @dataclass
@@ -32,12 +44,12 @@ class Entry:
     qpu_seconds: float = 0.0
     wall_seconds: float = 0.0
     note: str = ""
-    ts: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    ts: str = field(default_factory=lambda: datetime.now(UTC).isoformat(timespec="seconds"))
 
 
 class Ledger:
-    def __init__(self, path: str | Path = DEFAULT_PATH):
-        self.path = Path(path)
+    def __init__(self, path: str | Path | None = None):
+        self.path = Path(path) if path is not None else default_path()
 
     def add(self, entry: Entry) -> Entry:
         self.path.parent.mkdir(parents=True, exist_ok=True)

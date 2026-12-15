@@ -32,7 +32,7 @@ from sklearn.preprocessing import MinMaxScaler
 from sklearn.svm import SVC
 
 from qwb.ledger import Entry, Ledger
-from qwb.qpu import BudgetGuard
+from qwb.qpu import BudgetGuard, account_usage_seconds, capped_sampler, estimate_sampler_seconds
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -148,24 +148,25 @@ def run_hardware_check(backend_name: str, *, shots: int = 1024) -> dict:
     pm_qpu = generate_preset_pass_manager(optimization_level=3, backend=backend)
     qpu_circs = pm_qpu.run([c for _, _, _, c in circuits_meta])
 
-    guard = BudgetGuard(budget_seconds=240.0, reserve_seconds=60.0, max_job_seconds=60.0)
+    guard = BudgetGuard(budget_seconds=240.0, reserve_seconds=60.0, max_job_seconds=60.0,
+                        account_usage=lambda: account_usage_seconds(svc))
+    estimate = estimate_sampler_seconds(qpu_circs, shots, backend)
 
-    def _submit():
-        sampler = SamplerV2(mode=backend)
-        job = sampler.run(qpu_circs, shots=shots)
-        print(f"submitted E9 job {job.job_id()} to {backend.name} ({len(qpu_circs)} circuits, {shots} shots)", flush=True)
-        res = job.result()
-        usage = job.usage()
-        actual = float(usage) if isinstance(usage, (int, float)) and usage > 0 else 10.0
-        return (job.job_id(), res), actual
+    def _submit(max_execution_time: int):
+        job = capped_sampler(backend, max_execution_time).run(qpu_circs, shots=shots)
+        print(f"submitted E9 job {job.job_id()} to {backend.name} ({len(qpu_circs)} circuits, {shots} shots, "
+              f"estimate {estimate:.1f}s, cap {max_execution_time}s)", flush=True)
+        return job
 
-    (job_id, pub_results) = guard.run(
+    qpu_run = guard.run(
         experiment="e09",
         run=f"kernel-4q-6q-{backend.name}",
-        estimate_seconds=20.0,
+        estimate_seconds=estimate,
         submit=_submit,
         backend=backend.name,
     )
+    job_id, pub_results = qpu_run.job_id, qpu_run.result
+    print(f"E9 job {job_id} used {qpu_run.qpu_seconds:.2f} QPU seconds (measured by IBM)", flush=True)
 
     qpu_mats = {4: np.eye(8), 6: np.eye(8)}
     for (n, i, j, _), pub in zip(circuits_meta, pub_results):
@@ -173,7 +174,8 @@ def run_hardware_check(backend_name: str, *, shots: int = 1024) -> dict:
         p0 = counts.get("0" * n, 0) / shots
         qpu_mats[n][i, j] = qpu_mats[n][j, i] = p0
 
-    hw_summary = {"backend": backend.name, "job_id": job_id, "shots": shots, "sizes": {}}
+    hw_summary = {"backend": backend.name, "job_id": job_id, "shots": shots,
+                  "qpu_seconds_measured": qpu_run.qpu_seconds, "sizes": {}}
     for n in (4, 6):
         ex, ns, qp = exact_mats[n], noisy_mats[n], qpu_mats[n]
         hw_summary["sizes"][str(n)] = {
