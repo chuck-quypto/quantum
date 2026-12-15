@@ -1,0 +1,4 @@
+correlated_matching errors=522/300000
+bp_iters=  20 errors=526 vs corr only_bm=171 only_corr=167 p=0.87 (384s)
+bp_iters= 100 errors=529 vs corr only_bm=173 only_corr=166 p=0.745 (1296s)
+wrote results/e05/d7-bm-iters-300000.json

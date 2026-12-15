@@ -1,0 +1,40 @@
+{
+ "config": {
+  "distance": 7,
+  "p": 0.003,
+  "shots": 300000,
+  "iters": [
+   20,
+   100
+  ],
+  "workers": 10
+ },
+ "correlated_matching": {
+  "errors": 522,
+  "shots": 300000
+ },
+ "belief_matching": {
+  "20": {
+   "errors": 526,
+   "seconds": 383.6,
+   "vs_correlated_matching": {
+    "only_a_wrong": 171,
+    "only_b_wrong": 167,
+    "p_value": 0.8704088693501263,
+    "a_rate": 0.0017533333333333333,
+    "b_rate": 0.00174
+   }
+  },
+  "100": {
+   "errors": 529,
+   "seconds": 1296.3,
+   "vs_correlated_matching": {
+    "only_a_wrong": 173,
+    "only_b_wrong": 166,
+    "p_value": 0.7445731616644515,
+    "a_rate": 0.0017633333333333333,
+    "b_rate": 0.00174
+   }
+  }
+ }
+}
