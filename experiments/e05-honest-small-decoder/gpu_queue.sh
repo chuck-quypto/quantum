@@ -72,6 +72,12 @@ for step in $STEPS; do
     d7_60m)   # follow-on data point: distance 7, 60M shots, seed 0 only (no control; the 30M control covers the method)
       run d7_60m --distance 7 --train-shots 60000000 --test-shots 2000000 --epochs 4 --batch $D7_BATCH --packed \
         --seeds 0 --control-seeds --save-models --label w5 ;;
+    d3_z)     # seeded rerun of the 4 Dec distance-3 headline (Z basis, p = 0.003), three seeds plus control
+      run d3_z --distance 3 --train-shots 10000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed \
+        --seeds 0 1 2 --control-seeds 0 --save-models --label w5 ;;
+    d5_10m)   # seeded rerun of the 4 Dec distance-5 10M point, seed 0 plus control
+      run d5_10m --distance 5 --train-shots 10000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed \
+        --seeds 0 --control-seeds 0 --save-models --label w5 ;;
     *) note "unknown step $step" ;;
   esac
 done
