@@ -53,9 +53,11 @@ Version 2 is 17 new tasks in `tasks_v2.py`, built for what version 1 lacked. Eac
 
 Checks are exact where the answer is exact, compare detector error models where the answer is a noisy circuit, and use statistical tolerances (5 standard errors or a stated band) for Monte Carlo answers. The threshold band was tested against two other valid methods (bisection and a wider grid fit, three seeds each): all six estimates fell within 0.0008 of the reference.
 
-### First version 2 score
+### First version 2 score (partial, 15 December 2026)
 
-Not yet run. Headless Claude Code cannot sign in from the cloud session, so the bare run goes on the Windows machine:
+Claude Code, default model (Fable 5.2 at the time), no tools, one reply per task, run on the Windows machine because headless Claude cannot sign in from a cloud session. **8 of 8 tasks run so far passed**: code-1 to code-4, noise-1 to noise-3 and fault-1, at about $0.17 a task. The run stopped at its spending cap before fault-2, the threshold, decoder, size and dem tasks. Those are the tasks built to separate setups, so this is not yet a score for the suite. Solutions are on branch `e04-v2-bare-score` (PR 9).
+
+To finish (it skips tasks that already have a saved solution):
 
 ```
 uv run python experiments/e04-stim-workflow-bench/agent.py --suite v2 --setup bare
