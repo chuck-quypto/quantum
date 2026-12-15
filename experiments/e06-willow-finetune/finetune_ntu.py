@@ -3,7 +3,7 @@
 Revised 2026-12-15 after the code review (C3, M8):
 - Willow detectors are permuted into the Stim reference layout the checkpoint was trained on
   (``ntu_layout.py``) and the upstream ``FullMapper`` is used unchanged. The first run passed
-  Willow device coordinates to the mapper; all same-type neighbour lookups missed.
+  Willow coordinates to the mapper, which mislabelled stabilizer types (see ntu_layout.py).
 - Checkpoint loading raises unless every learnable tensor loads (``ntu_model.load_ntu_model``).
 - Zero-shot uses the model's own decision rule (logit >= 0); nothing is tuned on Willow labels.
 - Fine-tuning can pool training shots from other Willow d=7 Z round counts (``--extra-folders``).

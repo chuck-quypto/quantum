@@ -103,3 +103,16 @@ def test_partial_checkpoint_is_rejected(tmp_path):
     torch.save(state, ck)
     with pytest.raises(RuntimeError):
         ntu_model.load_ntu_model(A, FM(3, 3), ck, "cpu", d_model=64, n_heads=4)
+
+
+def test_real_willow_d7_layout_is_unique_and_consistent():
+    fx = Path(__file__).resolve().parent / "fixtures" / "d7_at_q6_7" / "circuit_noisy_si1000.stim"
+    if not fx.exists():
+        import pytest
+
+        pytest.skip("Willow fixture missing")
+    circ = stim.Circuit.from_file(fx)
+    match, report = ntu_layout.choose_layout(circ, 7, 10, shots=10_000)
+    errs = sorted(r["matching_error_via_reference"] for r in report)
+    assert errs[0] < 0.01 and all(e > 0.1 for e in errs[1:])
+    assert sorted(match.perm.tolist()) == list(range(circ.num_detectors))

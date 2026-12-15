@@ -2,30 +2,30 @@
 
 The NTU ``AlphaQubitV2`` checkpoints were trained on Stim's generated
 ``surface_code:rotated_memory_z`` circuits. Its ``FullMapper`` reads detector
-coordinates from that circuit: stabilizers sit on a grid with spacing 2, the
-four same-type neighbours of a stabilizer are the diagonals (+-2, +-2), and
-the RoPE attention uses the raw (x, y) coordinates.
+coordinates from that circuit and assumes Stim's conventions: every detector
+sits on its measure qubit, stabilizers lie on a grid of spacing 2, a
+stabilizer's same-type neighbours are its four diagonals, and the Z-type
+stabilizers are exactly the positions that carry a final-layer detector.
 
-Willow circuits use Google's device coordinates, in which the surface code is
-rotated by 45 degrees: same-type neighbours sit at (+-2, 0) and (0, +-2), and
-the diagonals hold the opposite stabilizer type. The first E6 run fed those
-coordinates (multiplied by 2) straight into ``FullMapper``. Every same-type
-neighbour lookup then missed, so the model's spatial embedding saw no
-neighbours at all and its attention geometry was rotated. That integration
-defect is what this module replaces.
+Willow's circuit files break two of those assumptions. Google's device grid is
+rotated 45 degrees and scaled relative to Stim's, and the final-layer (data
+readout) detectors are placed on a neighbouring data qubit, not on the
+measure qubit. The first E6 run fed these coordinates (times 2) to
+``FullMapper``. On d7_at_q6_7/Z/r10 it then found 24 "Z" positions that are
+data qubits and 48 "X" positions that are all the real stabilizers of both
+types, with 11 time layers instead of the trained 1 + 10. The model's input
+was scrambled, which explains a zero-shot error at chance.
 
-Instead of adapting the mapper, we permute Willow's detector columns into the
-detector order of the matching Stim-generated circuit (same distance, same
-number of rounds). The upstream ``FullMapper(d, rounds)`` is then used
-unchanged, so the model sees inputs in exactly the format it was trained on.
+The fix: locate each detector by the measure qubit it reads, find the rigid
+map (8 square symmetries, with or without the 45 degree turn, plus scaling)
+under which the Willow stabilizer layout equals the reference one with types
+preserved, and permute Willow's detector columns into the reference circuit's
+order. The upstream ``FullMapper(d, rounds)`` is then used unchanged.
 
-The permutation is found by trying the 16 rigid maps (8 symmetries of the
-square, with and without the 45 degree rotation), rescaling, and requiring the
-Z-type and X-type stabilizer sets to coincide exactly. Several maps can fit
-(the code has symmetries that preserve stabilizer types but move the logical
-operator); ``choose_layout`` picks among them by decoding simulated Willow
-shots with the reference circuit's matching graph, which fails at coin-flip
-level if the logical observable does not line up.
+More than one map can fit (the code has symmetries that preserve stabilizer
+types but move the logical operator); ``choose_layout`` picks among them by
+decoding simulated Willow shots with the reference circuit's matching graph,
+which fails near coin-flip level if the logical observable does not line up.
 """
 from __future__ import annotations
 
@@ -72,8 +72,47 @@ def reference_circuit(d: int, rounds: int, p: float = 0.0) -> stim.Circuit:
     return stim.Circuit.generated("surface_code:rotated_memory_z", distance=d, rounds=rounds)
 
 
-def _types(coords: dict[int, list[float]]) -> tuple[set, set]:
-    """Z-type positions are those measured in the final (data-readout) layer."""
+def detector_positions(circuit: stim.Circuit) -> dict[int, tuple[float, float, float]]:
+    """(x, y, t) for each detector, with (x, y) taken from the measure qubit it reads.
+
+    Circuit authors place detector coordinates differently: Stim's generator puts every
+    detector on its measure qubit, while Google's Willow files put the final-round
+    detectors on a neighbouring data qubit. The measure qubit is the one qubit in the
+    detector's measurement records that is measured more than once in the circuit
+    (data qubits are measured once, at the end of a memory experiment).
+    """
+    flat = circuit.flattened()
+    qcoords: dict[int, tuple[float, float]] = {}
+    meas_qubit: list[int] = []
+    det_recs: list[list[int]] = []
+    det_t: list[float] = []
+    for inst in flat:
+        name = inst.name
+        if name == "QUBIT_COORDS":
+            a = inst.gate_args_copy()
+            for t in inst.targets_copy():
+                qcoords[t.value] = (a[0], a[1])
+        elif name in ("M", "MZ", "MX", "MY", "MR", "MRZ", "MRX", "MRY"):
+            meas_qubit.extend(t.value for t in inst.targets_copy() if t.is_qubit_target)
+        elif name == "DETECTOR":
+            n = len(meas_qubit)
+            det_recs.append([n + t.value for t in inst.targets_copy() if t.is_measurement_record_target])
+            det_t.append(inst.gate_args_copy()[2])
+        elif name.startswith("MPP") or name in ("MXX", "MYY", "MZZ", "HERALDED_ERASE", "HERALDED_PAULI_CHANNEL_1"):
+            raise ValueError(f"unsupported measurement instruction {name}")
+    counts = np.bincount(np.array(meas_qubit), minlength=max(meas_qubit) + 1)
+    out = {}
+    for i, (recs, t) in enumerate(zip(det_recs, det_t)):
+        anc = {meas_qubit[r] for r in recs if counts[meas_qubit[r]] > 1}
+        if len(anc) != 1:
+            raise ValueError(f"detector {i} reads {len(anc)} repeatedly-measured qubits, expected 1")
+        q = anc.pop()
+        out[i] = (*qcoords[q], t)
+    return out
+
+
+def _types(coords: dict[int, tuple[float, float, float]]) -> tuple[set, set]:
+    """Z-type stabilizers are the ones checked in the final (data-readout) layer of a Z memory."""
     t_max = max(v[2] for v in coords.values())
     z = {(v[0], v[1]) for v in coords.values() if math.isclose(v[2], t_max)}
     allpos = {(v[0], v[1]) for v in coords.values()}
@@ -87,12 +126,10 @@ def _normalise(points: np.ndarray, scale: float) -> np.ndarray:
 def candidate_layouts(source: stim.Circuit, d: int, rounds: int) -> list[LayoutMatch]:
     """All rigid maps under which the source stabilizer layout equals the reference one."""
     ref = reference_circuit(d, rounds)
-    rc = ref.get_detector_coordinates()
-    sc = source.get_detector_coordinates()
+    rc = detector_positions(ref)
+    sc = detector_positions(source)
     if len(rc) != len(sc):
         raise ValueError(f"detector count differs: source {len(sc)} vs reference {len(rc)}")
-    if any(len(v) < 3 for v in sc.values()):
-        raise ValueError("source detectors need (x, y, t) coordinates")
 
     r_times = sorted({round(v[2], 6) for v in rc.values()})
     s_times = sorted({round(v[2], 6) for v in sc.values()})
@@ -173,8 +210,8 @@ def choose_layout(
 def same_type_neighbour_fill(mapper) -> dict[str, float]:
     """Fraction of same-type neighbour slots that hold a real stabilizer (diagnostic).
 
-    For the Stim reference at d = 7 this is about 0.77 (boundary stabilizers
-    have fewer neighbours). For the old Willow mapper path it was 0.
+    For the Stim reference at d = 7 this is 0.73 for both types (boundary
+    stabilizers have fewer neighbours).
     """
     mi = mapper.mapping_info
     z = (mi.z_neighbors < mi.num_z).float().mean().item()
