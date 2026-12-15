@@ -232,7 +232,11 @@ def main() -> None:
         print("skip-tesseract: stopping after the cheap parts", flush=True)
         return
     tess_dem = circuit.detector_error_model(decompose_errors=False) if not args.willow else dem
+    had_tess = cache.exists() and "tesseract" in np.load(cache).files
     tess, t_tess = _cached(cache, "tesseract", lambda: tesseract_predictions(tess_dem, det, n_obs, workers=args.workers))
+    # workers of the run that decoded; caches made before this was recorded are unknown (all 15 Dec runs used 20)
+    tess_workers, _ = _cached(cache, "tesseract_workers", lambda: np.array(-1 if had_tess else args.workers))
+    tess_workers = int(tess_workers)
 
     wrong = {"matching": np.any(plain != obs, axis=1), "correlated_matching": np.any(corr != obs, axis=1),
              "tesseract": np.any(tess != obs, axis=1)}
@@ -307,7 +311,8 @@ def main() -> None:
         "config": {**{k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()}, "rounds": rounds,
                    "noise": "Willow" if args.willow else "SI1000", "shots": len(det), "detectors": circuit.num_detectors},
         "decode_seconds": {"matching": t_plain, "correlated_matching": t_corr, "tesseract": t_tess,
-                           "tesseract_per_shot_cpu_seconds": t_tess * args.workers / len(det) if t_tess == t_tess else None},
+                           "tesseract_workers": tess_workers,
+                           "tesseract_per_shot_cpu_seconds": t_tess * tess_workers / len(det) if tess_workers > 0 else None},
         "error_rates": {k: {"error_rate": float(v.mean()), "errors": int(v.sum()), "wilson95": stats.wilson(int(v.sum()), len(v))}
                         for k, v in wrong.items()},
         "learned": learned_info,
