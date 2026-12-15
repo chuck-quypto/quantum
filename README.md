@@ -28,7 +28,7 @@ uv run pytest tests                        # quick checks of the referees, ledge
 
 Most of the 6.2 GB is PyTorch's bundled GPU libraries. On a machine without an NVIDIA card, install the smaller build after syncing the other extras: `uv pip install torch --torch-backend=cpu`.
 
-Which extras each experiment needs: E1, E2 and E4 run on the core. E3 needs `agents` and the Claude Code or Gemini command line. E5 needs `ml`. E6 and E8 need `ml`, E9 and E11 need `hardware`, and E12 needs `agents`. Some experiments import packages not yet declared in `pyproject.toml` (`beliefmatching` and `tesseract-decoder` for E5 and E6, `sentence-transformers` and `datasets` for E8, `python-dotenv` for E9 and E11); each README's "Run it" section says what to install.
+Which extras each experiment needs: E1, E2 and E4 run on the core. E3 needs `agents` and the Claude Code or Gemini command line. E5 needs `ml`. E6 and E8 need `ml`, E9 and E11 need `hardware`, and E12 needs `hardware` and `agents`. Some experiments import packages not yet declared in `pyproject.toml` (`beliefmatching` and `tesseract-decoder` for E5 and E6, `sentence-transformers` and `datasets` for E8, `python-dotenv` for E9 and E11); each README's "Run it" section says what to install.
 
 ## Experiments so far
 
@@ -45,13 +45,13 @@ Each row's state is one of: **pilot** (a first run, too small to settle the ques
 | E8 | [A quantum head on sentence embeddings, after IonQ](experiments/e08-ionq-llm-head/) | **Version 2 complete (15 Dec).** Encoding bug found and fixed; positive control passes. 20 seeds on SST-2: classical heads 85–89%; an IonQ-style head (amplitude encoding, re-uploading) 73.4% / 81.9% at 64 / 512 examples, below logistic regression; removing its CNOTs drops it to 56–58%. 800-epoch run in progress. |
 | E9 | [Quantum kernel concentration](experiments/e09-quantum-kernel-collapse/) | **Complete with reduced scope.** An untuned ZZ kernel's variance falls more than 38,000× from 2 to 12 qubits in simulation. Hardware repeats on `ibm_fez` (48 QPU s, 4/6/8 qubits, two repeats) track the exact kernel entry by entry, but noise shrinks the variance further, to 0.69, 0.51 and 0.40 of exact. |
 | E11 | [An agent, ten QPU minutes, and a target](experiments/e11-ten-qpu-minutes/) | **Complete as designed.** 12-qubit GHZ on `ibm_fez`, parity-oscillation fidelity, three interleaved repeats (75 QPU s): all six arms are genuinely 12-qubit entangled. Qiskit's chain from the middle scored 0.735; three calibration-aware agent circuits scored 0.675 to 0.704 on hardware although they won on the noise model ($2.35). |
-| E12 | [IBM's local AI transpiler vs Qiskit](experiments/e12-ai-transpiler-bench/) | **Withdrawn pending rerun.** The metric counted untranslated gates on the AI side. |
+| E12 | [IBM's local AI transpiler vs Qiskit](experiments/e12-ai-transpiler-bench/) | **Rerun (v2, 15 Dec).** All methods in the same native gates, with an equivalence referee. Against Qiskit `opt3` over 21 distinct circuits: two-qubit gates tie (ratio 0.98, CI 0.93–1.03), depth about 13% lower (0.87, CI 0.79–0.94), about 14× slower to compile. Crashes on QFT in its default mode; reports a wrong qubit layout in 12 of 27 small outputs. |
 
 ## What we got wrong
 
 Each item was published in this repository and has been corrected in the experiment README and article named. Reasons and evidence are in the reviews linked above.
 
-- **E12 / Article 8.** The AI transpiler's "59% shallower" and "−32% two-qubit gates" came from counting its untranslated output in different units from Qiskit's. Withdrawn.
+- **E12 / Article 8.** The AI transpiler's "59% shallower" and "−32% two-qubit gates" came from counting its untranslated output in different units from Qiskit's. Withdrawn, then rerun: two-qubit gates tie and depth is about 13% lower.
 - **E8 / Article 5.** Called a replication of IonQ's head; the circuit was our own. "Entanglement hurt trainability" and the 19-point ablation gap compared two failed training runs. Withdrawn; the classical baselines and the 77-example noise point stand.
 - **E6 / Article 6.** "Fine-tuning does not rescue" the CNN or the NTU transformer: the CNN was undertrained and the transformer was never shown to work in our pipeline. "Ranking shift confirmed" between belief and correlated matching was noise. The CNN parameter count was wrong.
 - **E11 / Article 9.** The GHZ "fidelity" formula is not a fidelity and certifies nothing; "depth beat gate count" and "decoupling hurt" were confounded single runs; and the experiment involved no agent.
