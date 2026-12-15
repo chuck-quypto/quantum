@@ -78,6 +78,9 @@ for step in $STEPS; do
     d5_10m)   # seeded rerun of the 4 Dec distance-5 10M point, seed 0 plus control
       run d5_10m --distance 5 --train-shots 10000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed \
         --seeds 0 --control-seeds 0 --save-models --label w5 ;;
+    d7_corr)  # distance 7 built on correlated matching, 30M shots, seed 0 (a control follows only if it flips anything)
+      run d7_corr --distance 7 --base correlated --train-shots 30000000 --test-shots 2000000 --epochs 4 --batch $D7_BATCH --packed \
+        --seeds 0 --control-seeds --save-models --label w5 ;;
     *) note "unknown step $step" ;;
   esac
 done
