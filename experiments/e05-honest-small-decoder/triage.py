@@ -187,6 +187,9 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=4096)
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--skip-tesseract", action="store_true", help="only cache the cheap parts (for timing)")
+    ap.add_argument("--time-escalated", type=int, default=0,
+                    help="time Tesseract (one worker) on up to this many escalated shots per signal at 1%% and 5%%: "
+                         "doubtful shots may cost more than the average shot")
     ap.add_argument("--label", default="")
     args = ap.parse_args()
     if args.label and not __import__("re").fullmatch(r"[A-Za-z0-9._-]+", args.label):
@@ -244,6 +247,19 @@ def main() -> None:
         signals["learned"] = order_from(score, rng=rng)
         signals["learned+disagree"] = order_from(disagree, score, rng=rng)
 
+    timing = None
+    if args.time_escalated:
+        timing = {}
+        sub_rng = np.random.default_rng(11)
+        for sname in [s for s in ("disagree", "learned+disagree", "learned", "random") if s in signals]:
+            for f in (0.01, 0.05):
+                sel = signals[sname][:int(round(f * len(det)))]
+                sel = sub_rng.choice(sel, size=min(args.time_escalated, len(sel)), replace=False)
+                t0 = time.perf_counter()
+                _tess_chunk((str(tess_dem), det[sel], n_obs, 15, 200_000))
+                per = (time.perf_counter() - t0) / len(sel)
+                timing[f"{sname}@{f}"] = {"shots_timed": int(len(sel)), "seconds_per_shot_one_worker": per}
+                print(f"tesseract on {sname} top {f:.0%}: {per * 1e3:.2f} ms/shot (one worker, {len(sel)} shots)", flush=True)
     tess_err = float(wrong["tesseract"].mean())
     bases = {"matching": plain, "correlated_matching": corr}
     results: dict = {}
@@ -290,6 +306,7 @@ def main() -> None:
         "error_rates": {k: {"error_rate": float(v.mean()), "errors": int(v.sum()), "wilson95": stats.wilson(int(v.sum()), len(v))}
                         for k, v in wrong.items()},
         "learned": learned_info,
+        "escalated_tesseract_timing": timing,
         "bases": results,
         "wall_seconds": round(wall, 1),
     }
