@@ -1,0 +1,242 @@
+{
+ "experiment": "r10",
+ "config_hash": "7ac9593c5fe5",
+ "load_report": {
+  "checkpoint": "d7.pth",
+  "checkpoint_sha256": "b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13",
+  "upstream_commit": "9048933179a5a515453e54f2ca3a6f12e3206897",
+  "tensors_in_checkpoint": 126,
+  "learnable_loaded": 117,
+  "missing_total": 9,
+  "missing_nonbuffer": 0,
+  "unexpected_nonbuffer": 0,
+  "parameters": 31530497
+ },
+ "layout": {
+  "chosen_linear_map": [
+   [
+    -1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "candidates": [
+   {
+    "linear_map": [
+     [
+      1.0,
+      -1.0
+     ],
+     [
+      -1.0,
+      -1.0
+     ]
+    ],
+    "matching_error_via_reference": 0.38055
+   },
+   {
+    "linear_map": [
+     [
+      -1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "matching_error_via_reference": 0.0028
+   }
+  ]
+ },
+ "gpu_name": "NVIDIA L4",
+ "train_shots": 85000,
+ "extra_training_folders": [
+  {
+   "folder": "r13",
+   "rounds": 13,
+   "shots": 50000
+  }
+ ],
+ "hyperparameters": {
+  "epochs": 3,
+  "batch": 64,
+  "lr": 2e-05
+ },
+ "baselines": {
+  "matching": {
+   "error_rate": 0.0275,
+   "errors": 275
+  },
+  "correlated_matching": {
+   "error_rate": 0.0132,
+   "errors": 132
+  }
+ },
+ "zero_shot": {
+  "error_rate": 0.0516,
+  "errors": 516,
+  "wilson95": [
+   0.04743373093848816,
+   0.05611065145157285
+  ],
+  "eval_seconds": 37.4,
+  "vs_matching": {
+   "only_a_wrong": 408,
+   "only_b_wrong": 167,
+   "p_value": 2.916210271662518e-24,
+   "a_rate": 0.0516,
+   "b_rate": 0.0275
+  },
+  "vs_correlated_matching": {
+   "only_a_wrong": 447,
+   "only_b_wrong": 63,
+   "p_value": 2.4294057279819035e-72,
+   "a_rate": 0.0516,
+   "b_rate": 0.0132
+  }
+ },
+ "runs": [
+  {
+   "kind": "finetuned",
+   "seed": 0,
+   "error_rate": 0.0153,
+   "errors": 153,
+   "val_error_rate": 0.0176,
+   "wilson95": [
+    0.013073633776166924,
+    0.01789862791977996
+   ],
+   "ft_seconds": 2189.0,
+   "vs_matching": {
+    "only_a_wrong": 79,
+    "only_b_wrong": 201,
+    "p_value": 1.9858372017911766e-13,
+    "a_rate": 0.0153,
+    "b_rate": 0.0275
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 98,
+    "only_b_wrong": 77,
+    "p_value": 0.13033475483295076,
+    "a_rate": 0.0153,
+    "b_rate": 0.0132
+   },
+   "vs_zero_shot": {
+    "only_a_wrong": 47,
+    "only_b_wrong": 410,
+    "p_value": 2.1002139149815092e-73,
+    "a_rate": 0.0153,
+    "b_rate": 0.0516
+   }
+  },
+  {
+   "kind": "shuffled_control",
+   "seed": 0,
+   "error_rate": 0.0516,
+   "errors": 516,
+   "val_error_rate": 0.0484,
+   "wilson95": [
+    0.04743373093848816,
+    0.05611065145157285
+   ],
+   "ft_seconds": 2181.4,
+   "vs_matching": {
+    "only_a_wrong": 408,
+    "only_b_wrong": 167,
+    "p_value": 2.916210271662518e-24,
+    "a_rate": 0.0516,
+    "b_rate": 0.0275
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 447,
+    "only_b_wrong": 63,
+    "p_value": 2.4294057279819035e-72,
+    "a_rate": 0.0516,
+    "b_rate": 0.0132
+   },
+   "vs_zero_shot": {
+    "only_a_wrong": 0,
+    "only_b_wrong": 0,
+    "p_value": 1.0,
+    "a_rate": 0.0516,
+    "b_rate": 0.0516
+   }
+  },
+  {
+   "kind": "finetuned",
+   "seed": 1,
+   "error_rate": 0.0155,
+   "errors": 155,
+   "val_error_rate": 0.0184,
+   "wilson95": [
+    0.013258184502970166,
+    0.018113923587985616
+   ],
+   "ft_seconds": 2185.6,
+   "vs_matching": {
+    "only_a_wrong": 70,
+    "only_b_wrong": 190,
+    "p_value": 5.593703157410824e-14,
+    "a_rate": 0.0155,
+    "b_rate": 0.0275
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 93,
+    "only_b_wrong": 70,
+    "p_value": 0.08454305818434509,
+    "a_rate": 0.0155,
+    "b_rate": 0.0132
+   },
+   "vs_zero_shot": {
+    "only_a_wrong": 45,
+    "only_b_wrong": 406,
+    "p_value": 9.141708940560377e-74,
+    "a_rate": 0.0155,
+    "b_rate": 0.0516
+   }
+  },
+  {
+   "kind": "finetuned",
+   "seed": 2,
+   "error_rate": 0.0153,
+   "errors": 153,
+   "val_error_rate": 0.0188,
+   "wilson95": [
+    0.013073633776166924,
+    0.01789862791977996
+   ],
+   "ft_seconds": 2193.3,
+   "vs_matching": {
+    "only_a_wrong": 72,
+    "only_b_wrong": 194,
+    "p_value": 4.1855374490769085e-14,
+    "a_rate": 0.0153,
+    "b_rate": 0.0275
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 94,
+    "only_b_wrong": 73,
+    "p_value": 0.12144802122959858,
+    "a_rate": 0.0153,
+    "b_rate": 0.0132
+   },
+   "vs_zero_shot": {
+    "only_a_wrong": 44,
+    "only_b_wrong": 407,
+    "p_value": 1.0076836405489802e-74,
+    "a_rate": 0.0153,
+    "b_rate": 0.0516
+   }
+  }
+ ],
+ "wall_seconds": 9003.9,
+ "colab_units": 7.79,
+ "notes": [
+  "Shuffled control: shuffled-label training drove validation error to 40.32% every epoch; best-on-validation selection (epoch 0 included) returned the pretrained model, so its test row equals zero-shot.",
+  "r01 not pooled: a one-round Z memory has no X-stabilizer detectors, so it cannot share the d7 layout."
+ ]
+}

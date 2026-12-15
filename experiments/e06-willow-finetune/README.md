@@ -1,8 +1,8 @@
 # E6. Fine-tuning open decoders on real Willow data
 
-> **Corrected 15 December 2026.** The classical-decoder comparison stands. The neural-decoder half does not test what it first claimed. The residual CNN was pretrained on 1 to 2 million synthetic shots, far below the 10 million or more that E5 showed it needs, so fine-tuning an untrained model and getting zero flips says nothing about sim-to-real transfer. NTU's published distance-7 decoder scored 48.46% zero-shot, worse than predicting the majority class (about 41%, which is also where its shuffled control lands). That is the signature of a broken integration: the checkpoint is loaded with `strict=False`, the missing and unexpected key counts were printed but not saved, and the coordinate mapper is our own substitute. No positive control (the checkpoint on the simulated data it was trained for) was run. Until one passes, the NTU rows measure a transformer relearning decoding from 35,000 shots through a possibly scrambled input. "Sim-to-real ranking shift confirmed" is also withdrawn: belief matching against correlated matching is 282 against 284 errors at d=5 (p = 0.94) and 142 against 132 at d=7 (p = 0.44). See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C4), the [code review](../../docs/reviews/2026-12-15-code-review.md) (C3, M8) and the [direction review](../../docs/reviews/2026-12-15-direction.md) (section 2.2).
+> **Corrected 15 December 2026, NTU rows re-run the same day.** The classical-decoder comparison stands. The residual CNN was pretrained far below the data scale E5 showed it needs, so its rows say nothing about sim-to-real transfer. The first NTU rows (48.46% zero-shot, 11.7% to 13.3% fine-tuned) came from a broken input layout and are withdrawn; see "NTU decoder: positive control and re-run" below. "Sim-to-real ranking shift confirmed" is also withdrawn: belief matching against correlated matching is 282 against 284 errors at d=5 (p = 0.94) and 142 against 132 at d=7 (p = 0.44). See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C4), the [code review](../../docs/reviews/2026-12-15-code-review.md) (C3, M8) and the [direction review](../../docs/reviews/2026-12-15-direction.md) (section 2.2, W3).
 
-Status: **Classical half complete. Neural half under re-test.** Classical baselines (`matching`, `correlated_matching`, `belief_matching`, `tesseract`), the E5 residual 3D CNN, and NTU `AlphaQubitV2` (`d7.pth`, 30M parameters) zero-shot, three-seed fine-tuning and a shuffled control, all on real Google Willow 105Q `d5_at_q4_7/Z/r10` and `d7_at_q6_7/Z/r10` splits. Ran 12 December 2026.
+Status: **Classical half complete. NTU half re-run with a positive control (15 December 2026); residual CNN rows not re-run.** Classical baselines (`matching`, `correlated_matching`, `belief_matching`, `tesseract`), the E5 residual 3D CNN, and NTU `AlphaQubitV2` (`d7.pth`, 30M parameters) zero-shot, three-seed fine-tuning and a shuffled control, all on real Google Willow 105Q `d5_at_q4_7/Z/r10` and `d7_at_q6_7/Z/r10` splits. Ran 12 December 2026.
 
 ## Results on Real Google Willow 105Q Data (`r10`, Z basis)
 
@@ -17,9 +17,10 @@ Each split has 50,000 real Willow hardware shots from [Zenodo 13273331](https://
 | Residual 3D CNN (zero-shot, Willow-`.dem` pretrain) | 4.040% ($p = 0.43$ vs matching) | 2.750% (0 flips) |
 | Residual 3D CNN (fine-tuned 35k Willow, 3 seeds) | 4.120%, 4.120%, 4.120% (0 flips) | 2.750%, 2.750%, 2.750% (0 flips) |
 | Shuffled-target control (residual CNN) | 4.120% (0 flips) | 2.750% (0 flips) |
-| NTU `AlphaQubitV2` (`d7.pth`, zero-shot), no positive control | — | 48.460% (4,846; worse than a constant guess) |
-| NTU `AlphaQubitV2` (`d7.pth`, fine-tuned 35k Willow, 3 seeds), no positive control | — | 13.320%, 11.720%, 12.910% (mean 12.65%) |
-| Shuffled-target control (NTU `d7.pth`) | — | 40.880% (4,088; about the majority-class rate) |
+| NTU `AlphaQubitV2` (`d7.pth`, zero-shot, fixed layout) | — | 5.160% (516; worse than matching, p = 3e-24) |
+| NTU `AlphaQubitV2` (`d7.pth`, fine-tuned on r10 train + r13, 3 seeds, fixed layout) | — | 1.530%, 1.550%, 1.530% (153, 155, 153; mean 1.54%) |
+| Shuffled-label control (NTU, same training) | — | training never left 40.3% validation error; best-on-validation kept the pretrained model (5.160%) |
+| ~~NTU first run (broken layout): zero-shot / fine-tuned / shuffled~~ | — | ~~48.46% / 11.72–13.32% / 40.88%~~ withdrawn |
 
 Ten thousand test shots per distance give wide intervals: Tesseract at d=7 is 1.02% with a 95% interval of about 0.84% to 1.24%. The residual CNN has 1,868,433 parameters at d=5 and 3,850,897 at d=7.
 
@@ -31,12 +32,36 @@ Ten thousand test shots per distance give wide intervals: Tesseract at d=7 is 1.
 ### What does not, yet
 
 - **Residual CNN.** Zero-shot it is indistinguishable from matching at d=5 (p = 0.43) and makes no flips at d=7. Fine-tuned on 35,000 shots (about 960 to 1,440 examples where matching was wrong) it never flips, on every seed, exactly like its shuffled control, so the control cannot fail and shows nothing. The "zero-shot" threshold was chosen using real Willow validation labels. This repeats E5's small-data result; it is not evidence about sim-to-real transfer.
-- **NTU `d7.pth`.** Not interpretable until a positive control passes (see the banner). The fine-tuned 11.7% to 13.3% is what training a large model nearly from scratch on 35,000 shots would give.
+- **NTU `d7.pth`.** Now interpretable; see the next section. Fine-tuned it beats plain matching clearly but does not beat correlated matching or Tesseract.
 - **Belief matching against correlated matching.** Not distinguishable on 10,000 shots at either distance.
 
-### Re-test plan
+## NTU decoder: positive control and re-run (15 December 2026)
 
-Workstream W3 of the [direction review](../../docs/reviews/2026-12-15-direction.md): reproduce `d7.pth`'s published logical error on NTU's own simulated data with zero non-buffer missing or unexpected keys (written to the result file); push the same simulated shots through our Willow mapper to find out whether the mapper is the defect; only then rerun zero-shot and fine-tuning on Willow. If the positive control does not reproduce within two hours, the NTU rows are withdrawn.
+Workstream W3 of the [direction review](../../docs/reviews/2026-12-15-direction.md). Code: `ntu_layout.py`, `ntu_model.py`, `ntu_controls.py`, `finetune_ntu.py`, `colab_finetune.sh`. Upstream NTU code pinned at commit `9048933`; checkpoint `d7.pth` sha256 `b471a07e…324b13`. Every run loads all 117 learnable tensors (0 non-buffer missing or unexpected keys, recorded in each result file).
+
+**What was wrong.** NTU's `FullMapper` assumes Stim's generated layout: each detector sits on its measure qubit, and the Z stabilizers are the positions that carry a final-round detector. Willow's circuit files put the final-round detectors on neighbouring data qubits, and its grid is turned 45 degrees and scaled. Fed Willow coordinates, the old mapper found 24 "Z" positions that were data qubits, 48 "X" positions that were every real stabilizer, and 11 time layers. The fix locates each detector by the measure qubit it reads, finds the one rigid map that takes Willow's stabilizer layout onto Stim's with types preserved (the other candidate decodes at 38% with matching, the chosen one at 0.28%), and permutes Willow's detector columns into Stim's order. The upstream mapper is then used unchanged.
+
+**Positive control** (`results/e06/ntu-positive-control*.json`, RTX 4060 Ti):
+
+| Data | Shots | Matching | Correlated matching | NTU |
+|---|---:|---:|---:|---:|
+| Stim d=7, 7 rounds, p = 0.003 (its training setup) | 200,000 | 0.140% | 0.073% | **0.057%** |
+| Stim d=7, 7 rounds, p = 0.005 | 200,000 | 1.031% | 0.584% | **0.458%** |
+| Stim d=7, 10 rounds, p = 0.003 | 30,000 | 0.187% | **0.077%** | 0.167% |
+| Stim d=7, 10 rounds, p = 0.005 | 30,000 | 1.527% | **0.870%** | 1.050% |
+| Willow's own SI1000 circuit, simulated, old layout | 50,000 | 0.032% | 0.016% | 34.9% |
+| Willow's own SI1000 circuit, simulated, fixed layout | 50,000 | 0.032% | **0.016%** | 0.170% |
+
+On its training setup the checkpoint beats correlated matching (paired p = 0.002 and 9e-19), so the checkpoint and our loading work. The old layout scrambles it; the fixed one does not. Two things still cost it accuracy: running 10 rounds instead of the 7 it was trained on (it falls behind correlated matching, p = 4e-5 and 0.002, though it still beats plain matching at p = 0.005), and something else about Willow's circuit (gate schedule or noise model; not separated), where it makes 5 times matching's errors.
+
+**Re-run on real Willow d=7 r10** (`results/e06/willow-r10-ntu-d7-z-r10-fixed.json`, Colab L4, 7.79 compute units). Same 35,000 / 5,000 / 10,000 split as above. Training used the 35,000 r10 training shots plus all 50,000 shots of the r13 experiment (85,000 shots; the model handles any round count, r01 cannot be pooled because a one-round run has no X-stabilizer detectors). Three epochs, learning rate 2e-5, batch 64, epoch 0 included in best-on-validation selection.
+
+- Zero-shot: 5.16%, about twice plain matching (2.75%). It is no longer at chance.
+- Fine-tuned, three seeds: 1.53%, 1.55%, 1.53%. Each beats plain matching (p < 1e-12) and each is behind correlated matching (1.32%), but not significantly on 10,000 shots (p = 0.13, 0.08, 0.12). Tesseract's 1.02% is lower still; it was not paired with these runs.
+- Shuffled-label control: training on shuffled labels sat at 40.3% validation error in every epoch, so selection returned the pretrained model. The control shows the gain needs the real labels; its test row is the zero-shot model, not a trained one.
+- Validation error was still falling at epoch 3 for every seed. Fine-tuned weights were not kept.
+
+**What this changes.** A published 30M-parameter decoder, fine-tuned for about 36 minutes on 85,000 real shots, gets within a statistically unresolved distance of correlated matching and well ahead of plain matching. It does not beat the free classical decoders that use Google's own error model. The training-data change (r13 added) and the layout fix happened together, so this run does not split the old 12.65% from the new 1.54% between them; the layout fix alone moves zero-shot from 48.46% to 5.16%.
 
 ## Blocker Audit
 
@@ -49,12 +74,16 @@ Workstream W3 of the [direction review](../../docs/reviews/2026-12-15-direction.
 
 ## Run it
 
-Needs the `ml` extra plus `beliefmatching` and `tesseract-decoder`, which are not yet declared in `pyproject.toml`, and the Willow zip from Zenodo 13273331 extracted outside git. The NTU path runs on a Colab GPU through `colab_ntu_d7.ipynb`; it clones an unpinned third-party repository and loads the checkpoint with `weights_only=False`, so pin both before relying on it.
+Needs the `ml` extra plus `beliefmatching` and `tesseract-decoder`, which are not yet declared in `pyproject.toml`, and the Willow zip from Zenodo 13273331 extracted outside git. The NTU path needs the NTU repository at commit `9048933` (`git clone https://github.com/GrahamYan/ntu-decoder.git` then check out that commit) and `surface/d7.pth` from Hugging Face `Dreamworldsmile/ntu-surface-code-decoder`. The checkpoint is a pickle loaded with `weights_only=False`; check its sha256 against the one in the result files first. `colab_finetune.sh` does all of this on a fresh Colab GPU VM. `colab_ntu_d7.ipynb` is the first run's notebook and uses the withdrawn layout.
 
 ```
 uv sync --extra ml
 uv pip install beliefmatching tesseract-decoder
 uv run python experiments/e06-willow-finetune/baselines.py --folder path/to/d7_at_q6_7/Z/r10
 uv run python experiments/e06-willow-finetune/finetune_residual.py --folder path/to/d7_at_q6_7/Z/r10
-uv run python experiments/e06-willow-finetune/finetune_ntu.py --folder path/to/d7_at_q6_7/Z/r10
+uv run python experiments/e06-willow-finetune/ntu_controls.py --stage sim willow-sim willow-real \
+    --folder path/to/d7_at_q6_7/Z/r10 --ckpt path/to/d7.pth --ntu-dir path/to/ntu-decoder/codes/Surface
+uv run python experiments/e06-willow-finetune/finetune_ntu.py --folder path/to/d7_at_q6_7/Z/r10 \
+    --extra-folders path/to/d7_at_q6_7/Z/r13 --ckpt path/to/d7.pth --ntu-dir path/to/ntu-decoder/codes/Surface \
+    --epochs 3 --lr 2e-5 --label d7-z-r10-fixed
 ```
