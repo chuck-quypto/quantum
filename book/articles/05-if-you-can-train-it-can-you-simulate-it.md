@@ -1,5 +1,7 @@
 # If you can train it, can you simulate it?
 
+> **Under revision (2026-12-15).** The E8 replication section should not be cited. The quantum head was our own circuit, left untuned (40 full-batch steps), and scored the same as its shuffled-label control, so the result says nothing about IonQ's reported gain or about entanglement in general. E8 ran on CPU, not the RTX 4060 Ti. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C3).
+
 *Article 5 of the series. Updated 10 December 2026 with our 20-seed empirical replication (E8) of the IonQ quantum LLM fine-tuning head.*
 
 This is a guide to quantum machine learning for people who already know machine learning. It assumes you know what a gradient is and why a baseline matters, and it assumes no physics.

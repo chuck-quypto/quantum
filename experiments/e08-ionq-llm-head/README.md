@@ -1,5 +1,7 @@
 # E8. Replicating the IonQ quantum LLM fine-tuning head
 
+> **Under revision (2026-12-15).** This is not a replication of IonQ's head: the circuit is our own, and the quantum heads got 40 full-batch steps with no tuning and scored the same as their own shuffled-label control. "Entanglement hurt trainability" and the +19-point ablation gap are not shown. Also, the run used `device=cpu`, not the RTX 4060 Ti. The classical baselines and the N=77 noise point stand. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C3).
+
 Status: **Complete (10 December 2026).** 20-seed replication on SST-2 (`nyu-mll/glue`, `paraphrase-mpnet-base-v2` embeddings) comparing a 10-qubit Parameterized Quantum Circuit (PQC) head against L2-tuned Logistic Regression, tuned SVM, a matched 10-unit MLP, a no-entanglement ablation, and a shuffled-label control (`results/e08/sst2-20seeds-10q.json`).
 
 ## Design

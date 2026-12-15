@@ -1,5 +1,7 @@
 # Fine-tuning a small decoder on real Google Willow data
 
+> **Under revision (2026-12-15).** The conclusions about the CNN and the NTU transformer are in question: the CNN was never trained to a useful state before fine-tuning, and the NTU zero-shot result looks like an integration failure. The belief-matching vs correlated-matching "reversal" is within noise. The CNN has 1.87M (d=5) and 3.85M (d=7) parameters, not ~486k. The classical-decoder results stand. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C4).
+
 *Article 6 of the series. Built from E6 ("Fine-tuning open decoders on real Willow data"). Every decoder is scored on identical held-out hardware shots from Google's public Willow dataset (Zenodo 13273331).*
 
 In our previous experiment on simulated surface codes, a small 3D convolutional neural decoder needed 100 to 300 million shots just to tie correlated matching. It still lost badly to two free, untrained classical decoders: belief matching and Tesseract.

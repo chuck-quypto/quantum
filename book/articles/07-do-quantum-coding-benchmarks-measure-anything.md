@@ -1,5 +1,7 @@
 # Do quantum coding benchmarks measure anything?
 
+> **Under revision (2026-12-15).** The E3 conclusions are narrower than written: the agent never used the docs server or skills, and the test was too small to detect an effect. At least 20 of the "34 failing references" are our Windows environment or harness, not version drift. The E4 results stand. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C6).
+
 *Article 7 of the series. Built from E3 (local 4-arm Qiskit MCP/skills A/B), E4 (Stim workflow benchmark), and the ORNL benchmark audit (`arXiv:2610.28678`).*
 
 Vendor toolkits for coding agents now ship with MCP servers, skill packs, and leaderboard charts—usually without a single controlled A/B measurement showing whether the tools actually improve pass rates or how much extra they cost.

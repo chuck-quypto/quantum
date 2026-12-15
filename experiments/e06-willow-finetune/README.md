@@ -1,5 +1,7 @@
 # E6. Fine-tuning open decoders on real Willow data
 
+> **Under revision (2026-12-15).** The neural-decoder half is in question. The residual CNN was pretrained far below the data scale E5 showed it needs, and the NTU zero-shot result (48.46%, below the majority class) looks like an integration failure (weight loading was not verified). "Sim-to-real ranking shift confirmed" is not supported (p = 0.94 and 0.44). The classical-decoder comparison (Tesseract ahead of correlated matching) stands. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C4).
+
 Status: **Complete (12 December 2026).** Classical baselines (`matching`, `correlated_matching`, `belief_matching`, `tesseract`), E5 Residual 3D CNN, and NTU `AlphaQubitV2` (`d7.pth`, 30M params) zero-shot + 3-seed fine-tuning + shuffled control completed on real Google Willow 105Q `d5_at_q4_7/Z/r10` and `d7_at_q6_7/Z/r10` splits.
 
 ## Results on Real Google Willow 105Q Data (`r10`, Z basis)

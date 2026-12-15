@@ -1,5 +1,7 @@
 # Ten free minutes on a quantum computer
 
+> **Under revision (2026-12-15).** The "24 QPU seconds" were not measured: they are three hardcoded fallback values written as actual usage. The GHZ "fidelity" formula is not a fidelity, so the entanglement certification and the depth and decoupling lessons are withdrawn pending a proper measurement. The kernel was left untuned and the hardware result mirrors the simulation rather than independently confirming collapse. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, C5, M5 and M6).
+
 *Article 9 of the series. Built from E9 (quantum kernel collapse on simulator and real hardware) and E11 (12-qubit GHZ state preparation on real IBM Heron hardware). Every hardware job ran behind `qwb.qpu.BudgetGuard` on 156-qubit `ibm_fez`.*
 
 IBM's Quantum Open Plan gives anyone **ten free minutes of real quantum processor time every 28 days** on 156-qubit Heron chips (`ibm_fez`, `ibm_marrakesh`, `ibm_kingston`). That is not enough time to train a neural network or claim quantum advantage. It is more than enough time to learn what real hardware teaches that simulators do not—provided you rehearse everything locally first and put a hard budget guard in front of the QPU.
