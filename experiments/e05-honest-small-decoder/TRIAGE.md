@@ -126,7 +126,7 @@ Base: correlated matching. Percentages are the share of the 902-error gap to Tes
 | 5% | 2,958 | 3,265 | 2,941 |
 | 20% | 2,822 | 2,998 | 2,810 |
 
-The learned score alone is significantly worse than disagreement (1%: 631 against 252 discordant shots, *p* = 3×10⁻³⁸) and also worse than the free `corr_weight` signal. `learned+disagree` is level with `disagree` (1%: 106 against 120, *p* = 0.39; 5% *p* = 0.45; 20% *p* = 0.60), so it fails the rule that a learned arm must beat the free signal. One candidate cause: matching errors are rarer at distance 7 (0.24% against 0.60%), so 10M shots hold about 24,000 positive examples against 60,000, for a larger input. A 100M run at distance 7 would test that. The shots that `learned+disagree` picks were cheaper for Tesseract in one timing sample (36 against 62 ms per shot at 1%, random 12 ms). That is a lead, not a result.
+The learned score alone is significantly worse than disagreement (1%: 631 against 252 discordant shots, *p* = 3×10⁻³⁸) and, from 1% up, also worse than the free `corr_weight` signal. `learned+disagree` is level with `disagree` (1%: 106 against 120, *p* = 0.39; 5% *p* = 0.45; 20% *p* = 0.60), so it fails the rule that a learned arm must beat the free signal. One candidate cause: matching errors are rarer at distance 7 (0.24% against 0.60%), so 10M shots hold about 24,000 positive examples against 60,000, for a larger input. A 100M run at distance 7 would test that. The shots that `learned+disagree` picks were cheaper for Tesseract in one timing sample (36 against 62 ms per shot at 1%, random 12 ms). That is a lead, not a result.
 
 ## Willow hardware data
 
