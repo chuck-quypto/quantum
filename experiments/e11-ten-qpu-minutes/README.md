@@ -17,4 +17,4 @@ GHZ fidelity witness: $F = \frac{1}{2}(P(0^{12}) + P(1^{12}) + \langle X^{\otime
 ### Key findings
 1. **Depth beat raw two-qubit gate count.** `tree_opt3` used more 2Q gates (`30` vs `11`) to route a log-depth tree onto heavy-hex, yet cutting depth (`39` vs `48`) nearly doubled X-basis phase coherence (`0.6738` vs `0.3721`) and lifted GHZ fidelity by **+13.2 percentage points** (`0.6714` vs `0.5395`).
 2. **Blindly enabling `XY4` dynamical decoupling hurt.** On this short-depth 12-qubit circuit, `XY4` DD dropped fidelity by **5.9 points** (`0.6129` vs `0.6714`).
-3. **Budget discipline:** Both E9 and E11 together used **~24 QPU seconds** out of the 600-second monthly IBM Open Plan allowance.
+3. **Budget discipline:** The real QPU usage of the E9 and E11 jobs was not recorded. The "~24 QPU seconds" first reported here was the sum of fallback constants in `run.py`, not IBM's measurement; the ledger entries are now marked unmeasured, and the guard now reads usage from IBM and refuses to invent it.

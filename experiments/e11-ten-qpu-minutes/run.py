@@ -24,7 +24,7 @@ from qiskit_aer import AerSimulator
 from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 from qiskit_ibm_runtime.fake_provider import FakeTorino
 
-from qwb.qpu import BudgetGuard
+from qwb.qpu import BudgetGuard, account_usage_seconds, capped_sampler, estimate_sampler_seconds
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -124,43 +124,46 @@ def main() -> None:
     t_lin_z, t_lin_x = pm0.run([raw_circs["linear_opt0"][0], raw_circs["linear_opt0"][1]])
     t_tree_z, t_tree_x = pm3.run([raw_circs["tree_opt3"][0], raw_circs["tree_opt3"][1]])
 
-    guard = BudgetGuard(budget_seconds=240.0, reserve_seconds=60.0, max_job_seconds=60.0)
+    guard = BudgetGuard(budget_seconds=240.0, reserve_seconds=60.0, max_job_seconds=60.0,
+                        account_usage=lambda: account_usage_seconds(svc))
+    plain_circs = [t_lin_z, t_lin_x, t_tree_z, t_tree_x]
+    dd_circs = [t_tree_z, t_tree_x]
+    plain_est = estimate_sampler_seconds(plain_circs, args.shots, backend)
+    # DD inserts pulses into idle windows; the scheduled duration does not grow, so the same estimate holds.
+    dd_est = estimate_sampler_seconds(dd_circs, args.shots, backend)
 
-    def _submit_plain():
-        sampler = SamplerV2(mode=backend)
-        job = sampler.run([t_lin_z, t_lin_x, t_tree_z, t_tree_x], shots=args.shots)
-        print(f"submitted E11 plain job {job.job_id()} to {backend.name}", flush=True)
-        res = job.result()
-        usage = job.usage()
-        actual = float(usage) if isinstance(usage, (int, float)) and usage > 0 else 8.0
-        return (job.job_id(), res), actual
+    def _submit_plain(max_execution_time: int):
+        job = capped_sampler(backend, max_execution_time).run(plain_circs, shots=args.shots)
+        print(f"submitted E11 plain job {job.job_id()} to {backend.name} (estimate {plain_est:.1f}s, cap {max_execution_time}s)", flush=True)
+        return job
 
-    job1_id, res1 = guard.run(
+    plain = guard.run(
         experiment="e11",
         run=f"ghz{n}-plain-{backend.name}",
-        estimate_seconds=15.0,
+        estimate_seconds=plain_est,
         submit=_submit_plain,
         backend=backend.name,
     )
+    job1_id, res1 = plain.job_id, plain.result
 
-    def _submit_dd():
-        sampler = SamplerV2(mode=backend)
-        sampler.options.dynamical_decoupling.enable = True
-        sampler.options.dynamical_decoupling.sequence_type = "XY4"
-        job = sampler.run([t_tree_z, t_tree_x], shots=args.shots)
-        print(f"submitted E11 DD job {job.job_id()} to {backend.name}", flush=True)
-        res = job.result()
-        usage = job.usage()
-        actual = float(usage) if isinstance(usage, (int, float)) and usage > 0 else 6.0
-        return (job.job_id(), res), actual
+    def _submit_dd(max_execution_time: int):
+        sampler = capped_sampler(backend, max_execution_time, **{
+            "dynamical_decoupling.enable": True,
+            "dynamical_decoupling.sequence_type": "XY4",
+        })
+        job = sampler.run(dd_circs, shots=args.shots)
+        print(f"submitted E11 DD job {job.job_id()} to {backend.name} (estimate {dd_est:.1f}s, cap {max_execution_time}s)", flush=True)
+        return job
 
-    job2_id, res2 = guard.run(
+    dd = guard.run(
         experiment="e11",
         run=f"ghz{n}-dd-{backend.name}",
-        estimate_seconds=12.0,
+        estimate_seconds=dd_est,
         submit=_submit_dd,
         backend=backend.name,
     )
+    job2_id, res2 = dd.job_id, dd.result
+    print(f"E11 measured usage: plain {plain.qpu_seconds:.2f}s, DD {dd.qpu_seconds:.2f}s", flush=True)
 
     def _two_q(qc: QuantumCircuit) -> int:
         return sum(int(qc.count_ops().get(g, 0)) for g in ("cz", "cx", "ecr"))
@@ -197,6 +200,7 @@ def main() -> None:
         "shots": args.shots,
         "noisy_sim_FakeTorino": sim_results,
         "qpu": qpu_results,
+        "qpu_seconds_measured": {"plain": plain.qpu_seconds, "dd": dd.qpu_seconds},
         "wall_seconds": wall,
     }
     out.write_text(json.dumps(payload, indent=1))
