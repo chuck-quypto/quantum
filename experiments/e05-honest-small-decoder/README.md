@@ -96,13 +96,16 @@ Evaluated on the same 2,000,000 held-out shots as the 4 and 6 December runs (`p 
 | d = 3, X basis, p = 0.003, 10M shots | 1.257% | 1.296% | **1.171% / 1.174% / 1.169%** | 1.257% (no flips) | 7% fewer errors, *p* = 4e-155 |
 | d = 3, Z basis, p = 0.002, 10M shots | 0.558% | 0.565% | **0.516% / 0.515% / 0.513%** | 0.558% (no flips) | 8% fewer errors, *p* = 8e-78 |
 | d = 5, Z basis, p = 0.003, 100M shots | 0.600% | **0.522%** | 0.538% (seed 0 only) | | 10% fewer; worse than correlated matching, *p* = 8e-5 |
+| d = 7, Z basis, p = 0.003, 30M shots | 0.244% | **0.180%** | 0.242% (seed 0 only) | 0.244% (no flips) | 1% fewer (fixed 120, broke 84, *p* = 0.014); far worse than correlated matching, *p* = 6e-116 |
 
 - **The distance-3 result holds in the other basis and at a lower error rate.** All three seeds beat both matchers by 7 to 8%, the three seeds agree to within 0.005 points, and the shuffled controls flip nothing.
 - **Correlated matching is again worse than plain matching at distance 3**, in both new settings, as it was in the Z basis at p = 0.003. It is better at distance 5 and 7. So at distance 3, plain matching is the baseline to beat.
 - **The 100M distance-5 model** (0.538%) agrees with the three seeds from 9 December (0.530% to 0.536%) and again falls just short of correlated matching. Its weights are in `results/e05/models/` and feed the [triage study](TRIAGE.md).
 - Wall time: about 15 minutes per distance-3 setting (four models) and 2.5 hours for the 100M run.
 
-Result files: `results/e05/*-w5.json`. A distance-7 run (30M shots, seed 0 plus control) is in progress.
+- **At distance 7 the model barely learns from 30M shots.** It changes matching's answer on 0.01% of shots and is 1% better than plain matching, short of the p < 0.01 the plan set for spending Colab units on seeds 1 and 2, so they were not run. Correlated matching (0.180%) and Tesseract (0.134%, from the [triage study](TRIAGE.md), same 2M shots) are far ahead. This matches the distance-5 curve, where 3M shots gave nothing and gains appeared only from 10M up, with a model that has 2.2 times fewer parameters (1.09M at distance 7). A 60M-shot point is running to see whether distance 7 follows that curve.
+
+Result files: `results/e05/*-w5.json`. Distance-7 training takes about 73 minutes per model for 30M shots on the 4060 Ti.
 
 ### What changed from the first attempt
 
