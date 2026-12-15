@@ -133,7 +133,11 @@ def learned_scores(circuit, det_test: np.ndarray, plain_test: np.ndarray, *, mod
             torch.save(model.state_dict(), model_path)
             info["train_seconds"] = round(time.perf_counter() - t0, 1)
             del det_t, m_t, y_t
-    st = torch.load(model_path, map_location=device, weights_only=True)
+    try:
+        st = torch.load(model_path, map_location=device, weights_only=True)
+    except Exception:  # train.py checkpoints carry torch.__version__ (a TorchVersion) in their provenance
+        with torch.serialization.safe_globals([torch.torch_version.TorchVersion]):
+            st = torch.load(model_path, map_location=device, weights_only=True)
     if isinstance(st, dict) and "model" in st and not any(k.startswith("conv") for k in st):
         st = st["model"]
     model.load_state_dict(st)
