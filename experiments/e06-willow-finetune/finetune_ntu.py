@@ -1,8 +1,22 @@
-"""E6 Part 2: Zero-shot vs. fine-tuned NTU AlphaQubitV2 (d7.pth) on real Google Willow d=7 data."""
+"""E6 Part 2: zero-shot vs. fine-tuned NTU AlphaQubitV2 (d7.pth) on real Google Willow d=7 data.
+
+Revised 2026-12-15 after the code review (C3, M8):
+- Willow detectors are permuted into the Stim reference layout the checkpoint was trained on
+  (``ntu_layout.py``) and the upstream ``FullMapper`` is used unchanged. The first run passed
+  Willow device coordinates to the mapper; all same-type neighbour lookups missed.
+- Checkpoint loading raises unless every learnable tensor loads (``ntu_model.load_ntu_model``).
+- Zero-shot uses the model's own decision rule (logit >= 0); nothing is tuned on Willow labels.
+- Fine-tuning can pool training shots from other Willow d=7 Z round counts (``--extra-folders``).
+  Each round count keeps its own layout; validation and test stay on the r10 split.
+- Epoch 0 (the pretrained model) is a candidate for best-on-validation, so fine-tuning cannot
+  report a model that is worse on validation than zero-shot.
+- Cached progress is keyed by a hash of the configuration; wall time accumulates across resumes.
+"""
 from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import os
 import re
@@ -16,10 +30,26 @@ import pymatching
 import torch
 from torch import nn
 
-from qwb.ledger import Entry, Ledger
-from qwb.referees import stats
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 
-ROOT = Path(__file__).resolve().parents[2]
+from ntu_model import (  # noqa: E402
+    final_logits,
+    layout_tensors,
+    load_ntu_classes,
+    load_ntu_model,
+    predict_logits,
+    use_layout,
+)
+
+from qwb.ledger import Entry, Ledger  # noqa: E402
+from qwb.referees import stats  # noqa: E402
+
+# Kept for the old tests and callers.
+predict_probs = predict_logits
+_load_ntu_classes = load_ntu_classes
 
 
 def _write_json_atomic(path: Path, data: dict[str, Any]) -> None:
@@ -36,26 +66,16 @@ def _save_torch_atomic(path: Path, obj: dict[str, Any]) -> None:
     os.replace(tmp, path)
 
 
-def _load_ntu_classes(ntu_dir: Path) -> tuple[Any, Any]:
-    ntu_str = str(ntu_dir.resolve())
-    if ntu_str not in sys.path:
-        sys.path.insert(0, ntu_str)
-    from transformer import AlphaQubitV2, FullMapper
-
-    return AlphaQubitV2, FullMapper
-
-
 class _Coord3Proxy:
     def __init__(self, circuit):
         self._c = circuit
 
     def get_detector_coordinates(self):
-        # Multiply x, y by 2 so FullMapper's round(y/2), round(x/2) preserves integer Willow coordinates
         return {k: [v[0] * 2.0, v[1] * 2.0, v[2]] for k, v in self._c.get_detector_coordinates().items()}
 
 
-def build_willow_mapper(full_mapper_cls: Any, circuit: Any, d: int, rounds: int) -> Any:
-    """Create a FullMapper initialized directly from a Willow Stim circuit's detector coordinates."""
+def legacy_willow_mapper(full_mapper_cls: Any, circuit: Any, d: int, rounds: int) -> Any:
+    """The mapper the first E6 run used (Willow coordinates x2 fed to FullMapper). Diagnostic only."""
 
     class WillowMapper(full_mapper_cls):
         def __init__(self, _circuit, _d: int, _rounds: int):
@@ -64,16 +84,14 @@ def build_willow_mapper(full_mapper_cls: Any, circuit: Any, d: int, rounds: int)
             self.rounds = _rounds
             self.circuit = _Coord3Proxy(_circuit)
             self.mapping_info = self._build_full_mapping()
-            self.register_buffer("gather_z", self.mapping_info.gather_z)
-            self.register_buffer("valid_z", self.mapping_info.valid_z)
-            self.register_buffer("z_neighbors", self.mapping_info.z_neighbors)
-            self.register_buffer("z_hint_neighbors", self.mapping_info.z_hint_neighbors)
-            self.register_buffer("gather_x", self.mapping_info.gather_x)
-            self.register_buffer("valid_x", self.mapping_info.valid_x)
-            self.register_buffer("x_neighbors", self.mapping_info.x_neighbors)
-            self.register_buffer("x_hint_neighbors", self.mapping_info.x_hint_neighbors)
+            for k in ("gather_z", "valid_z", "z_neighbors", "z_hint_neighbors",
+                      "gather_x", "valid_x", "x_neighbors", "x_hint_neighbors"):
+                self.register_buffer(k, getattr(self.mapping_info, k))
 
     return WillowMapper(circuit, d, rounds)
+
+
+build_willow_mapper = legacy_willow_mapper
 
 
 def _decode_matching(dem, det: np.ndarray, *, correlated: bool) -> np.ndarray:
@@ -82,47 +100,10 @@ def _decode_matching(dem, det: np.ndarray, *, correlated: bool) -> np.ndarray:
     return m.decode_batch(det, **kw).astype(bool)
 
 
-@torch.no_grad()
-def predict_probs(model: nn.Module, det: np.ndarray, *, batch: int, device: str) -> np.ndarray:
-    model.eval()
-    out = []
-    use_amp = device.startswith("cuda")
-    for i in range(0, len(det), batch):
-        x = torch.from_numpy(det[i : i + batch].astype(np.float32)).to(device)
-        with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
-            logits = model(x)
-            if logits.dim() > 1:
-                logits = logits[:, -1]
-        out.append(logits.float().cpu().numpy())
-    return np.concatenate(out)
-
-
-def load_ntu_model(alphaqubit_cls: Any, mapper: Any, ckpt_path: Path, device: str) -> nn.Module:
-    model = alphaqubit_cls(mapper, d_model=512, n_heads=8).to(device)
-    # External NTU Hugging Face checkpoint (d7.pth) requires weights_only=False; only load trusted weights.
-    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
-    state = ckpt.get("model_state", ckpt)
-    cleaned = {
-        k.replace("_orig_mod.", "").replace("module.", ""): v
-        for k, v in state.items()
-        if not any(
-            buf in k
-            for buf in (
-                "gather_z", "valid_z", "z_neighbors", "z_hint_neighbors",
-                "gather_x", "valid_x", "x_neighbors", "x_hint_neighbors",
-                "spatial_coords",
-            )
-        )
-    }
-    missing, unexpected = model.load_state_dict(cleaned, strict=False)
-    print(f"loaded {ckpt_path.name}: missing={len(missing)} unexpected={len(unexpected)}", flush=True)
-    return model
-
-
 def finetune_one(
     base_model: nn.Module,
-    det_tr: np.ndarray,
-    obs_tr: np.ndarray,
+    det_tr: np.ndarray | list[tuple[dict | None, np.ndarray, np.ndarray]],
+    obs_tr: np.ndarray | None,
     det_va: np.ndarray,
     obs_va: np.ndarray,
     *,
@@ -133,21 +114,37 @@ def finetune_one(
     seed: int,
     ckpt_path: Path | None = None,
     eval_batch: int = 256,
+    eval_layout: dict | None = None,
+    include_epoch0: bool = False,
+    amp: bool = True,
 ) -> tuple[nn.Module, float, float]:
+    """Fine-tune a copy of ``base_model``; return the best-on-validation model.
+
+    ``det_tr`` is either one array (with ``obs_tr``) or a list of ``(layout, det, obs)`` groups,
+    where ``layout`` comes from ``ntu_model.layout_tensors`` (None keeps the model's own).
+    Batches never mix groups. Validation runs with ``eval_layout``.
+    """
+    groups = [(None, det_tr, obs_tr)] if isinstance(det_tr, np.ndarray) else list(det_tr)
     torch.manual_seed(seed)
     model = copy.deepcopy(base_model).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
-    steps = max(1, epochs * ((len(det_tr) + batch - 1) // batch))
+    n_batches = sum((len(g[1]) + batch - 1) // batch for g in groups)
+    steps = max(1, epochs * n_batches)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=steps)
     loss_fn = nn.BCEWithLogitsLoss()
-    use_amp = device.startswith("cuda")
+    use_amp = amp and device.startswith("cuda")
     gen = torch.Generator().manual_seed(seed)
+    y_va = obs_va[:, 0].astype(bool)
+
+    def _val_err() -> float:
+        if eval_layout is not None:
+            use_layout(model, eval_layout)
+        return float(((predict_logits(model, det_va, batch=eval_batch, device=device) >= 0) != y_va).mean())
 
     start_ep = 0
-    best_va_err = 1.0
+    best_va_err = _val_err() if include_epoch0 else 1.0
     best_state = copy.deepcopy(model.state_dict())
     prior_seconds = 0.0
-    y_va = obs_va[:, 0].astype(bool)
 
     if ckpt_path is not None and ckpt_path.exists():
         ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
@@ -159,32 +156,31 @@ def finetune_one(
         best_va_err = float(ckpt["best_va_err"])
         best_state = ckpt["best_state"]
         prior_seconds = float(ckpt["run_seconds"])
-        print(
-            f"  resumed {ckpt_path.name} at ep {start_ep}/{epochs} "
-            f"(best_va={best_va_err:.5f}, prior={prior_seconds:.1f}s)",
-            flush=True,
-        )
+        print(f"  resumed {ckpt_path.name} at ep {start_ep}/{epochs} (best_va={best_va_err:.5f})", flush=True)
 
     t_loop_start = time.perf_counter()
     for ep in range(start_ep, epochs):
         model.train()
-        perm = torch.randperm(len(det_tr), generator=gen).numpy()
-        for i in range(0, len(perm), batch):
-            j = perm[i : i + batch]
-            x = torch.from_numpy(det_tr[j].astype(np.float32)).to(device)
-            y = torch.from_numpy(obs_tr[j, 0].astype(np.float32)).to(device)
+        plan = []
+        for gi, (_, det, _) in enumerate(groups):
+            perm = torch.randperm(len(det), generator=gen).numpy()
+            plan += [(gi, perm[i : i + batch]) for i in range(0, len(perm), batch)]
+        order = torch.randperm(len(plan), generator=gen).numpy() if len(groups) > 1 else range(len(plan))
+        for k in order:
+            gi, j = plan[k]
+            layout, det, obs = groups[gi]
+            if layout is not None:
+                use_layout(model, layout)
+            x = torch.from_numpy(det[j].astype(np.float32)).to(device)
+            y = torch.from_numpy(obs[j, 0].astype(np.float32)).to(device)
             opt.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
-                logits = model(x)
-                if logits.dim() > 1:
-                    logits = logits[:, -1]
-                loss = loss_fn(logits, y)
+                loss = loss_fn(final_logits(model(x)).float(), y)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             sched.step()
-        va_logits = predict_probs(model, det_va, batch=eval_batch, device=device)
-        va_err = float(((va_logits >= 0) != y_va).mean())
+        va_err = _val_err()
         if va_err < best_va_err:
             best_va_err = va_err
             best_state = copy.deepcopy(model.state_dict())
@@ -203,114 +199,106 @@ def finetune_one(
                     "run_seconds": run_seconds,
                 },
             )
-        print(
-            f"  ep {ep + 1}/{epochs} val_err={va_err:.5f} (best={best_va_err:.5f}, elapsed={run_seconds:.1f}s)",
-            flush=True,
-        )
+        print(f"  ep {ep + 1}/{epochs} val_err={va_err:.5f} (best={best_va_err:.5f}, {run_seconds:.0f}s)", flush=True)
 
     total_seconds = prior_seconds + (time.perf_counter() - t_loop_start)
     model.load_state_dict(best_state)
+    if eval_layout is not None:
+        use_layout(model, eval_layout)
     return model, best_va_err, total_seconds
 
 
+def _config_hash(args: argparse.Namespace) -> str:
+    keys = ("folder", "extra_folders", "epochs", "batch", "lr", "seeds", "d", "rounds", "ckpt", "controls")
+    cfg = {k: str(getattr(args, k)) for k in keys}
+    return hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
+
+
 def main() -> None:
+    from ntu_layout import choose_layout
+    from willow_data import load_willow_folder
+
     ap = argparse.ArgumentParser()
-    ap.add_argument("--folder", type=Path, required=True)
+    ap.add_argument("--folder", type=Path, required=True, help="Willow d7_at_q6_7/Z/r10 (train/val/test split)")
+    ap.add_argument("--extra-folders", type=Path, nargs="*", default=[],
+                    help="other Willow d7 Z round-count folders; all their shots are added to training")
     ap.add_argument("--ckpt", type=Path, default=ROOT / ".data" / "ntu-checkpoints" / "d7.pth")
     ap.add_argument("--ntu-dir", type=Path, default=ROOT / ".data" / "ntu-decoder" / "codes" / "Surface")
     ap.add_argument("--ckpt-dir", type=Path, default=None)
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--d", type=int, default=7)
     ap.add_argument("--rounds", type=int, default=10)
-    ap.add_argument("--epochs", type=int, default=6)
+    ap.add_argument("--epochs", type=int, default=4)
     ap.add_argument("--batch", type=int, default=64)
-    ap.add_argument("--eval-batch", type=int, default=256)
-    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--eval-batch", type=int, default=512)
+    ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    ap.add_argument("--controls", choices=["first", "none"], default="first")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
-    ap.add_argument("--label", default="d7-z-r10")
+    ap.add_argument("--label", default="d7-z-r10-fixed")
     ap.add_argument("--no-ledger", action="store_true")
     args = ap.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9._-]+", args.label):
-        raise ValueError(f"Invalid --label {args.label!r}; use only [A-Za-z0-9._-]+")
+        raise ValueError(f"Invalid --label {args.label!r}")
 
     if args.device.startswith("cuda"):
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
-        torch.set_float32_matmul_precision("high")
         gpu_name = torch.cuda.get_device_name(0)
     else:
         gpu_name = "cpu"
 
-    script_dir = str(Path(__file__).resolve().parent)
-    if script_dir not in sys.path:
-        sys.path.insert(0, script_dir)
-    from willow_data import load_willow_folder
-
-    alphaqubit_cls, full_mapper_cls = _load_ntu_classes(args.ntu_dir)
-
-    ckpt_dir = args.ckpt_dir if args.ckpt_dir is not None else ROOT / ".ckpt" / f"e06-ntu-{args.label}"
+    A, FM = load_ntu_classes(args.ntu_dir)
+    cfg = _config_hash(args)
+    ckpt_dir = args.ckpt_dir if args.ckpt_dir is not None else ROOT / ".ckpt" / f"e06-ntu-{args.label}-{cfg}"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     progress_path = ckpt_dir / "progress.json"
-    zs_wrong_path = ckpt_dir / "zero_shot_wrong.npy"
-
     out_name = f"willow-r10-ntu-{args.label}"
     out_path = args.out if args.out is not None else ROOT / "results" / "e06" / f"{out_name}.json"
 
     t_start = time.perf_counter()
     split = load_willow_folder(args.folder)
-    mapper = build_willow_mapper(full_mapper_cls, split.circuit, args.d, args.rounds)
-    print(
-        f"WillowMapper: num_z={mapper.mapping_info.num_z} num_x={mapper.mapping_info.num_x} "
-        f"num_t={mapper.mapping_info.num_t} det={split.circuit.num_detectors} gpu={gpu_name}",
-        flush=True,
-    )
+    match, layout_report = choose_layout(split.circuit, args.d, args.rounds)
+    mapper = FM(args.d, args.rounds)
+    det_tr, det_va, det_te = (match.apply(x) for x in (split.det_train, split.det_val, split.det_test))
 
-    mwpm_te = _decode_matching(split.dem, split.det_test, correlated=False)
-    corr_te = _decode_matching(split.dem, split.det_test, correlated=True)
-    w_m = np.any(mwpm_te != split.obs_test, axis=1)
-    w_c = np.any(corr_te != split.obs_test, axis=1)
+    torch.manual_seed(0)
+    base_model, load_report = load_ntu_model(A, mapper, args.ckpt, args.device)
+    eval_layout = layout_tensors(base_model, mapper)
+
+    groups: list[tuple[dict | None, np.ndarray, np.ndarray]] = [(eval_layout, det_tr, split.obs_train)]
+    extra_info = []
+    for folder in args.extra_folders:
+        ex = load_willow_folder(folder, train_frac=1.0, val_frac=0.0)
+        r = int(re.search(r"r(\d+)", Path(folder).name).group(1))
+        ex_match, _ = choose_layout(ex.circuit, args.d, r)
+        groups.append((layout_tensors(base_model, FM(args.d, r)), ex_match.apply(ex.det_train), ex.obs_train))
+        extra_info.append({"folder": Path(folder).name, "rounds": r, "shots": len(ex.det_train)})
+        print(f"extra training data {folder}: rounds={r} shots={len(ex.det_train)}", flush=True)
+    n_train = sum(len(g[1]) for g in groups)
+
+    w_m = np.any(_decode_matching(split.dem, split.det_test, correlated=False) != split.obs_test, axis=1)
+    w_c = np.any(_decode_matching(split.dem, split.det_test, correlated=True) != split.obs_test, axis=1)
     y_te = split.obs_test[:, 0].astype(bool)
 
-    base_model = load_ntu_model(alphaqubit_cls, mapper, args.ckpt, args.device)
-    n_params = sum(p.numel() for p in base_model.parameters())
+    progress = json.loads(progress_path.read_text()) if progress_path.exists() else {
+        "config_hash": cfg, "zero_shot": None, "completed_runs": {}, "elapsed_seconds_prior": 0.0}
+    if progress.get("config_hash") != cfg:
+        raise RuntimeError(f"{progress_path} belongs to another configuration")
+    elapsed_prior = float(progress.get("elapsed_seconds_prior", 0.0))
 
-    if progress_path.exists():
-        progress = json.loads(progress_path.read_text())
-        print(
-            f"resuming progress from {progress_path} "
-            f"(completed={list(progress.get('completed_runs', {}).keys())})",
-            flush=True,
-        )
-    else:
-        progress = {
-            "experiment": split.name,
-            "ckpt": args.ckpt.name,
-            "parameters": n_params,
-            "gpu_name": gpu_name,
-            "baselines": {
-                "matching": {"error_rate": float(w_m.mean()), "errors": int(w_m.sum())},
-                "correlated_matching": {"error_rate": float(w_c.mean()), "errors": int(w_c.sum())},
-            },
-            "zero_shot": None,
-            "completed_runs": {},
-            "elapsed_seconds_prior": 0.0,
-        }
+    def _save_progress() -> None:
+        progress["elapsed_seconds_prior"] = elapsed_prior + (time.perf_counter() - t_start)
+        _write_json_atomic(progress_path, progress)
 
+    zs_wrong_path = ckpt_dir / "zero_shot_wrong.npy"
     if progress["zero_shot"] is not None and zs_wrong_path.exists():
-        zero_shot = progress["zero_shot"]
-        w_zs = np.load(zs_wrong_path)
-        print(
-            f"zero_shot (cached) err={zero_shot['error_rate']:.5f} ({zero_shot['errors']}/{len(w_zs)})",
-            flush=True,
-        )
+        zero_shot, w_zs = progress["zero_shot"], np.load(zs_wrong_path)
     else:
         t0 = time.perf_counter()
-        zs_logits = predict_probs(base_model, split.det_test, batch=args.eval_batch, device=args.device)
-        w_zs = (zs_logits >= 0) != y_te
+        w_zs = (predict_logits(base_model, det_te, batch=args.eval_batch, device=args.device) >= 0) != y_te
         zero_shot = {
-            "error_rate": float(w_zs.mean()),
-            "errors": int(w_zs.sum()),
+            "error_rate": float(w_zs.mean()), "errors": int(w_zs.sum()),
             "wilson95": stats.wilson(int(w_zs.sum()), len(w_zs)),
             "eval_seconds": round(time.perf_counter() - t0, 1),
             "vs_matching": stats.mcnemar(w_zs, w_m),
@@ -318,81 +306,57 @@ def main() -> None:
         }
         np.save(zs_wrong_path, w_zs)
         progress["zero_shot"] = zero_shot
-        _write_json_atomic(progress_path, progress)
-        print(
-            f"zero_shot         err={zero_shot['error_rate']:.5f} ({zero_shot['errors']}/{len(w_zs)}) "
-            f"p_vs_m={zero_shot['vs_matching']['p_value']:.3g} p_vs_c={zero_shot['vs_correlated_matching']['p_value']:.3g}",
-            flush=True,
-        )
+        _save_progress()
+    print(f"zero_shot err={zero_shot['error_rate']:.5f} matching={w_m.mean():.5f} corr={w_c.mean():.5f}", flush=True)
 
-    schedule: list[tuple[int, str]] = []
-    for seed in args.seeds:
-        for kind in ("finetuned", "shuffled_control"):
-            if kind == "shuffled_control" and seed != args.seeds[0]:
-                continue
-            schedule.append((seed, kind))
+    schedule = [(s, "finetuned") for s in args.seeds]
+    if args.controls == "first":
+        schedule.insert(1, (args.seeds[0], "shuffled_control"))
 
     runs = []
     for seed, kind in schedule:
-        run_key = f"{kind}_seed{seed}"
-        if run_key in progress["completed_runs"]:
-            r = progress["completed_runs"][run_key]
-            runs.append(r)
-            print(
-                f"{kind:17s} seed={seed} (cached) err={r['error_rate']:.5f} ({r['errors']}/{len(y_te)})",
-                flush=True,
-            )
+        key = f"{kind}_seed{seed}"
+        if key in progress["completed_runs"]:
+            runs.append(progress["completed_runs"][key])
             continue
-
         rng = np.random.default_rng(seed + 77)
-        obs_tr = split.obs_train if kind == "finetuned" else split.obs_train[rng.permutation(len(split.obs_train))]
-        run_ckpt = ckpt_dir / f"{run_key}.pt"
+        tr_groups = groups if kind == "finetuned" else [
+            (lay, det, obs[rng.permutation(len(obs))]) for lay, det, obs in groups]
+        run_ckpt = ckpt_dir / f"{key}.pt"
         model, best_va, ft_seconds = finetune_one(
-            base_model,
-            split.det_train,
-            obs_tr,
-            split.det_val,
-            split.obs_val,
-            epochs=args.epochs,
-            batch=args.batch,
-            lr=args.lr,
-            device=args.device,
-            seed=seed,
-            ckpt_path=run_ckpt,
-            eval_batch=args.eval_batch,
+            base_model, tr_groups, None, det_va, split.obs_val,
+            epochs=args.epochs, batch=args.batch, lr=args.lr, device=args.device, seed=seed,
+            ckpt_path=run_ckpt, eval_batch=args.eval_batch, eval_layout=eval_layout, include_epoch0=True,
         )
-        te_logits = predict_probs(model, split.det_test, batch=args.eval_batch, device=args.device)
-        w = (te_logits >= 0) != y_te
+        w = (predict_logits(model, det_te, batch=args.eval_batch, device=args.device) >= 0) != y_te
         r = {
-            "kind": kind,
-            "seed": seed,
-            "error_rate": float(w.mean()),
-            "errors": int(w.sum()),
-            "val_error_rate": round(best_va, 5),
-            "wilson95": stats.wilson(int(w.sum()), len(w)),
+            "kind": kind, "seed": seed, "error_rate": float(w.mean()), "errors": int(w.sum()),
+            "val_error_rate": round(best_va, 5), "wilson95": stats.wilson(int(w.sum()), len(w)),
             "ft_seconds": round(ft_seconds, 1),
             "vs_matching": stats.mcnemar(w, w_m),
             "vs_correlated_matching": stats.mcnemar(w, w_c),
             "vs_zero_shot": stats.mcnemar(w, w_zs),
         }
         runs.append(r)
-        progress["completed_runs"][run_key] = r
-        progress["gpu_name"] = gpu_name
-        _write_json_atomic(progress_path, progress)
+        progress["completed_runs"][key] = r
+        _save_progress()
         if run_ckpt.exists():
             run_ckpt.unlink()
-        print(
-            f"{kind:17s} seed={seed} err={r['error_rate']:.5f} ({r['errors']}/{len(w)}) "
-            f"p_vs_m={r['vs_matching']['p_value']:.3g} p_vs_c={r['vs_correlated_matching']['p_value']:.3g} ({r['ft_seconds']}s)",
-            flush=True,
-        )
+        print(f"{kind:17s} seed={seed} err={r['error_rate']:.5f} ({r['ft_seconds']}s)", flush=True)
+        del model
+        if args.device.startswith("cuda"):
+            torch.cuda.empty_cache()
 
-    wall = round(float(progress.get("elapsed_seconds_prior", 0.0)) + (time.perf_counter() - t_start), 1)
+    wall = round(elapsed_prior + (time.perf_counter() - t_start), 1)
     payload = {
         "experiment": split.name,
-        "ckpt": args.ckpt.name,
-        "parameters": n_params,
+        "config_hash": cfg,
+        "load_report": load_report,
+        "layout": {"chosen_linear_map": match.linear_map, "candidates": layout_report},
         "gpu_name": gpu_name,
+        "train_shots": n_train,
+        "extra_training_folders": extra_info,
+        "hyperparameters": {"epochs": args.epochs, "batch": args.batch, "lr": args.lr},
         "baselines": {
             "matching": {"error_rate": float(w_m.mean()), "errors": int(w_m.sum())},
             "correlated_matching": {"error_rate": float(w_c.mean()), "errors": int(w_c.sum())},
@@ -403,15 +367,8 @@ def main() -> None:
     }
     _write_json_atomic(out_path, payload)
     if not args.no_ledger:
-        Ledger().add(
-            Entry(
-                experiment="e06",
-                run=out_name,
-                model="ntu-alphaqubitv2-d7",
-                wall_seconds=wall,
-                note=f"device={args.device} gpu={gpu_name} willow_tr={len(split.det_train)}",
-            )
-        )
+        Ledger().add(Entry(experiment="e06", run=out_name, model="ntu-alphaqubitv2-d7", wall_seconds=wall,
+                           note=f"device={args.device} gpu={gpu_name} train={n_train}"))
     print(f"wrote {out_path} in {wall:.1f}s", flush=True)
 
 
