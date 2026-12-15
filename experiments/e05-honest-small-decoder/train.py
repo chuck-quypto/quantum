@@ -20,8 +20,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import subprocess
 import time
 from pathlib import Path
 
@@ -146,6 +148,21 @@ def pick_threshold(val_logits: np.ndarray, val_target: np.ndarray) -> float:
     return best_t
 
 
+def provenance(test_detectors: np.ndarray) -> dict:
+    """What is needed to tell whether two result files were scored on the same shots with the same code."""
+    import pymatching
+    import stim
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
+                                    capture_output=True, text=True).stdout.strip())
+    except (OSError, subprocess.CalledProcessError):
+        commit, dirty = "unknown", None
+    return {"git_commit": commit, "git_dirty": dirty, "torch": torch.__version__, "stim": stim.__version__,
+            "pymatching": pymatching.__version__, "numpy": np.__version__,
+            "test_detectors_sha256": hashlib.sha256(np.packbits(test_detectors, axis=1).tobytes()).hexdigest()}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--distance", type=int, default=3)
@@ -168,6 +185,8 @@ def main() -> None:
     ap.add_argument("--packed", action="store_true",
                     help="keep training shots bit-packed (about 17 bytes a shot at d=5, not 136); samples differ from the default path")
     ap.add_argument("--label", default="")
+    ap.add_argument("--save-models", action="store_true",
+                    help="save each trained model (state dict, threshold, config) to results/e05/models/ for reuse, e.g. by triage")
     args = ap.parse_args()
     if args.label and not __import__("re").fullmatch(r"[A-Za-z0-9._-]+", args.label):
         raise ValueError(f"Invalid --label {args.label!r}; use only [A-Za-z0-9._-]+")
@@ -208,16 +227,33 @@ def main() -> None:
     pos_weight = args.pos_weight if args.pos_weight > 0 else float(np.sqrt((1 - rare) / max(rare, 1e-9)))
 
     n_obs = test.observables.shape[1]
+    prov = provenance(test.detectors)
+    hp = f"e{args.epochs}-b{args.batch}-lr{args.lr}-w{args.width}"  # in the checkpoint name so a stale config is never resumed
+    out = ROOT / "results" / "e05" / f"{name}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    def result_dict(runs, wall):
+        return {
+            "config": {**vars(args), "rounds": rounds, "noise": "SI1000", "grid": grid, "detectors": circuit.num_detectors,
+                       "parameters": sum(p.numel() for p in ResidualDecoder(grid, n_obs, args.width).parameters())},
+            "baselines": {k: {"error_rate": float(v.mean()), "wilson95": stats.wilson(int(v.sum()), len(v)),
+                              "per_round": stats.per_round_error(float(v.mean()), rounds)} for k, v in wrong.items()},
+            "baseline_pair": stats.mcnemar(wrong["correlated_matching"], wrong["matching"]),
+            "pos_weight": pos_weight, "validation_shots": n_val, "runs": runs, "wall_seconds": round(wall, 1),
+            "torch": torch.__version__, "provenance": prov, "complete": False,
+        }
+
     runs = []
     for seed in args.seeds:
         for kind in ("model", "shuffled_control"):
             if kind == "shuffled_control" and seed not in args.control_seeds:
                 continue
             target = y_tr if kind == "model" else y_tr[torch.randperm(len(y_tr), generator=torch.Generator().manual_seed(seed + 77))]
+            torch.manual_seed(seed)  # seed before construction so initial weights depend only on the seed
             model = ResidualDecoder(grid, n_obs, args.width)
             t0 = time.perf_counter()
             fit(model, volumes, det_tr, m_tr, target, epochs=args.epochs, batch=args.batch, lr=args.lr, device=args.device,
-                seed=seed, pos_weight=pos_weight, ckpt=ROOT / ".ckpt" / f"{name}-{kind}-s{seed}.pt")
+                seed=seed, pos_weight=pos_weight, ckpt=ROOT / ".ckpt" / f"{name}-{hp}-{kind}-s{seed}.pt")
             thr = pick_threshold(logits(model, volumes, det_va, m_va, batch=8192, device=args.device), y_va.numpy())
             flip = logits(model, volumes, det_te, m_te, batch=8192, device=args.device) > thr
             w = np.any((base_te ^ flip) != test.observables, axis=1)
@@ -228,21 +264,24 @@ def main() -> None:
                 "vs_correlated_matching": stats.mcnemar(w, wrong["correlated_matching"]),
             })
             r = runs[-1]
+            if args.save_models:
+                mdir = ROOT / "results" / "e05" / "models"
+                mdir.mkdir(parents=True, exist_ok=True)
+                mpath = mdir / f"{name}-{hp}-{kind}-s{seed}.pt"
+                torch.save({"model": {k: v.cpu() for k, v in model.state_dict().items()}, "threshold": thr,
+                            "grid": list(grid), "n_obs": n_obs, "width": args.width, "base": args.base,
+                            "distance": args.distance, "rounds": rounds, "p": args.p, "basis": args.basis,
+                            "train_shots": args.train_shots, "packed": args.packed, "seed": seed, "kind": kind,
+                            "provenance": prov}, mpath)
+                r["model_file"] = str(mpath.relative_to(ROOT))
+            out.write_text(json.dumps(result_dict(runs, time.perf_counter() - t_start), indent=1))  # partial, survives a crash
             print(f"{kind:17s} seed={seed} err={r['error_rate']:.5f} flips={r['flip_fraction']:.4f} "
                   f"p_vs_matching={r['vs_matching']['p_value']:.3g} p_vs_corr={r['vs_correlated_matching']['p_value']:.3g} "
                   f"({r['train_seconds']:.0f}s)", flush=True)
 
     wall = time.perf_counter() - t_start
-    result = {
-        "config": {**vars(args), "rounds": rounds, "noise": "SI1000", "grid": grid, "detectors": circuit.num_detectors,
-                   "parameters": sum(p.numel() for p in ResidualDecoder(grid, n_obs, args.width).parameters())},
-        "baselines": {k: {"error_rate": float(v.mean()), "wilson95": stats.wilson(int(v.sum()), len(v)),
-                          "per_round": stats.per_round_error(float(v.mean()), rounds)} for k, v in wrong.items()},
-        "baseline_pair": stats.mcnemar(wrong["correlated_matching"], wrong["matching"]),
-        "pos_weight": pos_weight, "validation_shots": n_val, "runs": runs, "wall_seconds": round(wall, 1), "torch": torch.__version__,
-    }
-    out = ROOT / "results" / "e05" / f"{name}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
+    result = result_dict(runs, wall)
+    result["complete"] = True
     out.write_text(json.dumps(result, indent=1))
     Ledger().add(Entry(experiment="e05", run=name, model=f"residual-conv3d-w{args.width}-{args.base}", wall_seconds=round(wall, 1),
                        note=f"device={args.device} train={args.train_shots} test={args.test_shots}"))

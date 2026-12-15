@@ -1,6 +1,8 @@
 # E3. Do MCP servers and skills make agents better at Qiskit?
 
-> **Under revision (2026-12-15).** In the `docs` and `skills` arms the agent never called the docs server or read a skill (every run was one turn), so this measures the cost of offering tools, not whether they help. With at most three discordant pairs per comparison the test could not detect an effect. Most of the "34 failing references" are our environment, not Qiskit drift. The stale pilot section below contradicts the results; treat this as a pilot. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C6).
+> **Corrected 15 December 2026.** This is a pilot, not a completed A/B. In the `docs` and `skills` arms every run finished in one turn: the agent never called the documentation server or read a skill. So the result measures the cost of offering tools on tasks the model answers from memory, not whether the tools help when used. With 27 or 28 paired tasks, of which only six ever fail in any arm, each comparison has at most three discordant pairs, so no realistic effect could have reached significance. Most of the "34 failing references" are our Windows environment or harness, not Qiskit drift. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C6) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (M4).
+
+Status: **Pilot, underpowered.** No detectable difference at this size. One agent (Claude Code; the model name was recorded only as "default"), one suite, 46 to 48 runs per setup, stopped by the usage limit. The plan also called for Gemini as a second agent, the API-drift set and QuantumKatas.
 
 IBM ships tool servers and skill packs for coding agents and has published no measurement of whether they help. This experiment runs the same tasks in four setups and compares pass rates on hidden tests.
 
@@ -11,9 +13,9 @@ IBM ships tool servers and skill packs for coding agents and has published no me
 | `skills` | Only IBM's Qiskit skill pack (read access). |
 | `repair` | A shell and file tools: it may run its code and fix it before finishing. |
 
-Tasks come from Qiskit HumanEval and its hard variant (151 tasks each). The agent never sees the tests. Results are compared with paired tests, and every run records its cost.
+Tasks come from Qiskit HumanEval and its hard variant (151 tasks each). The tests are not in the prompt, but in the `repair` and `skills` setups the agent has file or shell access on a disk that holds them, so isolation is not guaranteed. Results are compared with paired tests, and every run records its cost.
 
-## State: local 4-arm A/B complete (10 December 2026)
+## Pilot results (10 December 2026)
 
 Ran on local Windows (`Qiskit 2.6.3`, live `qiskit-docs-mcp-server 0.3.0`, `Qiskit/skills`, Claude Code default model) across 27–28 paired `qhe-hard` tasks (including 19 `intermediate`/`difficult` tasks × 2 samples; 189 total runs in `results/e03/runs.jsonl`, stopping cleanly at Claude's weekly usage limit on task 20).
 
@@ -30,25 +32,23 @@ Ran on local Windows (`Qiskit 2.6.3`, live `qiskit-docs-mcp-server 0.3.0`, `Qisk
 - `bare` vs `repair`: 0 vs 2 (`p = 0.500`)
 - `repair` vs `skills`: 3 vs 0 (`p = 0.250`)
 
-**No tool setup beat `bare` significantly.** Meanwhile, `skills` cost **2.1×** as much per solved task (`$0.283` vs `$0.136`) from prompt overhead, and `repair` took **2.5×** longer (`17.3 s` vs `7.0 s`) and cost **1.6×** as much. On `qiskitHumanEval/37` (a Qiskit 2.6 `Sampler`/`DataBin` API-drift trap), all four setups failed 2/2 times.
+**No detectable difference between any setup and `bare`, and the test could not have detected one.** The intervals span 15 to 25 points. What the pilot does show is cost: `skills` cost **2.1×** as much per solved task (`$0.283` vs `$0.136`) from prompt overhead alone, and `repair` took **2.5×** longer (`17.3 s` vs `7.0 s`) and cost **1.6×** as much. On `qiskitHumanEval/37` (a Qiskit 2.6 `Sampler`/`DataBin` API-drift trap), all four setups failed 2/2 times. The Wilson intervals pool repeated samples of the same task as if they were independent.
 
-**Benchmark drift under Qiskit 2.6.3 (`canonical-qhe-hard.json`):** Only **117 of 151** reference solutions pass their own tests (34 fail due to `SamplerOptions` API changes, deprecated cloud `ibm/transpiler-function`, missing optional plotting libraries, or IBM account access).
+**Reference solutions under Qiskit 2.6.3.** 117 of 151 `qhe-hard` reference solutions pass their own tests here (`canonical-qhe-hard.json`; for the easier `qhe` suite it is 121 of 151). Of the 34 failures, 10 are timeouts, 7 are Windows `PermissionError` on `~/.qiskit`, 3 are missing optional plotting libraries, 4 are `SamplerOptions` type errors, 9 are assertion failures and 1 is a retired cloud function. At least 20 of the 34 are our environment or harness, so at most 14 can be version drift. Failing tasks are skipped.
 
-What the pilot did establish:
+What the pilot established:
 
-- **The benchmark has drifted.** It was written for Qiskit 2.4. Under the 2.6 we install, 30 of the 151 reference solutions fail their own tests: some need an IBM account, some use removed features, some have assertions that no longer hold. Those tasks are skipped, and the list is in `results/e03/canonical-*.json`. Anyone scoring a model on this benchmark without checking this will under-report.
-- **The easy tasks carry no signal.** A current model passes them with no tools. The full run should use the intermediate and difficult tasks, plus harder suites.
-- **The agent did not use the tools it was offered.** In the docs and skills setups every task took a single turn. On tasks this easy the model answers from memory. A fair test needs tasks where memory fails, such as version-specific questions.
-- **The docs setup could not be tested from the cloud session.** The server starts, but the cloud session's network rules block IBM's documentation site, so every search fails. This arm has to run on a local machine.
-- **Tools cost money even unused.** The skills setup cost about five times the bare setup per task, only from the extra instructions loaded into each request.
-- **The two repair failures look like variance.** In both, the agent returned a different type than the hidden test expects. Rerunning one of them passed. Multiple samples per task are needed.
+- **The easy tasks carry no signal.** A current model passes them with no tools.
+- **The agent did not use the tools it was offered** (see the banner). A fair test needs tasks where memory fails, such as version-specific questions.
+- **Tools cost money even unused**: 2.1× per solved task for skills.
+- **Variance is large.** In both early repair failures the agent returned a different type than the hidden test expects, and rerunning one of them passed. Multiple samples per task are needed.
 
-## Before the full run
+## What a real test needs
 
-1. Run from a machine that can reach IBM's documentation site.
-2. Use tasks where version knowledge matters: the API-drift set (arXiv:2607.04072) and a QuantumKatas sample.
-3. Three samples per task, and Gemini as a second agent.
-4. Budget: at pilot prices, 120 tasks in four setups with three samples is roughly 150 dollars of usage at list price, most of it in the repair and skills setups. On a subscription it counts against the usage limit instead, and the pilot alone was enough to hit that limit once.
+1. Tasks where version knowledge matters: the API-drift set (arXiv:2607.04072) and a QuantumKatas sample, with enough tasks to detect a 10-point difference.
+2. Three samples per task, the model name recorded, and Gemini as a second agent.
+3. The tests moved off the disk the agent can read.
+4. Budget: at pilot prices, 120 tasks in four setups with three samples is roughly 150 dollars of usage at list price, most of it in the repair and skills setups. On a subscription it counts against the usage limit instead, which this pilot hit.
 
 ## Run it
 

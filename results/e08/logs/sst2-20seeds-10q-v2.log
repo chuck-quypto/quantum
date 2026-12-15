@@ -1,0 +1,65 @@
+self-test mlp_matched                test=0.932 train=1.000
+self-test pqc_no_entangle_bounded    test=0.932 train=1.000
+self-test pqc_no_entangle_tanh_pi    test=0.506 train=1.000
+self-test pqc_entangled_bounded      test=0.533 train=1.000
+self-test logistic_regression          test=0.944
+self-test PASSED
+[n_tr=64] seed 2: logistic_regression=0.872 svm_tuned=0.868 mlp_matched=0.862 quantum_pqc=0.522 quantum_pqc_no_entangle=0.868 quantum_pqc_shuffled_control=0.489 ionq_style=0.747 ionq_style_no_entangle=0.579 ionq_style_shuffled_control=0.555
+[n_tr=64] seed 0: logistic_regression=0.837 svm_tuned=0.829 mlp_matched=0.846 quantum_pqc=0.507 quantum_pqc_no_entangle=0.865 quantum_pqc_shuffled_control=0.477 ionq_style=0.678 ionq_style_no_entangle=0.561 ionq_style_shuffled_control=0.357
+[n_tr=64] seed 1: logistic_regression=0.839 svm_tuned=0.864 mlp_matched=0.836 quantum_pqc=0.513 quantum_pqc_no_entangle=0.854 quantum_pqc_shuffled_control=0.540 ionq_style=0.692 ionq_style_no_entangle=0.572 ionq_style_shuffled_control=0.412
+[n_tr=64] seed 4: logistic_regression=0.870 svm_tuned=0.857 mlp_matched=0.845 quantum_pqc=0.600 quantum_pqc_no_entangle=0.869 quantum_pqc_shuffled_control=0.485 ionq_style=0.766 ionq_style_no_entangle=0.547 ionq_style_shuffled_control=0.513
+[n_tr=64] seed 3: logistic_regression=0.857 svm_tuned=0.844 mlp_matched=0.865 quantum_pqc=0.524 quantum_pqc_no_entangle=0.834 quantum_pqc_shuffled_control=0.501 ionq_style=0.704 ionq_style_no_entangle=0.585 ionq_style_shuffled_control=0.524
+[n_tr=64] seed 5: logistic_regression=0.852 svm_tuned=0.845 mlp_matched=0.836 quantum_pqc=0.486 quantum_pqc_no_entangle=0.849 quantum_pqc_shuffled_control=0.489 ionq_style=0.736 ionq_style_no_entangle=0.548 ionq_style_shuffled_control=0.519
+[n_tr=64] seed 6: logistic_regression=0.868 svm_tuned=0.866 mlp_matched=0.868 quantum_pqc=0.519 quantum_pqc_no_entangle=0.862 quantum_pqc_shuffled_control=0.513 ionq_style=0.740 ionq_style_no_entangle=0.564 ionq_style_shuffled_control=0.511
+[n_tr=64] seed 7: logistic_regression=0.862 svm_tuned=0.862 mlp_matched=0.864 quantum_pqc=0.558 quantum_pqc_no_entangle=0.841 quantum_pqc_shuffled_control=0.500 ionq_style=0.714 ionq_style_no_entangle=0.575 ionq_style_shuffled_control=0.509
+[n_tr=64] seed 8: logistic_regression=0.856 svm_tuned=0.856 mlp_matched=0.829 quantum_pqc=0.522 quantum_pqc_no_entangle=0.858 quantum_pqc_shuffled_control=0.510 ionq_style=0.739 ionq_style_no_entangle=0.569 ionq_style_shuffled_control=0.558
+[n_tr=64] seed 9: logistic_regression=0.846 svm_tuned=0.834 mlp_matched=0.827 quantum_pqc=0.554 quantum_pqc_no_entangle=0.844 quantum_pqc_shuffled_control=0.501 ionq_style=0.751 ionq_style_no_entangle=0.577 ionq_style_shuffled_control=0.578
+[n_tr=64] seed 11: logistic_regression=0.872 svm_tuned=0.877 mlp_matched=0.876 quantum_pqc=0.508 quantum_pqc_no_entangle=0.873 quantum_pqc_shuffled_control=0.486 ionq_style=0.753 ionq_style_no_entangle=0.521 ionq_style_shuffled_control=0.495
+[n_tr=64] seed 10: logistic_regression=0.847 svm_tuned=0.858 mlp_matched=0.861 quantum_pqc=0.521 quantum_pqc_no_entangle=0.852 quantum_pqc_shuffled_control=0.530 ionq_style=0.739 ionq_style_no_entangle=0.563 ionq_style_shuffled_control=0.482
+[n_tr=64] seed 13: logistic_regression=0.856 svm_tuned=0.834 mlp_matched=0.851 quantum_pqc=0.537 quantum_pqc_no_entangle=0.864 quantum_pqc_shuffled_control=0.489 ionq_style=0.736 ionq_style_no_entangle=0.584 ionq_style_shuffled_control=0.584
+[n_tr=64] seed 12: logistic_regression=0.845 svm_tuned=0.862 mlp_matched=0.862 quantum_pqc=0.546 quantum_pqc_no_entangle=0.857 quantum_pqc_shuffled_control=0.523 ionq_style=0.756 ionq_style_no_entangle=0.594 ionq_style_shuffled_control=0.568
+[n_tr=64] seed 14: logistic_regression=0.860 svm_tuned=0.875 mlp_matched=0.849 quantum_pqc=0.575 quantum_pqc_no_entangle=0.853 quantum_pqc_shuffled_control=0.511 ionq_style=0.757 ionq_style_no_entangle=0.586 ionq_style_shuffled_control=0.510
+[n_tr=64] seed 16: logistic_regression=0.869 svm_tuned=0.875 mlp_matched=0.880 quantum_pqc=0.522 quantum_pqc_no_entangle=0.870 quantum_pqc_shuffled_control=0.475 ionq_style=0.705 ionq_style_no_entangle=0.421 ionq_style_shuffled_control=0.533
+[n_tr=64] seed 17: logistic_regression=0.870 svm_tuned=0.820 mlp_matched=0.864 quantum_pqc=0.552 quantum_pqc_no_entangle=0.870 quantum_pqc_shuffled_control=0.491 ionq_style=0.737 ionq_style_no_entangle=0.579 ionq_style_shuffled_control=0.563
+[n_tr=64] seed 15: logistic_regression=0.789 svm_tuned=0.763 mlp_matched=0.775 quantum_pqc=0.475 quantum_pqc_no_entangle=0.778 quantum_pqc_shuffled_control=0.500 ionq_style=0.697 ionq_style_no_entangle=0.558 ionq_style_shuffled_control=0.490
+[n_tr=64] seed 18: logistic_regression=0.844 svm_tuned=0.837 mlp_matched=0.843 quantum_pqc=0.482 quantum_pqc_no_entangle=0.847 quantum_pqc_shuffled_control=0.507 ionq_style=0.799 ionq_style_no_entangle=0.575 ionq_style_shuffled_control=0.600
+[n_tr=64] seed 19: logistic_regression=0.828 svm_tuned=0.821 mlp_matched=0.834 quantum_pqc=0.514 quantum_pqc_no_entangle=0.833 quantum_pqc_shuffled_control=0.506 ionq_style=0.736 ionq_style_no_entangle=0.506 ionq_style_shuffled_control=0.522
+[n_tr= 64] logistic_regression            test=85.20% ± 0.92% train=100.0%
+[n_tr= 64] svm_tuned                      test=84.73% ± 1.25% train=99.9%
+[n_tr= 64] mlp_matched                    test=84.86% ± 1.08% train=99.9%
+[n_tr= 64] quantum_pqc                    test=52.67% ± 1.44% train=99.3%
+[n_tr= 64] quantum_pqc_no_entangle        test=85.20% ± 1.00% train=99.6%
+[n_tr= 64] quantum_pqc_shuffled_control   test=50.11% ± 0.80% train=99.7%
+[n_tr= 64] ionq_style                     test=73.41% ± 1.34% train=96.9%
+[n_tr= 64] ionq_style_no_entangle         test=55.81% ± 1.82% train=57.6%
+[n_tr= 64] ionq_style_shuffled_control    test=51.91% ± 2.69% train=82.0%
+[n_tr=512] seed 0: logistic_regression=0.878 svm_tuned=0.877 mlp_matched=0.889 quantum_pqc=0.614 quantum_pqc_no_entangle=0.882 quantum_pqc_shuffled_control=0.477 ionq_style=0.831 ionq_style_no_entangle=0.579 ionq_style_shuffled_control=0.492
+[n_tr=512] seed 2: logistic_regression=0.877 svm_tuned=0.904 mlp_matched=0.891 quantum_pqc=0.675 quantum_pqc_no_entangle=0.882 quantum_pqc_shuffled_control=0.518 ionq_style=0.815 ionq_style_no_entangle=0.571 ionq_style_shuffled_control=0.502
+[n_tr=512] seed 3: logistic_regression=0.893 svm_tuned=0.891 mlp_matched=0.876 quantum_pqc=0.712 quantum_pqc_no_entangle=0.885 quantum_pqc_shuffled_control=0.513 ionq_style=0.819 ionq_style_no_entangle=0.576 ionq_style_shuffled_control=0.548
+[n_tr=512] seed 1: logistic_regression=0.881 svm_tuned=0.886 mlp_matched=0.868 quantum_pqc=0.623 quantum_pqc_no_entangle=0.885 quantum_pqc_shuffled_control=0.498 ionq_style=0.834 ionq_style_no_entangle=0.579 ionq_style_shuffled_control=0.538
+[n_tr=512] seed 4: logistic_regression=0.880 svm_tuned=0.886 mlp_matched=0.872 quantum_pqc=0.708 quantum_pqc_no_entangle=0.873 quantum_pqc_shuffled_control=0.530 ionq_style=0.799 ionq_style_no_entangle=0.578 ionq_style_shuffled_control=0.541
+[n_tr=512] seed 5: logistic_regression=0.865 svm_tuned=0.889 mlp_matched=0.850 quantum_pqc=0.659 quantum_pqc_no_entangle=0.862 quantum_pqc_shuffled_control=0.505 ionq_style=0.841 ionq_style_no_entangle=0.576 ionq_style_shuffled_control=0.548
+[n_tr=512] seed 6: logistic_regression=0.878 svm_tuned=0.899 mlp_matched=0.861 quantum_pqc=0.610 quantum_pqc_no_entangle=0.883 quantum_pqc_shuffled_control=0.495 ionq_style=0.812 ionq_style_no_entangle=0.576 ionq_style_shuffled_control=0.552
+[n_tr=512] seed 7: logistic_regression=0.881 svm_tuned=0.893 mlp_matched=0.884 quantum_pqc=0.749 quantum_pqc_no_entangle=0.878 quantum_pqc_shuffled_control=0.515 ionq_style=0.843 ionq_style_no_entangle=0.578 ionq_style_shuffled_control=0.469
+[n_tr=512] seed 8: logistic_regression=0.877 svm_tuned=0.882 mlp_matched=0.862 quantum_pqc=0.653 quantum_pqc_no_entangle=0.876 quantum_pqc_shuffled_control=0.521 ionq_style=0.842 ionq_style_no_entangle=0.576 ionq_style_shuffled_control=0.552
+[n_tr=512] seed 9: logistic_regression=0.882 svm_tuned=0.889 mlp_matched=0.883 quantum_pqc=0.757 quantum_pqc_no_entangle=0.884 quantum_pqc_shuffled_control=0.501 ionq_style=0.795 ionq_style_no_entangle=0.584 ionq_style_shuffled_control=0.466
+[n_tr=512] seed 10: logistic_regression=0.889 svm_tuned=0.903 mlp_matched=0.892 quantum_pqc=0.560 quantum_pqc_no_entangle=0.888 quantum_pqc_shuffled_control=0.494 ionq_style=0.833 ionq_style_no_entangle=0.577 ionq_style_shuffled_control=0.511
+[n_tr=512] seed 11: logistic_regression=0.859 svm_tuned=0.882 mlp_matched=0.875 quantum_pqc=0.807 quantum_pqc_no_entangle=0.878 quantum_pqc_shuffled_control=0.532 ionq_style=0.822 ionq_style_no_entangle=0.585 ionq_style_shuffled_control=0.495
+[n_tr=512] seed 12: logistic_regression=0.874 svm_tuned=0.884 mlp_matched=0.878 quantum_pqc=0.716 quantum_pqc_no_entangle=0.873 quantum_pqc_shuffled_control=0.472 ionq_style=0.808 ionq_style_no_entangle=0.578 ionq_style_shuffled_control=0.611
+[n_tr=512] seed 13: logistic_regression=0.880 svm_tuned=0.866 mlp_matched=0.878 quantum_pqc=0.578 quantum_pqc_no_entangle=0.883 quantum_pqc_shuffled_control=0.505 ionq_style=0.823 ionq_style_no_entangle=0.579 ionq_style_shuffled_control=0.481
+[n_tr=512] seed 14: logistic_regression=0.891 svm_tuned=0.886 mlp_matched=0.900 quantum_pqc=0.624 quantum_pqc_no_entangle=0.888 quantum_pqc_shuffled_control=0.534 ionq_style=0.783 ionq_style_no_entangle=0.585 ionq_style_shuffled_control=0.556
+[n_tr=512] seed 15: logistic_regression=0.894 svm_tuned=0.903 mlp_matched=0.885 quantum_pqc=0.575 quantum_pqc_no_entangle=0.892 quantum_pqc_shuffled_control=0.521 ionq_style=0.823 ionq_style_no_entangle=0.585 ionq_style_shuffled_control=0.568
+[n_tr=512] seed 16: logistic_regression=0.884 svm_tuned=0.892 mlp_matched=0.882 quantum_pqc=0.658 quantum_pqc_no_entangle=0.869 quantum_pqc_shuffled_control=0.472 ionq_style=0.818 ionq_style_no_entangle=0.591 ionq_style_shuffled_control=0.553
+[n_tr=512] seed 17: logistic_regression=0.888 svm_tuned=0.894 mlp_matched=0.888 quantum_pqc=0.627 quantum_pqc_no_entangle=0.882 quantum_pqc_shuffled_control=0.502 ionq_style=0.810 ionq_style_no_entangle=0.572 ionq_style_shuffled_control=0.530
+[n_tr=512] seed 18: logistic_regression=0.873 svm_tuned=0.883 mlp_matched=0.869 quantum_pqc=0.671 quantum_pqc_no_entangle=0.868 quantum_pqc_shuffled_control=0.472 ionq_style=0.831 ionq_style_no_entangle=0.578 ionq_style_shuffled_control=0.482
+[n_tr=512] seed 19: logistic_regression=0.886 svm_tuned=0.877 mlp_matched=0.857 quantum_pqc=0.690 quantum_pqc_no_entangle=0.883 quantum_pqc_shuffled_control=0.500 ionq_style=0.802 ionq_style_no_entangle=0.578 ionq_style_shuffled_control=0.580
+[n_tr=512] logistic_regression            test=88.05% ± 0.41% train=98.8%
+[n_tr=512] svm_tuned                      test=88.84% ± 0.45% train=97.5%
+[n_tr=512] mlp_matched                    test=87.71% ± 0.61% train=99.7%
+[n_tr=512] quantum_pqc                    test=66.33% ± 3.05% train=97.1%
+[n_tr=512] quantum_pqc_no_entangle        test=87.98% ± 0.35% train=98.3%
+[n_tr=512] quantum_pqc_shuffled_control   test=50.39% ± 0.92% train=89.3%
+[n_tr=512] ionq_style                     test=81.92% ± 0.77% train=89.1%
+[n_tr=512] ionq_style_no_entangle         test=57.90% ± 0.22% train=57.3%
+[n_tr=512] ionq_style_shuffled_control    test=52.87% ± 1.86% train=68.1%
+wrote results/e08/sst2-20seeds-10q-v2.json in 4332.5s

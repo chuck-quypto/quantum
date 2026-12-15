@@ -1,0 +1,182 @@
+=== W6 prep start 2026-12-15T03:50:44Z HEAD 5f3ad43
+--- a. E11 agents
+agent 1: 198s $0.95 code=yes
+agent 2: 249s $1.12 code=yes
+agent 3: 68s $0.27 code=yes
+--- b. E11 rehearse 03:59:13
+{
+ "linear_mid": {
+  "valid": true,
+  "qubits": [
+   107,
+   106,
+   105,
+   117,
+   125,
+   124,
+   123,
+   136,
+   143,
+   142,
+   141,
+   140
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 12,
+  "two_qubit_gates": 11,
+  "depth": 21,
+  "duration_us": 0.58
+ },
+ "tree": {
+  "valid": true,
+  "qubits": [
+   142,
+   122,
+   144,
+   117,
+   136,
+   121,
+   145,
+   126,
+   141,
+   123,
+   143,
+   105
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 14,
+  "two_qubit_gates": 26,
+  "depth": 26,
+  "duration_us": 0.9
+ },
+ "tree_dd": {
+  "valid": true,
+  "qubits": [
+   142,
+   122,
+   144,
+   117,
+   136,
+   121,
+   145,
+   126,
+   141,
+   123,
+   143,
+   105
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 14,
+  "two_qubit_gates": 26,
+  "depth": 26,
+  "duration_us": 0.9
+ },
+ "agent_1": {
+  "valid": true,
+  "qubits": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   16,
+   22,
+   23,
+   24
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 12,
+  "two_qubit_gates": 11,
+  "depth": 23,
+  "duration_us": 0.53
+ },
+ "agent_2": {
+  "valid": true,
+  "qubits": [
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   16,
+   21,
+   22,
+   23,
+   24
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 13,
+  "two_qubit_gates": 13,
+  "depth": 23,
+  "duration_us": 0.55
+ },
+ "agent_3": {
+  "valid": true,
+  "qubits": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   16,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "ideal_fidelity": 1.0,
+  "ideal_fidelity_any_phase": 1.0,
+  "touched_qubits": 12,
+  "two_qubit_gates": 11,
+  "depth": 23,
+  "duration_us": 0.48
+ }
+}
+84 circuits per repeat; estimate 23.7 QPU s per repeat at 1024 shots (3 repeats: 71.1 s)
+[ideal Aer, 2s]
+| Arm | F pooled | 95% CI | F per repeat | Population | abs coherence | 2-setting bound |
+|---|---:|---|---|---:|---:|---:|
+| linear_mid | 0.998 | 0.992 to 1.004 | 0.998 | 1.000 | 0.498 | 1.000 |
+| tree | 1.000 | 0.994 to 1.006 | 1.000 | 1.000 | 0.500 | 1.000 |
+| tree_dd | 1.002 | 0.995 to 1.008 | 1.002 | 1.000 | 0.502 | 1.000 |
+| agent_1 | 1.004 | 0.998 to 1.010 | 1.004 | 1.000 | 0.504 | 1.000 |
+| agent_2 | 1.003 | 0.997 to 1.009 | 1.003 | 1.000 | 0.503 | 1.000 |
+| agent_3 | 0.999 | 0.994 to 1.006 | 0.999 | 1.000 | 0.499 | 1.000 |
+[noisy Aer, 127s]
+| Arm | F pooled | 95% CI | F per repeat | Population | abs coherence | 2-setting bound |
+|---|---:|---|---|---:|---:|---:|
+| linear_mid | 0.783 | 0.768 to 0.797 | 0.783 | 0.846 | 0.360 | 0.700 |
+| tree | 0.652 | 0.634 to 0.668 | 0.652 | 0.737 | 0.283 | 0.514 |
+| tree_dd | 0.641 | 0.624 to 0.658 | 0.641 | 0.742 | 0.270 | 0.512 |
+| agent_1 | 0.808 | 0.794 to 0.822 | 0.808 | 0.865 | 0.376 | 0.729 |
+| agent_2 | 0.845 | 0.832 to 0.858 | 0.845 | 0.896 | 0.397 | 0.787 |
+| agent_3 | 0.802 | 0.787 to 0.815 | 0.802 | 0.859 | 0.372 | 0.740 |
+wrote results/e11/redo/ibm_fez/rehearsal.json
+--- c. E9 rehearse 04:02:00
+transpiled 168 circuits in 4s
+estimate 45.8 QPU s for one job of 168 circuits x 1024 shots
+[ideal Aer]
+| n | exact var | ideal var (pooled) | 95% CI shot | 95% CI shot+pairs | debiased var | MAE vs exact | corr |
+|---:|---:|---:|---|---|---:|---:|---:|
+| 4 | 0.024273 | 0.024050 | 0.023046 to 0.025181 | 0.004479 to 0.049060 | 0.024007 | 0.0040 | 0.999 |
+| 6 | 0.003889 | 0.003897 | 0.003494 to 0.004357 | 0.000298 to 0.009915 | 0.003884 | 0.0019 | 0.999 |
+| 8 | 0.000097 | 0.000096 | 0.000076 to 0.000127 | 0.000028 to 0.000202 | 0.000093 | 0.0008 | 0.993 |
+[noisy Aer]
+| n | exact var | noisy var (pooled) | 95% CI shot | 95% CI shot+pairs | debiased var | MAE vs exact | corr |
+|---:|---:|---:|---|---|---:|---:|---:|
+| 4 | 0.024273 | 0.019714 | 0.018770 to 0.020720 | 0.003826 to 0.039703 | 0.019672 | 0.0109 | 0.999 |
+| 6 | 0.003889 | 0.002787 | 0.002485 to 0.003154 | 0.000238 to 0.007087 | 0.002774 | 0.0048 | 0.999 |
+| 8 | 0.000097 | 0.000072 | 0.000056 to 0.000098 | 0.000021 to 0.000161 | 0.000069 | 0.0014 | 0.986 |
+--- d. commit + push 04:02:41
