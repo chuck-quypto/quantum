@@ -369,22 +369,27 @@ def run_seed(job: dict) -> dict:
 
     fac = head_factories(in_dim, n_qubits, job["sqe_layers"])
     kw = dict(device=device, seed=seed, epochs=epochs, batch=batch, lrs=job["lrs"], wds=job["wds"])
+    names = job["heads"]
     for name in ("mlp_matched", "quantum_pqc", "quantum_pqc_no_entangle"):
-        preds[name], diag[name] = train_torch_head(fac[name], x_tr, y_tr, x_va, y_va, x_te, **kw)
-    preds["quantum_pqc_shuffled_control"], diag["quantum_pqc_shuffled_control"] = train_torch_head(
-        fac["quantum_pqc"], x_tr, y_tr_shuf, x_va, y_va, x_te, **kw)
+        if name in names:
+            preds[name], diag[name] = train_torch_head(fac[name], x_tr, y_tr, x_va, y_va, x_te, **kw)
+    if "quantum_pqc_shuffled_control" in names:
+        preds["quantum_pqc_shuffled_control"], diag["quantum_pqc_shuffled_control"] = train_torch_head(
+            fac["quantum_pqc"], x_tr, y_tr_shuf, x_va, y_va, x_te, **kw)
     for name in ("ionq_style", "ionq_style_no_entangle"):
-        preds[name], diag[name] = train_torch_head(fac[name], raw[0], y_tr, raw[1], y_va, raw[2], **kw)
-    preds["ionq_style_shuffled_control"], diag["ionq_style_shuffled_control"] = train_torch_head(
-        fac["ionq_style"], raw[0], y_tr_shuf, raw[1], y_va, raw[2], **kw)
+        if name in names:
+            preds[name], diag[name] = train_torch_head(fac[name], raw[0], y_tr, raw[1], y_va, raw[2], **kw)
+    if "ionq_style_shuffled_control" in names:
+        preds["ionq_style_shuffled_control"], diag["ionq_style_shuffled_control"] = train_torch_head(
+            fac["ionq_style"], raw[0], y_tr_shuf, raw[1], y_va, raw[2], **kw)
 
     out = {"seed": seed, "acc": {}, "acc_n77": {}, "diag": diag, "wrong": {}}
-    for m in MODEL_NAMES:
+    for m in [m for m in MODEL_NAMES if m in preds]:
         w = preds[m] != y_te
         out["acc"][m] = float(1.0 - w.mean())
         out["acc_n77"][m] = float(1.0 - w[slice77].mean())
         out["wrong"][m] = w
-    print(f"[n_tr={n_train}] seed {seed}: " + " ".join(f"{m}={out['acc'][m]:.3f}" for m in MODEL_NAMES), flush=True)
+    print(f"[n_tr={n_train}] seed {seed}: " + " ".join(f"{m}={v:.3f}" for m, v in out["acc"].items()), flush=True)
     return out
 
 
@@ -393,9 +398,10 @@ def summarise(per_seed: list[dict], n_train: int) -> dict:
     seeds would count the same 872 sentences 20 times; code review M5). Intervals use the t quantile."""
     n = len(per_seed)
     tq = float(sp_stats.t.ppf(0.975, n - 1)) if n > 1 else float("nan")
+    present = [m for m in MODEL_NAMES if m in per_seed[0]["acc"]]
     ref = np.array([r["acc"][REFERENCE] for r in per_seed])
     summary = {}
-    for m in MODEL_NAMES:
+    for m in present:
         arr = np.array([r["acc"][m] for r in per_seed])
         arr77 = np.array([r["acc_n77"][m] for r in per_seed])
         sd = float(arr.std(ddof=1)) if n > 1 else 0.0
@@ -420,7 +426,7 @@ def summarise(per_seed: list[dict], n_train: int) -> dict:
         summary[m] = entry
         print(f"[n_tr={n_train:3d}] {m:30s} test={entry['mean_acc']*100:.2f}% ± {(entry['ci95_half_t'] or 0)*100:.2f}% "
               f"train={entry['mean_train_acc']*100:.1f}%", flush=True)
-    summary["_diagnostics_per_seed"] = [{"seed": r["seed"], **{m: r["diag"][m] for m in MODEL_NAMES}} for r in per_seed]
+    summary["_diagnostics_per_seed"] = [{"seed": r["seed"], **{m: r["diag"][m] for m in present}} for r in per_seed]
     return summary
 
 
@@ -483,6 +489,8 @@ def main() -> None:
     ap.add_argument("--sqe-layers", type=int, default=8)
     ap.add_argument("--self-test", action="store_true", help="run only the synthetic positive control")
     ap.add_argument("--label", default="v2")
+    ap.add_argument("--heads", nargs="+", default=MODEL_NAMES[2:], help="torch heads to train (LR and SVM always run)")
+    ap.add_argument("--regimes", nargs="+", type=int, default=[64, 512], choices=[64, 512])
     args = ap.parse_args()
 
     t0 = time.perf_counter()
@@ -493,10 +501,12 @@ def main() -> None:
         raise SystemExit("positive control failed: not running the comparison")
     data = load_sst2_embeddings()
     seeds = list(range(args.seeds))
+    if REFERENCE not in args.heads:
+        raise SystemExit(f"--heads must include {REFERENCE}")
     job = dict(n_qubits=args.n_qubits, device=args.device, sqe_layers=args.sqe_layers, epochs=args.epochs,
-               lrs=(3e-3, 1e-2), wds=(1e-4,), workers=args.workers)
-    few_shot = run_regime(data, n_train=64, n_val=32, seeds=seeds, batch=16, **job)
-    higher_data = run_regime(data, n_train=512, n_val=128, seeds=seeds, batch=32, **job)
+               lrs=(3e-3, 1e-2), wds=(1e-4,), workers=args.workers, heads=args.heads)
+    few_shot = run_regime(data, n_train=64, n_val=32, seeds=seeds, batch=16, **job) if 64 in args.regimes else None
+    higher_data = run_regime(data, n_train=512, n_val=128, seeds=seeds, batch=32, **job) if 512 in args.regimes else None
 
     wall = round(time.perf_counter() - t0, 1)
     out = ROOT / "results" / "e08" / f"sst2-{args.seeds}seeds-{args.n_qubits}q-{args.label}.json"
