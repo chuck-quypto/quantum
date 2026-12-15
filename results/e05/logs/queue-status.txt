@@ -21,3 +21,4 @@
 2026-12-15T12:20:57Z queue finished
 2026-12-15T14:48:44Z start d7_corr: --distance 7 --base correlated --train-shots 30000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed --seeds 0 --control-seeds --save-models --label w5
 2026-12-15T16:08:52Z end d7_corr rc=0 after 80 min
+2026-12-15T16:08:55Z queue finished
