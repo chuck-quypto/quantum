@@ -1,0 +1,9 @@
+loaded d7.pth: {'checkpoint': 'd7.pth', 'checkpoint_sha256': 'b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13', 'upstream_commit': '9048933179a5a515453e54f2ca3a6f12e3206897', 'tensors_in_checkpoint': 126, 'learnable_loaded': 117, 'missing_total': 9, 'missing_nonbuffer': 0, 'unexpected_nonbuffer': 0, 'parameters': 31530497}
+sim p=0.003: matching 0.00139 corr 0.00072 ntu 0.00057
+sim p=0.005: matching 0.01030 corr 0.00583 ntu 0.00458
+loaded d7.pth: {'checkpoint': 'd7.pth', 'checkpoint_sha256': 'b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13', 'upstream_commit': '9048933179a5a515453e54f2ca3a6f12e3206897', 'tensors_in_checkpoint': 126, 'learnable_loaded': 117, 'missing_total': 9, 'missing_nonbuffer': 0, 'unexpected_nonbuffer': 0, 'parameters': 31530497}
+loaded d7.pth: {'checkpoint': 'd7.pth', 'checkpoint_sha256': 'b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13', 'upstream_commit': '9048933179a5a515453e54f2ca3a6f12e3206897', 'tensors_in_checkpoint': 126, 'learnable_loaded': 117, 'missing_total': 9, 'missing_nonbuffer': 0, 'unexpected_nonbuffer': 0, 'parameters': 31530497}
+willow-sim: matching 0.00032 corr 0.00016 legacy 0.34936 fixed 0.00170
+loaded d7.pth: {'checkpoint': 'd7.pth', 'checkpoint_sha256': 'b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13', 'upstream_commit': '9048933179a5a515453e54f2ca3a6f12e3206897', 'tensors_in_checkpoint': 126, 'learnable_loaded': 117, 'missing_total': 9, 'missing_nonbuffer': 0, 'unexpected_nonbuffer': 0, 'parameters': 31530497}
+willow-real zero-shot: matching 0.02750 corr 0.01320 ntu 0.05160
+wrote results/e06/ntu-positive-control.json

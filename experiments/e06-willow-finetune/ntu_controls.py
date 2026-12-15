@@ -71,7 +71,7 @@ def _ntu_wrong(model, det, obs, args) -> tuple[np.ndarray, float]:
 
 
 def stage_sim(args, A, FM, out: dict) -> None:
-    d, rounds = args.d, args.d
+    d, rounds = args.d, (args.sim_rounds or args.d)
     model, load = load_ntu_model(A, FM(d, rounds), args.ckpt, args.device)
     out["load_report"] = load
     res = {}
@@ -94,7 +94,8 @@ def stage_sim(args, A, FM, out: dict) -> None:
         not (v["ntu"]["errors"] > v["matching"]["errors"] and v["ntu"]["vs_matching"]["p_value"] < 0.05)
         for v in res.values()
     )
-    out["sim"] = {"results": res, "pass_rule": "NTU not significantly worse than plain matching (McNemar p<0.05) at every p", "passed": passed}
+    key = "sim" if rounds == d else f"sim_rounds{rounds}"
+    out[key] = {"results": res, "pass_rule": "NTU not significantly worse than plain matching (McNemar p<0.05) at every p", "passed": passed}
 
 
 def stage_willow_sim(args, A, FM, out: dict) -> None:
@@ -167,6 +168,7 @@ def main() -> None:
     ap.add_argument("--d", type=int, default=7)
     ap.add_argument("--rounds", type=int, default=10)
     ap.add_argument("--sim-p", type=float, nargs="+", default=[0.003, 0.005])
+    ap.add_argument("--sim-rounds", type=int, default=None, help="rounds for the sim stage (default d)")
     ap.add_argument("--sim-shots", type=int, default=200_000)
     ap.add_argument("--willow-sim-shots", type=int, default=50_000)
     ap.add_argument("--seed", type=int, default=2026)
