@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/chuck/quantum/experiments/e05-honest-small-decoder/triage.py", line 304, in <module>
+    main()
+  File "/home/chuck/quantum/experiments/e05-honest-small-decoder/triage.py", line 200, in main
+    split = load_willow_folder(args.willow)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chuck/quantum/experiments/e06-willow-finetune/willow_data.py", line 41, in load_willow_folder
+    stim_path = _find_first(folder, ("circuit_noisy_si1000.stim", "circuit_noisy.stim", "*noisy*.stim", "*.stim"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chuck/quantum/experiments/e06-willow-finetune/willow_data.py", line 29, in _find_first
+    raise FileNotFoundError(f"None of {patterns} found in {folder}")
+FileNotFoundError: None of ('circuit_noisy_si1000.stim', 'circuit_noisy.stim', '*noisy*.stim', '*.stim') found in .
