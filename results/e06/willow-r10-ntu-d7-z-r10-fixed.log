@@ -1,0 +1,20 @@
+loaded d7.pth: {'checkpoint': 'd7.pth', 'checkpoint_sha256': 'b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13', 'upstream_commit': '9048933179a5a515453e54f2ca3a6f12e3206897', 'tensors_in_checkpoint': 126, 'learnable_loaded': 117, 'missing_total': 9, 'missing_nonbuffer': 0, 'unexpected_nonbuffer': 0, 'parameters': 31530497}
+extra training data /content/e06/willow/d7_at_q6_7/Z/r13: rounds=13 shots=50000
+zero_shot err=0.05160 matching=0.02750 corr=0.01320
+  ep 1/3 val_err=0.02120 (best=0.02120, 732s)
+  ep 2/3 val_err=0.01800 (best=0.01800, 1458s)
+  ep 3/3 val_err=0.01760 (best=0.01760, 2188s)
+finetuned         seed=0 err=0.01530 (2189.0s)
+  ep 1/3 val_err=0.40320 (best=0.04840, 725s)
+  ep 2/3 val_err=0.40320 (best=0.04840, 1450s)
+  ep 3/3 val_err=0.40320 (best=0.04840, 2181s)
+shuffled_control  seed=0 err=0.05160 (2181.4s)
+  ep 1/3 val_err=0.02980 (best=0.02980, 733s)
+  ep 2/3 val_err=0.01980 (best=0.01980, 1459s)
+  ep 3/3 val_err=0.01840 (best=0.01840, 2185s)
+finetuned         seed=1 err=0.01550 (2185.6s)
+  ep 1/3 val_err=0.02180 (best=0.02180, 725s)
+  ep 2/3 val_err=0.02020 (best=0.02020, 1459s)
+  ep 3/3 val_err=0.01880 (best=0.01880, 2193s)
+finetuned         seed=2 err=0.01530 (2193.3s)
+wrote /content/persist/willow-r10-ntu-d7-z-r10-fixed.json in 9003.9s
