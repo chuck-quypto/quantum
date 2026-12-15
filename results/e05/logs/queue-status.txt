@@ -10,3 +10,4 @@
 2026-12-15T06:43:52Z d7 batch 4096; estimate for 30M = 100 x the bench train_seconds (see queue-d7_bench*.log)
 2026-12-15T06:43:52Z start d7_30m: --distance 7 --train-shots 30000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed --seeds 0 --control-seeds 0 --save-models --label w5
 2026-12-15T09:12:47Z end d7_30m rc=0 after 148 min
+2026-12-15T09:12:50Z queue finished
