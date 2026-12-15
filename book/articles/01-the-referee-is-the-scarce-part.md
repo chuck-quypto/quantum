@@ -1,6 +1,6 @@
 # The referee is the scarce part
 
-*Article 1 of the series. Verified 9 December 2026: all arXiv identifiers and primary claims checked against the source papers. Every number is as its source reports it unless marked "ours".*
+*Article 1 of the series. Checked 9 December 2026: arXiv identifiers and primary claims compared with the source papers, except the popcount lower bound below, whose citation is still to be confirmed. Every number is as its source reports it unless marked "ours".*
 
 In about six weeks this autumn, three groups reported results in quantum computing that were produced by AI models.
 
@@ -68,6 +68,6 @@ That gap is small enough for one person with a laptop, two AI subscriptions and 
 - No agent sends a job to real hardware without passing a budget check.
 - Tests written by a model are never the only check on code written by a model.
 
-The first referee is deliberately small: a checker for reversible arithmetic that tests every input and counts Toffoli gates and qubits. Our first run with it gave Claude Code a textbook-style circuit for counting the ones in a bit string and asked for something cheaper. In four rounds the score went from 7,240 to 1,467, every candidate verified on every input we could enumerate, for 6.59 dollars of model usage (ours, one run). The model did not discover anything: it replaced a naive construction with the standard good one, and landed within one gate of a known lower bound. It also found the gap in our scoring at once, saving three qubits by spending thousands of gates that our score treats as free. Anyone can rerun the claim on a laptop in seconds.
+The first referee is deliberately small: a checker for reversible arithmetic that tests every input and counts Toffoli gates and qubits. Our first run with it gave Claude Code a textbook-style circuit for counting the ones in a bit string and asked for something cheaper. In four rounds the score went from 7,240 to 1,467, every candidate verified on every input we could enumerate, for 6.59 dollars of model usage (ours, one run). The model did not discover anything: it replaced a naive construction with the standard good one, and landed within one gate of what we recall as a known lower bound (citation still to be confirmed). It also found the gap in our scoring at once, saving three qubits by spending thousands of gates that our score treats as free. Anyone can rerun the claim on a laptop in seconds.
 
 The rest of this series builds on that. The next article describes the workbench. After that come the fine print on resource claims, decoders, quantum machine learning with the controls left in, benchmarks, and what ten free minutes on a real quantum computer can teach.

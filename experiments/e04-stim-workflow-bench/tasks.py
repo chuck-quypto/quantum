@@ -66,6 +66,10 @@ class Task:
     reference: str  # complete solution.py
     check: str  # name of a checker in checkers.py
     params: dict = field(default_factory=dict)
+    wrong: str = ""  # a plausible wrong solution.py the checker must reject (version 2)
+    timeout: float = 300.0  # seconds the grader allows solve() to run
+    consts: dict = field(default_factory=dict)  # string constants the grader defines at the top of the solution
+    module: str = "tasks"  # module that defines this task, so the grading subprocess can rebuild it
 
     def full_prompt(self) -> str:
         return PREAMBLE + "\n\n" + textwrap.dedent(self.prompt).strip()
@@ -353,7 +357,7 @@ def build() -> list[Task]:
         check="band", params={"abs": 0.0012}))
     T.append(Task(
         id="scale-3", family="scaling", level=3,
-        prompt=f"""
+        prompt="""
         For distances 3, 5 and 7, let c_d = stim.Circuit.generated("repetition_code:memory", distance=d,
         rounds=10, before_round_data_depolarization=0.06, before_measure_flip_probability=0.03).
         Decode each with pymatching using at least 400000 shots. The logical error rate per shot falls roughly

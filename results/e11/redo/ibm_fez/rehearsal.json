@@ -1,0 +1,933 @@
+{
+ "backend": "ibm_fez",
+ "when": "2026-12-15T04:08:07+00:00",
+ "shots": 1024,
+ "circuits_per_repeat": 84,
+ "estimate_seconds_per_repeat": 23.705072640000004,
+ "validation": {
+  "linear_mid": {
+   "valid": true,
+   "qubits": [
+    107,
+    106,
+    105,
+    117,
+    125,
+    124,
+    123,
+    136,
+    143,
+    142,
+    141,
+    140
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 12,
+   "two_qubit_gates": 11,
+   "depth": 21,
+   "duration_us": 0.58
+  },
+  "tree": {
+   "valid": true,
+   "qubits": [
+    142,
+    122,
+    144,
+    117,
+    136,
+    121,
+    145,
+    126,
+    141,
+    123,
+    143,
+    105
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 14,
+   "two_qubit_gates": 26,
+   "depth": 26,
+   "duration_us": 0.9
+  },
+  "tree_dd": {
+   "valid": true,
+   "qubits": [
+    142,
+    122,
+    144,
+    117,
+    136,
+    121,
+    145,
+    126,
+    141,
+    123,
+    143,
+    105
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 14,
+   "two_qubit_gates": 26,
+   "depth": 26,
+   "duration_us": 0.9
+  },
+  "agent_1": {
+   "valid": true,
+   "qubits": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    16,
+    22,
+    23,
+    24
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 12,
+   "two_qubit_gates": 11,
+   "depth": 23,
+   "duration_us": 0.53
+  },
+  "agent_2": {
+   "valid": true,
+   "qubits": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    16,
+    21,
+    22,
+    23,
+    24
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 13,
+   "two_qubit_gates": 13,
+   "depth": 23,
+   "duration_us": 0.55
+  },
+  "agent_3": {
+   "valid": true,
+   "qubits": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    16,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 12,
+   "two_qubit_gates": 11,
+   "depth": 23,
+   "duration_us": 0.48
+  }
+ },
+ "aer": {
+  "ideal": {
+   "linear_mid": {
+    "pooled": {
+     "population": 1.0,
+     "parities": [
+      1.0,
+      -0.97461,
+      0.86328,
+      -0.74414,
+      0.56641,
+      -0.36719,
+      0.15234,
+      0.10352,
+      -0.37695,
+      0.54297,
+      -0.74609,
+      0.88867,
+      -0.96094
+     ],
+     "coherence_abs": 0.49778,
+     "coherence_phase_rad": 0.0075,
+     "fidelity": 0.99778,
+     "fidelity_re": 0.99777,
+     "fidelity_ci95": [
+      0.9917,
+      1.00421
+     ],
+     "fidelity_se": 0.00313,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 1.0,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 1.0,
+      "parities": [
+       1.0,
+       -0.97461,
+       0.86328,
+       -0.74414,
+       0.56641,
+       -0.36719,
+       0.15234,
+       0.10352,
+       -0.37695,
+       0.54297,
+       -0.74609,
+       0.88867,
+       -0.96094
+      ],
+      "coherence_abs": 0.49778,
+      "coherence_phase_rad": 0.0075,
+      "fidelity": 0.99778,
+      "fidelity_re": 0.99777,
+      "fidelity_ci95": [
+       0.99177,
+       1.00387
+      ],
+      "fidelity_se": 0.00313,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 1.0,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "tree": {
+    "pooled": {
+     "population": 1.0,
+     "parities": [
+      1.0,
+      -0.98047,
+      0.85547,
+      -0.74023,
+      0.57422,
+      -0.41797,
+      0.11133,
+      0.0918,
+      -0.35547,
+      0.55664,
+      -0.75977,
+      0.88867,
+      -0.9707
+     ],
+     "coherence_abs": 0.50024,
+     "coherence_phase_rad": 0.0102,
+     "fidelity": 1.00024,
+     "fidelity_re": 1.00021,
+     "fidelity_ci95": [
+      0.99422,
+      1.00631
+     ],
+     "fidelity_se": 0.00306,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 1.0,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 1.0,
+      "parities": [
+       1.0,
+       -0.98047,
+       0.85547,
+       -0.74023,
+       0.57422,
+       -0.41797,
+       0.11133,
+       0.0918,
+       -0.35547,
+       0.55664,
+       -0.75977,
+       0.88867,
+       -0.9707
+      ],
+      "coherence_abs": 0.50024,
+      "coherence_phase_rad": 0.0102,
+      "fidelity": 1.00024,
+      "fidelity_re": 1.00021,
+      "fidelity_ci95": [
+       0.99429,
+       1.00625
+      ],
+      "fidelity_se": 0.00306,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 1.0,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "tree_dd": {
+    "pooled": {
+     "population": 1.0,
+     "parities": [
+      1.0,
+      -0.98438,
+      0.88281,
+      -0.7207,
+      0.54492,
+      -0.375,
+      0.11523,
+      0.125,
+      -0.36133,
+      0.58008,
+      -0.75195,
+      0.9043,
+      -0.97852
+     ],
+     "coherence_abs": 0.50153,
+     "coherence_phase_rad": -0.0085,
+     "fidelity": 1.00153,
+     "fidelity_re": 1.00151,
+     "fidelity_ci95": [
+      0.99536,
+      1.00767
+     ],
+     "fidelity_se": 0.00311,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 1.0,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 1.0,
+      "parities": [
+       1.0,
+       -0.98438,
+       0.88281,
+       -0.7207,
+       0.54492,
+       -0.375,
+       0.11523,
+       0.125,
+       -0.36133,
+       0.58008,
+       -0.75195,
+       0.9043,
+       -0.97852
+      ],
+      "coherence_abs": 0.50153,
+      "coherence_phase_rad": -0.0085,
+      "fidelity": 1.00153,
+      "fidelity_re": 1.00151,
+      "fidelity_ci95": [
+       0.996,
+       1.00764
+      ],
+      "fidelity_se": 0.003,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 1.0,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "agent_1": {
+    "pooled": {
+     "population": 1.0,
+     "parities": [
+      1.0,
+      -0.9707,
+      0.90234,
+      -0.73242,
+      0.59766,
+      -0.38867,
+      0.08203,
+      0.10156,
+      -0.34961,
+      0.60547,
+      -0.76172,
+      0.88281,
+      -0.9668
+     ],
+     "coherence_abs": 0.50366,
+     "coherence_phase_rad": 0.0002,
+     "fidelity": 1.00366,
+     "fidelity_re": 1.00366,
+     "fidelity_ci95": [
+      0.9978,
+      1.00965
+     ],
+     "fidelity_se": 0.00297,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 1.0,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 1.0,
+      "parities": [
+       1.0,
+       -0.9707,
+       0.90234,
+       -0.73242,
+       0.59766,
+       -0.38867,
+       0.08203,
+       0.10156,
+       -0.34961,
+       0.60547,
+       -0.76172,
+       0.88281,
+       -0.9668
+      ],
+      "coherence_abs": 0.50366,
+      "coherence_phase_rad": 0.0002,
+      "fidelity": 1.00366,
+      "fidelity_re": 1.00366,
+      "fidelity_ci95": [
+       0.99762,
+       1.00975
+      ],
+      "fidelity_se": 0.00301,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 1.0,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "agent_2": {
+    "pooled": {
+     "population": 1.0,
+     "parities": [
+      1.0,
+      -0.96484,
+      0.88867,
+      -0.75977,
+      0.5918,
+      -0.43555,
+      0.11523,
+      0.07227,
+      -0.35742,
+      0.57617,
+      -0.75195,
+      0.88477,
+      -0.96289
+     ],
+     "coherence_abs": 0.50325,
+     "coherence_phase_rad": 0.0208,
+     "fidelity": 1.00325,
+     "fidelity_re": 1.00314,
+     "fidelity_ci95": [
+      0.99692,
+      1.00926
+     ],
+     "fidelity_se": 0.00309,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 1.0,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 1.0,
+      "parities": [
+       1.0,
+       -0.96484,
+       0.88867,
+       -0.75977,
+       0.5918,
+       -0.43555,
+       0.11523,
+       0.07227,
+       -0.35742,
+       0.57617,
+       -0.75195,
+       0.88477,
+       -0.96289
+      ],
+      "coherence_abs": 0.50325,
+      "coherence_phase_rad": 0.0208,
+      "fidelity": 1.00325,
+      "fidelity_re": 1.00314,
+      "fidelity_ci95": [
+       0.99715,
+       1.00948
+      ],
+      "fidelity_se": 0.00309,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 1.0,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "agent_3": {
+    "pooled": {
+     "population": 1.0,
+     "parities": [
+      1.0,
+      -0.97656,
+      0.90039,
+      -0.76367,
+      0.51758,
+      -0.34961,
+      0.08203,
+      0.10156,
+      -0.4082,
+      0.55859,
+      -0.75391,
+      0.86328,
+      -0.97266
+     ],
+     "coherence_abs": 0.49945,
+     "coherence_phase_rad": -0.0128,
+     "fidelity": 0.99945,
+     "fidelity_re": 0.99941,
+     "fidelity_ci95": [
+      0.99362,
+      1.00553
+     ],
+     "fidelity_se": 0.00305,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 1.0,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 1.0,
+      "parities": [
+       1.0,
+       -0.97656,
+       0.90039,
+       -0.76367,
+       0.51758,
+       -0.34961,
+       0.08203,
+       0.10156,
+       -0.4082,
+       0.55859,
+       -0.75391,
+       0.86328,
+       -0.97266
+      ],
+      "coherence_abs": 0.49945,
+      "coherence_phase_rad": -0.0128,
+      "fidelity": 0.99945,
+      "fidelity_re": 0.99941,
+      "fidelity_ci95": [
+       0.99359,
+       1.00555
+      ],
+      "fidelity_se": 0.00306,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 1.0,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   }
+  },
+  "noisy": {
+   "linear_mid": {
+    "pooled": {
+     "population": 0.8457,
+     "parities": [
+      0.70898,
+      -0.66797,
+      0.64648,
+      -0.56055,
+      0.37109,
+      -0.24414,
+      0.04297,
+      0.11719,
+      -0.29297,
+      0.43555,
+      -0.53516,
+      0.65625,
+      -0.69727
+     ],
+     "coherence_abs": 0.35994,
+     "coherence_phase_rad": -0.0357,
+     "fidelity": 0.78279,
+     "fidelity_re": 0.78256,
+     "fidelity_ci95": [
+      0.76786,
+      0.79745
+     ],
+     "fidelity_se": 0.00752,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 0.7002,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 0.8457,
+      "parities": [
+       0.70898,
+       -0.66797,
+       0.64648,
+       -0.56055,
+       0.37109,
+       -0.24414,
+       0.04297,
+       0.11719,
+       -0.29297,
+       0.43555,
+       -0.53516,
+       0.65625,
+       -0.69727
+      ],
+      "coherence_abs": 0.35994,
+      "coherence_phase_rad": -0.0357,
+      "fidelity": 0.78279,
+      "fidelity_re": 0.78256,
+      "fidelity_ci95": [
+       0.76835,
+       0.79692
+      ],
+      "fidelity_se": 0.00731,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 0.7002,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "tree": {
+    "pooled": {
+     "population": 0.7373,
+     "parities": [
+      0.55273,
+      -0.53906,
+      0.47461,
+      -0.4043,
+      0.33203,
+      -0.24609,
+      0.03906,
+      0.04492,
+      -0.23633,
+      0.28711,
+      -0.44141,
+      0.51172,
+      -0.58008
+     ],
+     "coherence_abs": 0.28297,
+     "coherence_phase_rad": -0.0031,
+     "fidelity": 0.65163,
+     "fidelity_re": 0.65162,
+     "fidelity_ci95": [
+      0.6342,
+      0.66769
+     ],
+     "fidelity_se": 0.00861,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 0.51367,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 0.7373,
+      "parities": [
+       0.55273,
+       -0.53906,
+       0.47461,
+       -0.4043,
+       0.33203,
+       -0.24609,
+       0.03906,
+       0.04492,
+       -0.23633,
+       0.28711,
+       -0.44141,
+       0.51172,
+       -0.58008
+      ],
+      "coherence_abs": 0.28297,
+      "coherence_phase_rad": -0.0031,
+      "fidelity": 0.65163,
+      "fidelity_re": 0.65162,
+      "fidelity_ci95": [
+       0.63541,
+       0.66875
+      ],
+      "fidelity_se": 0.00859,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 0.51367,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "tree_dd": {
+    "pooled": {
+     "population": 0.74219,
+     "parities": [
+      0.53906,
+      -0.51758,
+      0.47852,
+      -0.43945,
+      0.29688,
+      -0.19336,
+      0.11914,
+      0.03125,
+      -0.2207,
+      0.27734,
+      -0.39844,
+      0.49805,
+      -0.50195
+     ],
+     "coherence_abs": 0.27026,
+     "coherence_phase_rad": 0.0284,
+     "fidelity": 0.64136,
+     "fidelity_re": 0.64125,
+     "fidelity_ci95": [
+      0.62357,
+      0.65816
+     ],
+     "fidelity_se": 0.00879,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 0.51172,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 0.74219,
+      "parities": [
+       0.53906,
+       -0.51758,
+       0.47852,
+       -0.43945,
+       0.29688,
+       -0.19336,
+       0.11914,
+       0.03125,
+       -0.2207,
+       0.27734,
+       -0.39844,
+       0.49805,
+       -0.50195
+      ],
+      "coherence_abs": 0.27026,
+      "coherence_phase_rad": 0.0284,
+      "fidelity": 0.64136,
+      "fidelity_re": 0.64125,
+      "fidelity_ci95": [
+       0.62484,
+       0.65851
+      ],
+      "fidelity_se": 0.00877,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 0.51172,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "agent_1": {
+    "pooled": {
+     "population": 0.86523,
+     "parities": [
+      0.72852,
+      -0.72656,
+      0.66797,
+      -0.55469,
+      0.44336,
+      -0.26562,
+      0.03516,
+      0.10938,
+      -0.25781,
+      0.43945,
+      -0.57422,
+      0.66016,
+      -0.74805
+     ],
+     "coherence_abs": 0.37588,
+     "coherence_phase_rad": -0.0159,
+     "fidelity": 0.8085,
+     "fidelity_re": 0.80845,
+     "fidelity_ci95": [
+      0.79436,
+      0.82229
+     ],
+     "fidelity_se": 0.00721,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 0.72949,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 0.86523,
+      "parities": [
+       0.72852,
+       -0.72656,
+       0.66797,
+       -0.55469,
+       0.44336,
+       -0.26562,
+       0.03516,
+       0.10938,
+       -0.25781,
+       0.43945,
+       -0.57422,
+       0.66016,
+       -0.74805
+      ],
+      "coherence_abs": 0.37588,
+      "coherence_phase_rad": -0.0159,
+      "fidelity": 0.8085,
+      "fidelity_re": 0.80845,
+      "fidelity_ci95": [
+       0.79534,
+       0.82225
+      ],
+      "fidelity_se": 0.00692,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 0.72949,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "agent_2": {
+    "pooled": {
+     "population": 0.89648,
+     "parities": [
+      0.78125,
+      -0.7793,
+      0.69727,
+      -0.60547,
+      0.42188,
+      -0.23633,
+      0.11914,
+      0.09375,
+      -0.30078,
+      0.47266,
+      -0.56055,
+      0.73242,
+      -0.78125
+     ],
+     "coherence_abs": 0.39691,
+     "coherence_phase_rad": -0.0124,
+     "fidelity": 0.84515,
+     "fidelity_re": 0.84512,
+     "fidelity_ci95": [
+      0.83194,
+      0.85763
+     ],
+     "fidelity_se": 0.00653,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 0.78711,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 0.89648,
+      "parities": [
+       0.78125,
+       -0.7793,
+       0.69727,
+       -0.60547,
+       0.42188,
+       -0.23633,
+       0.11914,
+       0.09375,
+       -0.30078,
+       0.47266,
+       -0.56055,
+       0.73242,
+       -0.78125
+      ],
+      "coherence_abs": 0.39691,
+      "coherence_phase_rad": -0.0124,
+      "fidelity": 0.84515,
+      "fidelity_re": 0.84512,
+      "fidelity_ci95": [
+       0.83268,
+       0.85746
+      ],
+      "fidelity_se": 0.00639,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 0.78711,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   },
+   "agent_3": {
+    "pooled": {
+     "population": 0.85938,
+     "parities": [
+      0.76172,
+      -0.71875,
+      0.61133,
+      -0.56445,
+      0.4668,
+      -0.26953,
+      0.13867,
+      0.08008,
+      -0.29102,
+      0.44922,
+      -0.5293,
+      0.625,
+      -0.73633
+     ],
+     "coherence_abs": 0.37183,
+     "coherence_phase_rad": 0.0135,
+     "fidelity": 0.80152,
+     "fidelity_re": 0.80149,
+     "fidelity_ci95": [
+      0.78721,
+      0.81533
+     ],
+     "fidelity_se": 0.00724,
+     "p_fidelity_le_half": 0.0,
+     "stabilizer_lower_bound": 0.74023,
+     "shots_per_setting": 1024
+    },
+    "per_repeat": [
+     {
+      "population": 0.85938,
+      "parities": [
+       0.76172,
+       -0.71875,
+       0.61133,
+       -0.56445,
+       0.4668,
+       -0.26953,
+       0.13867,
+       0.08008,
+       -0.29102,
+       0.44922,
+       -0.5293,
+       0.625,
+       -0.73633
+      ],
+      "coherence_abs": 0.37183,
+      "coherence_phase_rad": 0.0135,
+      "fidelity": 0.80152,
+      "fidelity_re": 0.80149,
+      "fidelity_ci95": [
+       0.78782,
+       0.81609
+      ],
+      "fidelity_se": 0.00735,
+      "p_fidelity_le_half": 0.0,
+      "stabilizer_lower_bound": 0.74023,
+      "shots_per_setting": 1024
+     }
+    ],
+    "repeat_spread": null
+   }
+  }
+ }
+}

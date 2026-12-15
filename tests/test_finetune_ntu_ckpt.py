@@ -5,8 +5,10 @@ import importlib.util
 from pathlib import Path
 
 import numpy as np
-import torch
-from torch import nn
+import pytest
+
+torch = pytest.importorskip("torch")  # needs the `ml` extra; skipped on a core install
+nn = torch.nn
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "experiments" / "e06-willow-finetune" / "finetune_ntu.py"
