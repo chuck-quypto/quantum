@@ -81,6 +81,8 @@ These are compute shares from one machine, not a latency budget for real-time de
 
 - One training seed for the learned arm, one noise model, one error rate, simulated data. The learned model was trained on 10M shots; the 100M checkpoint from the GPU thread will be scored when it lands.
 - The learned network was trained to predict plain matching's errors, not Tesseract's disagreements. Training it directly on "base differs from Tesseract" is the obvious next step and may do better.
+- The matching-weight *gap* (the weight difference to the best solution with the opposite logical outcome) was in the plan but was not built. PyMatching does not give it directly, and making it needs the observable turned into a boundary split. The plain solution weights tested here are a weaker stand-in.
+- The learned model's initial weights are not seeded (as in `train.py`), so a rerun gives a slightly different model.
 - The 2,000,000 test shots are the same ones every E5 decoder is scored on, so all numbers are paired.
 
 ## Distance 7 (simulated)
