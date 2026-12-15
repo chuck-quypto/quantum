@@ -1,7 +1,7 @@
 """E9: Watching a quantum kernel collapse, on a simulator and on a real IBM QPU.
 
 Part A (simulator, 0 QPU s): ZZFeatureMap fidelity kernel variance and SVM accuracy across
-n = 2..16 qubits on binary digits (0 vs 1, PCA-projected), compared with a no-entanglement
+n = 2..14 qubits on binary digits (0 vs 1, PCA-projected), compared with a no-entanglement
 product-state kernel ablation and a tuned classical RBF SVM.
 
 Part B (real IBM Heron QPU via BudgetGuard): 8x8 off-diagonal kernel matrices at n = 4 and

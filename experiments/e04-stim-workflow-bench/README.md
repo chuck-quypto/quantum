@@ -2,6 +2,8 @@
 
 Existing benchmarks test whether a model can write a quantum circuit. None tests the daily loop of error-correction work: build a memory experiment, derive its error model, decode it, and report a number that is right. This benchmark does, with every answer checked numerically.
 
+Status: **Version 1 complete, and too easy** (see First score). Version 2 is in progress.
+
 ## What is here
 
 29 tasks in eight families. Each has a prompt, a reference solution and a checker. A solution is a Python file with a `solve()` function, run in a separate process.
@@ -17,11 +19,11 @@ Existing benchmarks test whether a model can write a quantum circuit. None tests
 | sinter | 1 | Collect a small table of error rates | Every point within tolerance |
 | dem | 3 | Work with an error model directly | Exact |
 
-`run.py --self-test` confirms that every reference solution passes and that an empty solution is rejected: 29 of 29.
+`run.py --self-test` confirms that every reference solution passes and that an empty solution is rejected: 29 of 29. It does not yet test that a wrong but plausible answer is rejected.
 
 ## First score (4 December 2026)
 
-Claude Code, default model, no tools, one reply per task: **29 of 29** (95% interval 88% to 100%), for $0.91 in total.
+Claude Code, default model (the exact model name was not recorded), no tools, one reply per task: **29 of 29** (95% interval 88% to 100%), for $1.43 in total across the 29 ledger entries (an earlier version of this README said $0.91).
 
 That is a finding about the benchmark more than about the model: **version 1 is too easy.** A benchmark that a current model clears without running any code cannot separate models or setups. It is still useful as a regression check for the workbench and as a floor for weaker models.
 
