@@ -1,6 +1,6 @@
 # E5b. Decoder triage: which shots need the slow decoder?
 
-Status: **distance 5, distance 7 (free signals) and Willow done (15 December 2026); learned arm at distance 7 running.** Plan: `docs/reviews/2026-12-15-direction.md`, workstream W4.
+Status: **complete for 15 December 2026** (distance 5, distance 7, Willow d5/d7). Plan: `docs/reviews/2026-12-15-direction.md`, workstream W4.
 
 ## Question
 
@@ -114,7 +114,19 @@ Triage, free signals (`triage-d7-r7-p0.003-z-2000000.json`), errors out of 2,000
 | 5% | 3,547 | 3,203 | 2,958 (70%) | 2,688 |
 | 20% | 3,384 | 2,927 | 2,822 (85%) | 2,688 |
 
-Base: correlated matching. Percentages are the share of the 902-error gap to Tesseract that is closed. Disagreement again beats random by a wide margin at every fraction (1%: 198 against 706 discordant shots, *p* ≈ 10⁻⁶⁷). Tesseract differs from correlated matching on only 0.096% of shots, so the oracle needs just 0.1%. The free signal falls well short of that: it closes 57% of the gap at 1%, against 62% at distance 5. Tesseract costs 25 ms per shot per worker at distance 7, against 4.2 ms at distance 5, so the saving from triage grows with distance. The learned arm at distance 7 is running.
+Base: correlated matching. Percentages are the share of the 902-error gap to Tesseract that is closed. Disagreement again beats random by a wide margin at every fraction (1%: 198 against 706 discordant shots, *p* ≈ 10⁻⁶⁷). Tesseract differs from correlated matching on only 0.096% of shots, so the oracle needs just 0.1%. The free signal falls well short of that: it closes 57% of the gap at 1%, against 62% at distance 5. Tesseract costs 25 ms per shot per worker at distance 7, against 4.2 ms at distance 5, so the saving from triage grows with distance.
+
+**The learned arm does not carry over to distance 7 at 10M shots** (`triage-d7-r7-p0.003-z-2000000-learn10M.json`, same recipe as distance 5, 3 h of CPU training). Base: correlated matching.
+
+| Escalated | `disagree` (free) | `learned` | `learned+disagree` |
+|---:|---:|---:|---:|
+| 0.1% | 3,269 | 3,556 | 3,322 |
+| 0.5% | 3,102 | 3,502 | 3,098 |
+| 1% | 3,073 | 3,452 | 3,059 |
+| 5% | 2,958 | 3,265 | 2,941 |
+| 20% | 2,822 | 2,998 | 2,810 |
+
+The learned score alone is significantly worse than disagreement (1%: 631 against 252 discordant shots, *p* = 3×10⁻³⁸) and, from 1% up, also worse than the free `corr_weight` signal. `learned+disagree` is level with `disagree` (1%: 106 against 120, *p* = 0.39; 5% *p* = 0.45; 20% *p* = 0.60), so it fails the rule that a learned arm must beat the free signal. One candidate cause: matching errors are rarer at distance 7 (0.24% against 0.60%), so 10M shots hold about 24,000 positive examples against 60,000, for a larger input. A 100M run at distance 7 would test that. The shots that `learned+disagree` picks were cheaper for Tesseract in one timing sample (36 against 62 ms per shot at 1%, random 12 ms). That is a lead, not a result.
 
 ## Willow hardware data
 
