@@ -5,7 +5,7 @@
 # Rerunning skips finished steps (status file) and reuses cached decodes in .data/triage/.
 set -u
 cd ~/quantum
-PY=.venv/bin/python   # never uv run / uv sync on this box: it replaces the ROCm torch
+PY=$HOME/quantum/.venv/bin/python   # never uv run / uv sync on this box: it replaces the ROCm torch
 W=${W:-20}
 BR=$(git rev-parse --abbrev-ref HEAD)
 LOG=results/e05/logs; mkdir -p "$LOG"
@@ -15,6 +15,7 @@ note() { echo "$(date -u +%FT%TZ) $*" | tee -a "$ST"; }
 push() {
   git add results/e05/triage-*.json results/e05/*baselines*.json results/ledger.jsonl "$LOG"/e5b-*.log 2>/dev/null
   git commit -qm "E5b: $1 results (Ubuntu CPU)" || return 0
+  [ "${NOPUSH:-0}" = 1 ] && { note "committed $1 locally (NOPUSH)"; return 0; }
   for i in 1 2 3 4; do git pull -q --rebase origin "$BR" && git push -q origin "HEAD:$BR" && return 0; sleep $((i * 15)); done
   note "PUSH FAILED after $1"
 }
