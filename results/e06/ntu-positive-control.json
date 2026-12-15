@@ -1,0 +1,339 @@
+{
+ "device": "NVIDIA GeForce RTX 4060 Ti",
+ "load_report": {
+  "checkpoint": "d7.pth",
+  "checkpoint_sha256": "b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13",
+  "upstream_commit": "9048933179a5a515453e54f2ca3a6f12e3206897",
+  "tensors_in_checkpoint": 126,
+  "learnable_loaded": 117,
+  "missing_total": 9,
+  "missing_nonbuffer": 0,
+  "unexpected_nonbuffer": 0,
+  "parameters": 31530497
+ },
+ "sim": {
+  "results": {
+   "p=0.003": {
+    "d": 7,
+    "rounds": 7,
+    "p": 0.003,
+    "seed": 2026,
+    "matching": {
+     "errors": 279,
+     "shots": 200000,
+     "error_rate": 0.001395,
+     "wilson95": [
+      0.0012407204185542432,
+      0.0015684336232149225
+     ],
+     "per_round": 0.00019952441544190958
+    },
+    "correlated_matching": {
+     "errors": 145,
+     "shots": 200000,
+     "error_rate": 0.000725,
+     "wilson95": [
+      0.0006162370172081881,
+      0.0008529427627865974
+     ],
+     "per_round": 0.00010363584864903075
+    },
+    "ntu": {
+     "errors": 114,
+     "shots": 200000,
+     "error_rate": 0.00057,
+     "wilson95": [
+      0.00047454938929840504,
+      0.0006846363450620091
+     ],
+     "per_round": 8.146838320083338e-05,
+     "vs_matching": {
+      "only_a_wrong": 32,
+      "only_b_wrong": 197,
+      "p_value": 3.537436810737402e-30,
+      "a_rate": 0.00057,
+      "b_rate": 0.001395
+     },
+     "vs_correlated_matching": {
+      "only_a_wrong": 33,
+      "only_b_wrong": 64,
+      "p_value": 0.002151553087925026,
+      "a_rate": 0.00057,
+      "b_rate": 0.000725
+     },
+     "eval_seconds": 1219.7
+    }
+   },
+   "p=0.005": {
+    "d": 7,
+    "rounds": 7,
+    "p": 0.005,
+    "seed": 2026,
+    "matching": {
+     "errors": 2061,
+     "shots": 200000,
+     "error_rate": 0.010305,
+     "wilson95": [
+      0.00987170576543952,
+      0.010757105996344158
+     ],
+     "per_round": 0.0014853144691148734
+    },
+    "correlated_matching": {
+     "errors": 1167,
+     "shots": 200000,
+     "error_rate": 0.005835,
+     "wilson95": [
+      0.005510556634817822,
+      0.00617842684318753
+     ],
+     "per_round": 0.0008377708482643076
+    },
+    "ntu": {
+     "errors": 916,
+     "shots": 200000,
+     "error_rate": 0.00458,
+     "wilson95": [
+      0.004293443902984563,
+      0.0048855877861747506
+     ],
+     "per_round": 0.0006568689138732875,
+     "vs_matching": {
+      "only_a_wrong": 259,
+      "only_b_wrong": 1404,
+      "p_value": 4.0102280166754223e-190,
+      "a_rate": 0.00458,
+      "b_rate": 0.010305
+     },
+     "vs_correlated_matching": {
+      "only_a_wrong": 280,
+      "only_b_wrong": 531,
+      "p_value": 8.770069689642341e-19,
+      "a_rate": 0.00458,
+      "b_rate": 0.005835
+     },
+     "eval_seconds": 1147.3
+    }
+   }
+  },
+  "pass_rule": "NTU not significantly worse than plain matching (McNemar p<0.05) at every p",
+  "passed": true
+ },
+ "stage_seconds": {
+  "sim": 2376.0,
+  "willow-sim": 999.4,
+  "willow-real": 80.2
+ },
+ "willow_sim": {
+  "circuit": "circuit_noisy_si1000.stim",
+  "d": 7,
+  "rounds": 10,
+  "seed": 2026,
+  "matching_own_dem": {
+   "errors": 16,
+   "shots": 50000,
+   "error_rate": 0.00032,
+   "wilson95": [
+    0.00019698784988142032,
+    0.0005197890787136019
+   ],
+   "per_round": 3.2009219737283434e-05
+  },
+  "correlated_matching_own_dem": {
+   "errors": 8,
+   "shots": 50000,
+   "error_rate": 0.00016,
+   "wilson95": [
+    8.107715732448164e-05,
+    0.0003157243556216757
+   ],
+   "per_round": 1.600230446707762e-05
+  },
+  "ntu_legacy_mapper": {
+   "errors": 17468,
+   "shots": 50000,
+   "error_rate": 0.34936,
+   "wilson95": [
+    0.34519266305881197,
+    0.35355048310778175
+   ],
+   "per_round": 0.05652715233866551,
+   "vs_matching": {
+    "only_a_wrong": 17461,
+    "only_b_wrong": 9,
+    "p_value": 0.0,
+    "a_rate": 0.34936,
+    "b_rate": 0.00032
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 17464,
+    "only_b_wrong": 4,
+    "p_value": 0.0,
+    "a_rate": 0.34936,
+    "b_rate": 0.00016
+   },
+   "eval_seconds": 610.2,
+   "same_type_neighbour_fill": {
+    "z": 0.1667,
+    "x": 0.75
+   },
+   "num_z": 24,
+   "num_x": 48,
+   "load_report": {
+    "checkpoint": "d7.pth",
+    "checkpoint_sha256": "b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13",
+    "upstream_commit": "9048933179a5a515453e54f2ca3a6f12e3206897",
+    "tensors_in_checkpoint": 126,
+    "learnable_loaded": 117,
+    "missing_total": 9,
+    "missing_nonbuffer": 0,
+    "unexpected_nonbuffer": 0,
+    "parameters": 31530497
+   }
+  },
+  "ntu_fixed_layout": {
+   "errors": 85,
+   "shots": 50000,
+   "error_rate": 0.0017,
+   "wilson95": [
+    0.0013751738055475212,
+    0.002101391083018961
+   ],
+   "per_round": 0.0001702606614662483,
+   "vs_matching": {
+    "only_a_wrong": 80,
+    "only_b_wrong": 11,
+    "p_value": 4.412960319286535e-14,
+    "a_rate": 0.0017,
+    "b_rate": 0.00032
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 80,
+    "only_b_wrong": 3,
+    "p_value": 1.9721640164489286e-20,
+    "a_rate": 0.0017,
+    "b_rate": 0.00016
+   },
+   "eval_seconds": 385.4,
+   "same_type_neighbour_fill": {
+    "z": 0.7292,
+    "x": 0.7292
+   }
+  },
+  "layout_candidates": [
+   {
+    "linear_map": [
+     [
+      1.0,
+      -1.0
+     ],
+     [
+      -1.0,
+      -1.0
+     ]
+    ],
+    "matching_error_via_reference": 0.3752
+   },
+   {
+    "linear_map": [
+     [
+      -1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "matching_error_via_reference": 0.00325
+   }
+  ],
+  "chosen_linear_map": [
+   [
+    -1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ]
+ },
+ "willow_real_zero_shot": {
+  "experiment": "r10",
+  "test_shots": 10000,
+  "matching": {
+   "errors": 275,
+   "shots": 10000,
+   "error_rate": 0.0275,
+   "wilson95": [
+    0.024471639621940686,
+    0.030891252169548692
+   ],
+   "per_round": 0.0028205321278308992
+  },
+  "correlated_matching": {
+   "errors": 132,
+   "shots": 10000,
+   "error_rate": 0.0132,
+   "wilson95": [
+    0.01114261111319459,
+    0.015631263435158915
+   ],
+   "per_round": 0.001335948920408614
+  },
+  "ntu_fixed_layout": {
+   "errors": 516,
+   "shots": 10000,
+   "error_rate": 0.0516,
+   "wilson95": [
+    0.04743373093848816,
+    0.05611065145157285
+   ],
+   "per_round": 0.005416567530392602,
+   "vs_matching": {
+    "only_a_wrong": 408,
+    "only_b_wrong": 167,
+    "p_value": 2.916210271662518e-24,
+    "a_rate": 0.0516,
+    "b_rate": 0.0275
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 447,
+    "only_b_wrong": 63,
+    "p_value": 2.4294057279819035e-72,
+    "a_rate": 0.0516,
+    "b_rate": 0.0132
+   },
+   "eval_seconds": 77.6
+  },
+  "layout_candidates": [
+   {
+    "linear_map": [
+     [
+      1.0,
+      -1.0
+     ],
+     [
+      -1.0,
+      -1.0
+     ]
+    ],
+    "matching_error_via_reference": 0.3752
+   },
+   {
+    "linear_map": [
+     [
+      -1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "matching_error_via_reference": 0.00325
+   }
+  ]
+ }
+}

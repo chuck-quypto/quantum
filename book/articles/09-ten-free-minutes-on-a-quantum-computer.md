@@ -1,56 +1,63 @@
 # Ten free minutes on a quantum computer
 
-> **Corrected 15 December 2026.** The first version of this article made four claims this one no longer makes. It said we used 24 QPU seconds; that figure was three fallback constants in our scripts, written to the ledger as if measured. IBM's own figure, read back afterwards, is 27 seconds. It said a GHZ "fidelity" above 0.5 certified 12-qubit entanglement; the formula we used is not a fidelity, and a correct bound from the same data certifies nothing. It drew lessons about circuit depth and dynamical decoupling from single runs whose comparisons were confounded. And it presented the hardware kernel result as confirming collapse, when it only shows the chip agreeing with simulation at tiny sizes. New hardware runs with repeats and a proper fidelity estimate are planned; this article will be rewritten from them. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, C5, M5 and M6) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (C2, H1).
+*Article 9 of the series. Built from E9 (quantum kernel concentration on a simulator and on real hardware) and E11 (12-qubit GHZ states, scripted and agent-designed, on real IBM Heron hardware). Every hardware job ran behind `qwb.qpu.BudgetGuard` on 156-qubit `ibm_fez`. Rewritten 15 December 2026 from repeated hardware runs; the first version's claims, and what was wrong with them, are listed at the end.*
 
-*Article 9 of the series. Built from E9 (quantum kernel concentration on a simulator and on real hardware) and E11 (12-qubit GHZ state preparation on real IBM Heron hardware). Every hardware job ran behind `qwb.qpu.BudgetGuard` on 156-qubit `ibm_fez`.*
+IBM's Quantum Open Plan gives anyone **ten free minutes of real quantum processor time every 28 days** on 156-qubit Heron chips (`ibm_fez`, `ibm_marrakesh`, `ibm_kingston`). That is not enough to train a model or claim an advantage. It is enough to learn what real hardware teaches that a simulator does not, if you rehearse locally, interleave the things you compare in the same job, repeat them, and let the provider, not your script, tell you what you spent.
 
-IBM's Quantum Open Plan gives anyone **ten free minutes of real quantum processor time every 28 days** on 156-qubit Heron chips (`ibm_fez`, `ibm_marrakesh`, `ibm_kingston`). That is not enough time to train a neural network or claim quantum advantage. It is enough to learn what real hardware teaches that simulators do not, provided you rehearse locally first, put a hard budget guard in front of the QPU, and make the guard record what IBM actually charged.
+Across both experiments we have now used **150 QPU seconds**, as measured by IBM: 27 in a first round of single jobs on 11 December, then 75 for the GHZ redo and 48 for the kernel repeats on 15 December. The first round taught us mostly how not to do it; the second is what this article reports.
 
-We ran three small jobs on `ibm_fez` and first reported them as 24 QPU seconds. That number was not measured: our scripts fell back to typed-in constants when IBM's usage call returned nothing, and wrote those constants down as the measurement. Reading the jobs back from IBM later gave 27 seconds (17 for E9, 10 for E11), 4.5% of one month's allowance. That is the first lesson, and the guard has since been changed to read usage from IBM and refuse to invent it.
+## Experiment 1 (E11): can an agent beat the compiler at making a GHZ state?
 
-## Experiment 1 (E9): a quantum kernel concentrating, on a simulator and a chip
+The target was a 12-qubit GHZ state, (|0…0⟩ + |1…1⟩)/√2, the standard test of whether a chip can hold many qubits in one coherent superposition. The question was the one E11 was designed to ask: given the device's current calibration data and a fixed allowance, does a coding agent produce a better circuit than Qiskit's own compilation of the textbook ones?
 
-In Article 5 we noted that quantum similarity measures (fidelity kernels) concentrate toward zero as qubits are added, barren plateaus in another guise. We ran the exact `ZZFeatureMap` fidelity kernel on a simulator across 2 to 14 qubits on binary handwritten digits (`0` against `1`, PCA-projected, 60 samples, 5-fold CV):
+**Measuring it properly.** A GHZ fidelity needs more than two measurement settings. We measured the populations in the Z basis plus 13 parity settings, each measuring every qubit along cos φ X + sin φ Y. The 12th Fourier component of that parity signal is exactly the coherence between |0…0⟩ and |1…1⟩, so F = (P₀ + P₁)/2 + |coherence| is the fidelity itself, not a bound. The estimator is tested against exact simulation, including the product state |+⟩^⊗12, which must score below 0.5.
 
-| Qubits | ZZ kernel variance | No-entanglement variance | ZZ kernel SVM | No-entanglement SVM | Classical RBF SVM |
-|---:|---:|---:|---:|---:|---:|
-| 2 | `0.076624` | `0.072756` | 93.3% | 96.7% | 100.0% |
-| 4 | `0.013248` | `0.051300` | 90.0% | 91.7% | 100.0% |
-| 6 | `0.001593` | `0.025925` | 85.0% | 90.0% | 100.0% |
-| 8 | `0.000162` | `0.009153` | 73.3% | 83.3% | 100.0% |
-| 10 | `0.000022` | `0.004145` | 55.0% | 86.7% | 100.0% |
-| 12 | `0.000002` | `0.001473` | 55.0% | 73.3% | 100.0% |
-| 14 | `< 0.000001` | `0.000481` | 55.0% | 68.3% | 100.0% |
+**Six arms, interleaved, three repeats.** Three scripted arms: a CNOT chain grown from the middle qubit (`linear_mid`), a doubling tree (`tree`), and the same tree with dynamical decoupling padded into idle windows (`tree_dd`), all compiled by Qiskit at optimisation level 3. Three agent arms: independent one-shot attempts by a coding agent (no tools, model `claude-fable-5-2`), each given the calibration snapshot (T1, T2, readout and gate errors for every qubit and coupler), the protocol and the cap, and each returning a circuit, frozen and checked in simulation before anything touched hardware. The agent arm cost $2.35. All six arms ran setting by setting in the same jobs, three jobs of 25 seconds each, 1,024 shots per setting.
 
-Between 2 and 12 qubits the off-diagonal kernel variance falls by more than 38,000 times and the quantum SVM drops to 55%. Removing entanglement slows the fall: that kernel keeps about 760 times the variance at 12 qubits.
+| Arm | Noise-model fidelity | **`ibm_fez` fidelity** | 95% interval | Per repeat |
+|---|---:|---:|---|---|
+| `linear_mid` (Qiskit) | 0.783 | **0.735** | 0.725 to 0.743 | 0.733, 0.739, 0.733 |
+| agent 1 | 0.808 | 0.704 | 0.694 to 0.713 | 0.701, 0.698, 0.713 |
+| agent 3 | 0.802 | 0.686 | 0.677 to 0.695 | 0.676, 0.692, 0.691 |
+| agent 2 | 0.845 | 0.675 | 0.666 to 0.685 | 0.675, 0.686, 0.665 |
+| `tree_dd` (Qiskit) | 0.641 | 0.675 | 0.665 to 0.684 | 0.667, 0.685, 0.672 |
+| `tree` (Qiskit) | 0.652 | 0.663 | 0.654 to 0.673 | 0.660, 0.669, 0.661 |
 
-Two caveats matter. The quantum kernel was not tuned: features were scaled to a fixed range and the SVM used C = 1, while the classical RBF got a C sweep. Bandwidth tuning is the standard remedy for kernel concentration, so part of this collapse is our choice of scaling. And the accuracies are on 60 samples with no intervals, on a task the classical kernel solves perfectly at every size, so the table can show collapse but could never show an advantage.
+What it showed:
 
-We then measured 8×8 kernel matrices on the same 8 samples at 4 and 6 qubits on `ibm_fez`, 56 circuits in one job at 1,024 shots (job `dce8ti597ukc738s7000`, 17 QPU seconds):
+1. **All six arms make genuine 12-qubit entanglement**, every one more than 15 standard errors above 0.5 in every repeat.
+2. **The agents did not beat the compiler.** The plain chain from the middle was best in all three repeats.
+3. **The noise model ranked the arms backwards.** Simulated with a noise model built from the same calibration snapshot, all three agent circuits beat the chain, and agent 2 was clearly best. On the chip, agent 2 was the weakest agent. The agents picked qubits by the snapshot's numbers, so a model built from that snapshot rewards exactly their picks; the hardware did not. We cannot yet say whether that is drift, error the model leaves out such as crosstalk, or where on the chip each arm landed: the agents all chose qubits 1 to 24 and Qiskit chose 105 to 146, so circuit and location are confounded.
+4. **A shorter chain beat a routed tree** at the same optimisation level (11 two-qubit gates against 26), by 0.07.
+5. **Decoupling made no clear difference** on this sub-microsecond circuit.
+6. **Repeats agreed to within 0.004 to 0.010**, about the shot-noise width. Over ten minutes the device was stable enough that one job would have ranked the arms the same way, but we only know that because we repeated them.
 
-| Qubits | Exact variance | `FakeTorino` noisy sim variance | Real `ibm_fez` variance | `ibm_fez` vs exact, mean absolute error |
-|---:|---:|---:|---:|---:|
-| 4 | `0.004417` | `0.003673` | `0.004478` | `0.00849` |
-| 6 | `0.000358` | `0.000330` | `0.000269` | `0.00312` |
+This answers a narrow version of E11's question: an agent that reads calibration data once and writes one circuit does not beat Qiskit's default here. Whether an agent that sees its first round's counts and tries again does better is the obvious next test.
 
-The measured variance falls 16.6 times from 4 to 6 qubits, close to the 12.3 times in the exact simulation of the same 8 points. That is the useful finding: at these sizes the chip agrees with the simulation, within shot noise. It is not independent evidence of collapse, since it simply reproduces the simulation. Each variance comes from 28 kernel entries in one job, with no interval.
+## Experiment 2 (E9): a quantum kernel concentrating, on a simulator and a chip
 
-## Experiment 2 (E11): a 12-qubit GHZ state
+In Article 5 we noted that quantum similarity measures (fidelity kernels) concentrate toward a constant as qubits are added, which makes them useless for learning. In exact simulation of a `ZZFeatureMap` kernel on handwritten digits (0 against 1, PCA-projected, 60 samples), the spread of off-diagonal kernel values falls by more than 38,000 times from 2 to 12 qubits, and the quantum SVM drops to 55% while a classical RBF kernel stays at 100%. Removing the entanglement slows the fall. Two caveats: the quantum kernel was not tuned (fixed feature scaling, C = 1) while the classical one was, and bandwidth tuning is the standard remedy; and the classical kernel solves this task at every size, so the table can show collapse but never an advantage.
 
-Our second target was a 12-qubit GHZ state, (|0…0⟩ + |1…1⟩)/√2, measured in the Z basis (for the population P(0…0) + P(1…1)) and the X basis (for the parity ⟨X^⊗12⟩). We ran three hand-written strategies, one run each, at 4,096 shots, for 10 QPU seconds in total: a linear CNOT chain at optimisation level 0, a log-depth tree at level 3, and the same tree with `XY4` dynamical decoupling in a separate job.
+On hardware we measured all 28 off-diagonal entries for 8 digit samples at 4, 6 and 8 qubits, twice, interleaved entry by entry in one 48-second job:
 
-| Strategy | Z-population | X-parity ⟨X^⊗12⟩ | Stabiliser lower bound on fidelity | Depth | 2Q gates |
-|---|---:|---:|---:|---:|---:|
-| `linear_opt0` | 0.7070 | 0.3721 | 0.393 | 48 | 11 |
-| `tree_opt3` | 0.6690 | 0.6738 | 0.506 ± 0.009 | 39 | 30 |
-| `tree_opt3_dd` (`XY4`, separate job) | 0.6008 | 0.6250 | 0.413 | 39 | 30 |
+| Qubits | Exact variance | Noise-model variance | **`ibm_fez` variance** | 95% interval (shot noise) | Hardware / exact | Correlation with exact |
+|---:|---:|---:|---:|---|---:|---:|
+| 4 | 0.024273 | 0.019714 | **0.016769** | 0.015906 to 0.017769 | 0.69 | 0.996 |
+| 6 | 0.003889 | 0.002787 | **0.001969** | 0.001728 to 0.002261 | 0.51 | 0.991 |
+| 8 | 0.000097 | 0.000072 | **0.000039** | 0.000029 to 0.000056 | 0.40 | 0.921 |
 
-Our first version reported F = ½(P(0…0) + P(1…1) + ⟨X^⊗12⟩) as the fidelity and said anything above 0.5 proves genuine 12-qubit entanglement. That is wrong. ⟨X^⊗12⟩ adds up the coherences between every bit string and its complement, not just the one between 0…0 and 1…1, so a state with no entanglement at all, |+⟩ on every qubit, scores 0.5002. The bound that two measurement settings do support is F ≥ P(0…0) + P(1…1) + ⟨X^⊗12⟩/2 − ½, shown in the table. No strategy clears 0.5 with any confidence. A real fidelity estimate needs parity oscillations across about 13 phase settings.
+1. **The chip follows the exact kernel entry by entry**, and its variance collapses with size as the exact one does.
+2. **Hardware noise adds concentration on top of the exponential kind.** On the same entries, the measured variance is significantly below exact at every size, and the shortfall grows with qubit count. Noise mixes the state, which pulls every kernel value toward the same constant.
+3. **The noise model underestimates that too**, the same direction as the GHZ result: the calibration-based model is more optimistic than the device.
+4. **28 entries pin the variance down only loosely.** Resampling which pairs were measured widens the intervals to about a factor of ten. Better statements need more samples, not more shots.
 
-The "lessons" we drew from this table do not survive either. The linear and tree circuits differ in shape, layout and optimisation level at once, and the linear chain actually had the better Z-population, so "depth beat gate count" is not isolated. The decoupled run was a separate job, so its 5.9-point drop cannot be told apart from calibration drift. What does stand is modest: a 12-qubit GHZ circuit on `ibm_fez` puts about 0.60 to 0.71 of its population in the two ideal bit strings.
+## What ten minutes is good for
 
-## What ten minutes is actually good for
+1. **Record what you spend, from the provider.** Our first round wrote typed-in fallback constants to the ledger as if measured. The guard now reads IBM's own usage figure, caps every job, and keeps the full reservation when the figure is missing.
+2. **Interleave and repeat.** Arms run in separate jobs cannot be told apart from drift. Three interleaved repeats cost three times as much and turned anecdotes into intervals.
+3. **Test your estimator on a state it must reject.** Our first GHZ formula gave a product state 0.5.
+4. **Do not trust the noise model to rank things.** Twice in one day the calibration-based simulation was more optimistic than the device and, for the GHZ arms, ordered them wrongly.
 
-1. **Record what you spend, from the provider.** A budget guard that estimates is not a ledger. Ours now reads IBM's own usage figure, caps every job's run time, and keeps the full reservation when the figure is missing.
-2. **Spend the time on repeats, not new circuits.** One job per arm cannot separate an effect from drift. Interleave the arms you compare in one job and repeat them.
-3. **Use an estimator that cannot be fooled by a product state.** Check any witness against the cheapest classical state that might pass it before trusting it.
+## What the first version got wrong
+
+The 11 December version of this article claimed 24 QPU seconds (fallback constants; IBM's figure was 27), certified 12-qubit entanglement with a formula that is not a fidelity (it scores a product state at 0.5; a valid bound from that data certified nothing), concluded that depth beat gate count (it compared a level-0 chain with a level-3 tree on different qubits) and that decoupling hurt by 5.9 points (two arms in separate single jobs), and presented the kernel variance drop on hardware as evidence of collapse (it reproduced the simulation of the same points). The redo above replaces all of these. The reviews that found them: [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, C5, M5, M6), [code review](../../docs/reviews/2026-12-15-code-review.md) (C2, H1).

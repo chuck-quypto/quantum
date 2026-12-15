@@ -1,0 +1,113 @@
+{
+ "device": "NVIDIA GeForce RTX 4060 Ti",
+ "checkpoint_sha256": "b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13",
+ "note": "sim stage with --sim-rounds 10; block relayed from the run on Chuck's PC",
+ "sim_rounds10": {
+  "results": {
+   "p=0.003": {
+    "d": 7,
+    "rounds": 10,
+    "p": 0.003,
+    "seed": 2026,
+    "matching": {
+     "errors": 56,
+     "shots": 30000,
+     "error_rate": 0.0018666666666666666,
+     "wilson95": [
+      0.0014378773902376494,
+      0.0024230148763046454
+     ],
+     "per_round": 0.0001869810101692848
+    },
+    "correlated_matching": {
+     "errors": 23,
+     "shots": 30000,
+     "error_rate": 0.0007666666666666667,
+     "wilson95": [
+      0.0005109431084745826,
+      0.001150230839330821
+     ],
+     "per_round": 7.67196180956331e-05
+    },
+    "ntu": {
+     "errors": 50,
+     "shots": 30000,
+     "error_rate": 0.0016666666666666668,
+     "wilson95": [
+      0.0012645207501016768,
+      0.002196422731215729
+     ],
+     "per_round": 0.00016691719572320407,
+     "vs_matching": {
+      "only_a_wrong": 28,
+      "only_b_wrong": 34,
+      "p_value": 0.52577336017565,
+      "a_rate": 0.0016666666666666668,
+      "b_rate": 0.0018666666666666666
+     },
+     "vs_correlated_matching": {
+      "only_a_wrong": 35,
+      "only_b_wrong": 8,
+      "p_value": 4.1934157934520044e-05,
+      "a_rate": 0.0016666666666666668,
+      "b_rate": 0.0007666666666666667
+     },
+     "eval_seconds": 234.1
+    }
+   },
+   "p=0.005": {
+    "d": 7,
+    "rounds": 10,
+    "p": 0.005,
+    "seed": 2026,
+    "matching": {
+     "errors": 458,
+     "shots": 30000,
+     "error_rate": 0.015266666666666666,
+     "wilson95": [
+      0.013939951316033825,
+      0.016717509560576053
+     ],
+     "per_round": 0.001548057902406752
+    },
+    "correlated_matching": {
+     "errors": 261,
+     "shots": 30000,
+     "error_rate": 0.0087,
+     "wilson95": [
+      0.007710199828752107,
+      0.009815609266307234
+     ],
+     "per_round": 0.0008768881293798048
+    },
+    "ntu": {
+     "errors": 315,
+     "shots": 30000,
+     "error_rate": 0.0105,
+     "wilson95": [
+      0.009407598406161675,
+      0.011717749755921674
+     ],
+     "per_round": 0.0010600565119676664,
+     "vs_matching": {
+      "only_a_wrong": 156,
+      "only_b_wrong": 299,
+      "p_value": 1.921998452414914e-11,
+      "a_rate": 0.0105,
+      "b_rate": 0.015266666666666666
+     },
+     "vs_correlated_matching": {
+      "only_a_wrong": 180,
+      "only_b_wrong": 126,
+      "p_value": 0.0023923859920503363,
+      "a_rate": 0.0105,
+      "b_rate": 0.0087
+     },
+     "eval_seconds": 229.3
+    }
+   }
+  },
+  "pass_rule": "NTU not significantly worse than plain matching (McNemar p<0.05) at every p",
+  "passed": true
+ }
+}

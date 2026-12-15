@@ -2,7 +2,7 @@
 
 A decoder reads the error signals from a quantum memory and guesses whether the stored bit flipped. The best neural decoders are closed and need hundreds of GPU hours. The question here is what a small one can do, measured fairly.
 
-Status: **Complete with reduced scope** (corrected 15 December 2026). The question is answered for distances 3 and 5, Z basis, one error rate, one noise model, with a residual design on top of matching. The field map also asked for distance 7, the X basis, and a pre-decoder design; those were not run. The wording of the distance-5 comparison with correlated matching, the description of the noise model, and the 9 December test set were corrected after the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (M1 to M4) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (H3 to H5).
+Status: **Complete with reduced scope** (corrected 15 December 2026). The question is answered for distances 3 and 5 with a residual design on top of matching (distance 3 also in the X basis and at p = 0.002), and the strong baselines were run at distance 7. A distance-7 model and the pre-decoder design from the field map are not done. The follow-on triage study is in [TRIAGE.md](TRIAGE.md). The wording of the distance-5 comparison with correlated matching, the description of the noise model, and the 9 December test set were corrected after the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (M1 to M4) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (H3 to H5).
 
 ## Design
 
@@ -110,7 +110,7 @@ The first run used 400,000 shots and the model learned nothing: it never flipped
 
 ### Cautions
 
-- One error rate, one basis, one noise model (SI1000-like, see Design), all simulated.
+- One noise model (SI1000-like, see Design), all simulated. Distance 3 was also run in the X basis and at p = 0.002 (above); distance 5 only in the Z basis at p = 0.003.
 - The training budget was fixed, not tuned per distance. Distance 5 has three times the parameters and five times the input size for the same shots.
 - Results before 15 December were trained with unseeded initial weights, so they cannot be reproduced exactly; later files are seeded and record provenance.
 - The same 2 million test shots have been used for every design decision since 4 December.

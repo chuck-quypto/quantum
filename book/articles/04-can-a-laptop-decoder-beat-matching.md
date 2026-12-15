@@ -1,6 +1,6 @@
 # Small neural decoders compared with matching, belief matching and Tesseract on surface codes
 
-*Article 4 of the series. Built from E5 ("The honest small decoder"). Decoders are compared on identical held-out shots with paired McNemar tests, and every model has a shuffled-label control. Corrected 15 December 2026: the noise model is described accurately, the distance-5 comparison with correlated matching is stated with its seed caveat, and the three-seed check is flagged as using a different test set. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (M1, M2) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (H4, H5).*
+*Article 4 of the series. Built from E5 ("The honest small decoder"). Decoders are compared on identical held-out shots with paired McNemar tests, and every model has a shuffled-label control. Corrected 15 December 2026: the noise model is described accurately, the distance-5 comparison with correlated matching is stated with its seed caveat, and the three-seed check is flagged as using a different test set. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (M1, M2) and the [code review](../../docs/reviews/2026-12-15-code-review.md) (H4, H5). Updated the same day with seeded reruns, distance 7 and the triage study.*
 
 Neural decoders for quantum error correction have had a strong year. Google's AlphaQubit 2 decodes surface and color codes near optimal accuracy, and Harvard's Cascade matches slow decoders on IBM's bivariate bicycle codes. Both are closed, and both took hundreds of high-end GPU hours. In AlphaQubit 2's case, training also used two to three billion samples.
 
@@ -31,6 +31,15 @@ At distance 3 (10 million training shots, 3 seeds, 15 minutes total on an RTX 40
 
 Across all three seeds, the model cuts logical errors by **about 7%** (fixing 2,834 matching errors while introducing 1,055 on seed 0, `p < 1e-100`). The shuffled control never flips a shot.
 
+These first runs had a reproducibility hole: the network's initial weights were not seeded. We fixed that and reran distance 3 in two new settings, with three seeds and a control each. The result held:
+
+| Setting (10M training shots) | Matching | Correlated matching | Model, seeds 0 / 1 / 2 | Control |
+|---|---:|---:|---:|---:|
+| X basis, p = 0.003 | 1.257% | 1.296% | **1.171% / 1.174% / 1.169%** | 1.257% |
+| Z basis, p = 0.002 | 0.558% | 0.565% | **0.516% / 0.515% / 0.513%** | 0.558% |
+
+The model beats both matchers by 7 to 8% in each, the seeds agree to within 0.005 points, and the controls flip nothing. In all three distance-3 settings, correlated matching is slightly *worse* than plain matching; at distance 3, plain matching is the baseline to beat.
+
 ## Distance-5 results and training-data scaling
 
 The same 10-million-shot budget helps far less at distance 5. The model improves on plain matching by 2% (`0.588%` vs. `0.600%`) and loses badly to correlated matching (`0.522%`).
@@ -51,7 +60,7 @@ We then reran the 100M-shot point with **three seeds plus a shuffled-target cont
 - **Model seeds 0, 1, 2:** `0.536%`, `0.530%`, `0.530%`, about 10–11% fewer errors than plain matching's `0.595%`. Against correlated matching's `0.523%`, seed 0 is significantly worse (`p = 0.0004`), seed 2 marginally worse (`p = 0.048`) and seed 1 level (`p = 0.058`).
 - **Shuffled-target control:** `0.595%` (0.0000 flips, exact tie with matching, `p = 1.0`).
 
-So the fair summary at distance 5 is: **about 2% behind correlated matching at 100 million shots, and level with it at 300 million on a single seed.** The seed-to-seed spread is as large as the 300M gap, so "level" is the most the data allows.
+A fourth 100M model, trained later with seeded weights on the same test shots as every other table, scored `0.538%`, again significantly behind correlated matching (`p = 8e-5`). So the fair summary at distance 5 is: **about 2% behind correlated matching at 100 million shots, and level with it at 300 million on a single seed.** The seed-to-seed spread is as large as the 300M gap, so "level" is the most the data allows.
 
 One caution about this check: plain matching scores `0.595%` here but `0.600%` in every other table, although the test seed is the same. This run used a different machine and software build, and we did not record versions or a hash of the test set, so the cause cannot be recovered. The comparisons inside this check are paired and valid; comparing its numbers with the other tables is not.
 
@@ -69,10 +78,27 @@ It would be tempting here to widen the CNN, train for another 50 GPU hours, and 
 
 **Tesseract cuts logical errors by nearly 30% over plain matching and 19% over correlated matching with zero training.** Belief matching beats correlated matching and our 300M-shot CNN by 7%.
 
-## Conclusions and next experiment
+At distance 7 (2 million held-out shots), Tesseract again leads: 0.134% against 0.180% for correlated matching, 25% fewer errors. Belief matching does not help there (0.180%, `p = 0.76`), probably because 20 iterations of belief propagation are too few for the larger graph; that was not tested.
 
-A laptop-scale neural decoder *can* beat plain matching, cleanly at distance 3 and by 10–13% at distance 5 once you feed it 100–300 million shots. At distance 5 it gets to within about 2% of correlated matching, and on one seed at 300 million shots it is level.
+## Using the slow decoder only where it matters
+
+Tesseract's accuracy comes at a price: 417 seconds for 2 million distance-5 shots on 20 CPU workers, against 6.4 seconds for correlated matching. So we asked a different question of the same network: instead of correcting matching, can it pick out the few shots worth sending to Tesseract?
+
+Every shot is decoded by correlated matching; the top fraction, ranked by some signal, get Tesseract's answer instead. On the same 2 million distance-5 shots (the gap from correlated matching's 10,449 errors to Tesseract's 8,451 is 1,998):
+
+| Shots escalated | Random | Plain and correlated matching disagree (free) | Network score on top of disagreement, 10M model | Same, 100M model |
+|---:|---:|---:|---:|---:|
+| 1% | 10,410 | 9,212 (62% of the gap) | 8,728 (86%) | **8,538 (96%)** |
+| 5% | 10,320 | 8,964 (74%) | 8,509 (97%) | 8,453 (100%) |
+
+Two things stand out. First, **a signal that costs nothing works well**: send the 1% of shots on which plain and correlated matching disagree, and you get 62% of Tesseract's improvement for about 7% of its compute. Second, **the trained network earns its keep here, where it could not as a decoder**: ordering the doubtful shots by its score closes 86% to 96% of the gap at the same 1%, a significant gain over the free signal (`p = 1e-32` for the 10M model). The catch is cost on a CPU: the network's forward pass then costs more than the escalations it saves (27% of Tesseract's compute against 7%). On a GPU that pass would be nearly free, but we have not measured it.
+
+The free signal also works at distance 7 (57% of the gap at 1%) and on Willow hardware data, where escalating 5% of shots from plain matching brought errors from 275 to 110, against 102 for Tesseract on every shot. Details are in [E5b](../../experiments/e05-honest-small-decoder/TRIAGE.md).
+
+## Conclusions
+
+A laptop-scale neural decoder *can* beat plain matching: by 7 to 8% at distance 3 in every setting we tried, and by 10 to 13% at distance 5 once you feed it 100 to 300 million shots. At distance 5 it gets to within about 2% of correlated matching, and on one seed at 300 million shots it is level.
 
 What it **cannot** do on simulated circuit noise is beat the best free classical decoders. Even a 1–2% gain over correlated matching from a larger CNN would still leave it behind belief matching (0.485%) and Tesseract (0.423%).
 
-On simulated noise at distance 5, with an exact detector error model, untrained Tesseract and belief matching both beat every small CNN we trained. Our next experiment (E6) took the comparison to Google's public Willow data, where the classical ranking held. The open question we now find more interesting is speed: Tesseract is about 100 times slower than correlated matching, so a cheap signal, learned or not, that picks out the few shots worth sending to the slow decoder could keep most of its accuracy at a fraction of its cost.
+Where a small network did prove useful is as a triage signal: deciding which few shots deserve the slow, accurate decoder. Combined with a free disagreement signal, it gets nearly all of Tesseract's accuracy while sending only 1% of shots to Tesseract. Whether that saves compute depends on running the network somewhere cheap. Article 6 takes the decoders to Google's real Willow data.
