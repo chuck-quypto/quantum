@@ -1,6 +1,6 @@
 {
  "backend": "ibm_fez",
- "when": "2026-12-15T04:01:59+00:00",
+ "when": "2026-12-15T04:08:07+00:00",
  "shots": 1024,
  "circuits_per_repeat": 84,
  "estimate_seconds_per_repeat": 23.705072640000004,
