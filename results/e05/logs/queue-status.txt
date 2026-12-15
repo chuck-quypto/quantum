@@ -1,0 +1,2 @@
+2026-12-15T03:43:42Z start d5_100m: --distance 5 --train-shots 100000000 --test-shots 2000000 --epochs 4 --batch 4096 --packed --seeds 0 --control-seeds --save-models --label w5
+2026-12-15T06:11:19Z end d5_100m rc=0 after 147 min
