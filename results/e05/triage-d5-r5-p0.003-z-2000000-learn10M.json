@@ -1,0 +1,2510 @@
+{
+ "config": {
+  "distance": 5,
+  "rounds": 5,
+  "p": 0.003,
+  "basis": "z",
+  "test_shots": 2000000,
+  "willow": null,
+  "workers": 20,
+  "model": null,
+  "learn": 10000000,
+  "epochs": 4,
+  "batch": 4096,
+  "device": "cpu",
+  "skip_tesseract": false,
+  "label": "learn10M",
+  "noise": "SI1000",
+  "shots": 2000000,
+  "detectors": 120
+ },
+ "decode_seconds": {
+  "matching": 2.4909875110024586,
+  "correlated_matching": 6.372021747985855,
+  "tesseract": 417.11153234599624,
+  "tesseract_per_shot_cpu_seconds": 0.004171115323459962
+ },
+ "error_rates": {
+  "matching": {
+   "error_rate": 0.006005,
+   "errors": 12010,
+   "wilson95": [
+    0.005898869368891152,
+    0.006113028358655692
+   ]
+  },
+  "correlated_matching": {
+   "error_rate": 0.0052245,
+   "errors": 10449,
+   "wilson95": [
+    0.005125532023246766,
+    0.005325368702663119
+   ]
+  },
+  "tesseract": {
+   "error_rate": 0.0042255,
+   "errors": 8451,
+   "wilson95": [
+    0.00413654713114173,
+    0.0043163574325191835
+   ]
+  }
+ },
+ "learned": {
+  "train_seconds": 5108.2,
+  "model_path": "/home/chuck/quantum/.data/triage/model-120det-10000000-s0.pt",
+  "train_shots": 10000000,
+  "score_seconds": 85.5
+ },
+ "bases": {
+  "matching": {
+   "base_error_rate": 0.006005,
+   "tesseract_error_rate": 0.0042255,
+   "base_vs_tesseract_differ_fraction": 0.0033835,
+   "signals": {
+    "disagree": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 12010,
+      "error_rate": 0.006005,
+      "wilson95": [
+       0.005898869368891152,
+       0.006113028358655692
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 11564,
+      "error_rate": 0.005782,
+      "wilson95": [
+       0.0056778648961472436,
+       0.005888033688074755
+      ],
+      "gap_recovered": 0.12531610002809784
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 11079,
+      "error_rate": 0.0055395,
+      "wilson95": [
+       0.005437579881210445,
+       0.005643319634597766
+      ],
+      "gap_recovered": 0.2615903343635852
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 10188,
+      "error_rate": 0.005094,
+      "wilson95": [
+       0.004996281481446416,
+       0.0051936197457913055
+      ],
+      "gap_recovered": 0.5119415566170274
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 9301,
+      "error_rate": 0.0046505,
+      "wilson95": [
+       0.004557153919509558,
+       0.004745749011474492
+      ],
+      "gap_recovered": 0.7611688676594549
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 9212,
+      "error_rate": 0.004606,
+      "wilson95": [
+       0.004513104105032425,
+       0.004700798996902496
+      ],
+      "gap_recovered": 0.7861758921045239
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 9114,
+      "error_rate": 0.004557,
+      "wilson95": [
+       0.004464602372561124,
+       0.004651300917611836
+      ],
+      "gap_recovered": 0.8137117167743747
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 8964,
+      "error_rate": 0.004482,
+      "wilson95": [
+       0.004390370314823474,
+       0.004575533263468932
+      ],
+      "gap_recovered": 0.8558583871874123
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 8842,
+      "error_rate": 0.004421,
+      "wilson95": [
+       0.004329999722068271,
+       0.004513904090561285
+      ],
+      "gap_recovered": 0.8901376791233495
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8659,
+      "error_rate": 0.0043295,
+      "wilson95": [
+       0.004239452139291045,
+       0.004421452024844235
+      ],
+      "gap_recovered": 0.9415566170272549
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8465,
+      "error_rate": 0.0042325,
+      "wilson95": [
+       0.004143473004405552,
+       0.004323431532364214
+      ],
+      "gap_recovered": 0.9960663107614498
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "corr_weight": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 12010,
+      "error_rate": 0.006005,
+      "wilson95": [
+       0.005898869368891152,
+       0.006113028358655692
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 11966,
+      "error_rate": 0.005983,
+      "wilson95": [
+       0.005877064541558202,
+       0.006090833270503679
+      ],
+      "gap_recovered": 0.012363023321157808
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 11903,
+      "error_rate": 0.0059515,
+      "wilson95": [
+       0.005845844630331007,
+       0.006059053302741044
+      ],
+      "gap_recovered": 0.030064624894633175
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 11819,
+      "error_rate": 0.0059095,
+      "wilson95": [
+       0.00580421925819753,
+       0.006016678836221409
+      ],
+      "gap_recovered": 0.053666760325934315
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 11635,
+      "error_rate": 0.0058175,
+      "wilson95": [
+       0.005713044634531147,
+       0.005923853813314313
+      ],
+      "gap_recovered": 0.10536667603259353
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 11377,
+      "error_rate": 0.0056885,
+      "wilson95": [
+       0.005585213219857854,
+       0.005793685723553055
+      ],
+      "gap_recovered": 0.1778589491430177
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 10993,
+      "error_rate": 0.0054965,
+      "wilson95": [
+       0.00539497775182753,
+       0.005599921929169162
+      ],
+      "gap_recovered": 0.28575442540039353
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 10354,
+      "error_rate": 0.005177,
+      "wilson95": [
+       0.005078484952791785,
+       0.00527741595559375
+      ],
+      "gap_recovered": 0.46529924135993245
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 9751,
+      "error_rate": 0.0048755,
+      "wilson95": [
+       0.004779910427414647,
+       0.004972991639211062
+      ],
+      "gap_recovered": 0.634728856420343
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 9064,
+      "error_rate": 0.004532,
+      "wilson95": [
+       0.004439857636810673,
+       0.0046260457494021025
+      ],
+      "gap_recovered": 0.8277606069120542
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8495,
+      "error_rate": 0.0042475,
+      "wilson95": [
+       0.004158314370113111,
+       0.004338590109032766
+      ],
+      "gap_recovered": 0.9876369766788422
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "plain_weight": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 12010,
+      "error_rate": 0.006005,
+      "wilson95": [
+       0.005898869368891152,
+       0.006113028358655692
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 11963,
+      "error_rate": 0.0059815,
+      "wilson95": [
+       0.005875577862076266,
+       0.006089319955748004
+      ],
+      "gap_recovered": 0.013205956729418425
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 11914,
+      "error_rate": 0.005957,
+      "wilson95": [
+       0.005851295671674093,
+       0.0060646022402691966
+      ],
+      "gap_recovered": 0.026973869064344087
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 11841,
+      "error_rate": 0.0059205,
+      "wilson95": [
+       0.005815121010771437,
+       0.006027777041389985
+      ],
+      "gap_recovered": 0.04748524866535516
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 11633,
+      "error_rate": 0.0058165,
+      "wilson95": [
+       0.005712053642355941,
+       0.005922844809331113
+      ],
+      "gap_recovered": 0.10592863163810076
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 11369,
+      "error_rate": 0.0056845,
+      "wilson95": [
+       0.005581249669362662,
+       0.005789649289414619
+      ],
+      "gap_recovered": 0.18010677156504615
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 10989,
+      "error_rate": 0.0054945,
+      "wilson95": [
+       0.00539299629586952,
+       0.005597903392810359
+      ],
+      "gap_recovered": 0.28687833661140755
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 10319,
+      "error_rate": 0.0051595,
+      "wilson95": [
+       0.005061152353142168,
+       0.005259748622471238
+      ],
+      "gap_recovered": 0.47513346445630794
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 9682,
+      "error_rate": 0.004841,
+      "wilson95": [
+       0.004745750968975283,
+       0.004938151230185373
+      ],
+      "gap_recovered": 0.6541163248103401
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8975,
+      "error_rate": 0.0044875,
+      "wilson95": [
+       0.004395813778872394,
+       0.004581089778291254
+      ],
+      "gap_recovered": 0.8527676313571227
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8489,
+      "error_rate": 0.0042445,
+      "wilson95": [
+       0.004155346074253616,
+       0.004335558416417038
+      ],
+      "gap_recovered": 0.9893228434953639
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "n_events": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 12010,
+      "error_rate": 0.006005,
+      "wilson95": [
+       0.005898869368891152,
+       0.006113028358655692
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 11978,
+      "error_rate": 0.005989,
+      "wilson95": [
+       0.005883011276475407,
+       0.00609688651253692
+      ],
+      "gap_recovered": 0.00899128968811437
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 11952,
+      "error_rate": 0.005976,
+      "wilson95": [
+       0.005870126718526965,
+       0.006083771120426067
+      ],
+      "gap_recovered": 0.01629671255970751
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 11918,
+      "error_rate": 0.005959,
+      "wilson95": [
+       0.005853277874229963,
+       0.006066620030030142
+      ],
+      "gap_recovered": 0.025849957853329608
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 11814,
+      "error_rate": 0.005907,
+      "wilson95": [
+       0.0058017416001326805,
+       0.006014156503890242
+      ],
+      "gap_recovered": 0.05507164933970217
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 11659,
+      "error_rate": 0.0058295,
+      "wilson95": [
+       0.005724936602011232,
+       0.0059359617997351176
+      ],
+      "gap_recovered": 0.09862320876650763
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 11414,
+      "error_rate": 0.005707,
+      "wilson95": [
+       0.005603544810183804,
+       0.005812354062157642
+      ],
+      "gap_recovered": 0.16746277044113497
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 10866,
+      "error_rate": 0.005433,
+      "wilson95": [
+       0.005332068208951128,
+       0.005535831715986697
+      ],
+      "gap_recovered": 0.32143860635009813
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 10280,
+      "error_rate": 0.00514,
+      "wilson95": [
+       0.005041839224876173,
+       0.005240061825648288
+      ],
+      "gap_recovered": 0.4860915987636979
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 9602,
+      "error_rate": 0.004801,
+      "wilson95": [
+       0.004706147344365216,
+       0.004897755008459143
+      ],
+      "gap_recovered": 0.6765945490306268
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8708,
+      "error_rate": 0.004354,
+      "wilson95": [
+       0.004263696129094633,
+       0.0044462079409216294
+      ],
+      "gap_recovered": 0.9277887046923292
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "random": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 12010,
+      "error_rate": 0.006005,
+      "wilson95": [
+       0.005898869368891152,
+       0.006113028358655692
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 12011,
+      "error_rate": 0.0060055,
+      "wilson95": [
+       0.005899364937382021,
+       0.006113532788244028
+      ],
+      "gap_recovered": -0.0002809778027538635
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 12008,
+      "error_rate": 0.006004,
+      "wilson95": [
+       0.005897878232472875,
+       0.006112019498915563
+      ],
+      "gap_recovered": 0.0005619556055072396
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 12008,
+      "error_rate": 0.006004,
+      "wilson95": [
+       0.005897878232472875,
+       0.006112019498915563
+      ],
+      "gap_recovered": 0.0005619556055072396
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 12001,
+      "error_rate": 0.0060005,
+      "wilson95": [
+       0.005894409260927667,
+       0.006108488483906343
+      ],
+      "gap_recovered": 0.0025288002247823346
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 11973,
+      "error_rate": 0.0059865,
+      "wilson95": [
+       0.0058805334669577705,
+       0.006094364331658538
+      ],
+      "gap_recovered": 0.010396178701882714
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 11932,
+      "error_rate": 0.005966,
+      "wilson95": [
+       0.005860215607102679,
+       0.0060736822702662785
+      ],
+      "gap_recovered": 0.021916268614779418
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 11816,
+      "error_rate": 0.005908,
+      "wilson95": [
+       0.0058027326627813625,
+       0.006015165437399966
+      ],
+      "gap_recovered": 0.054509693734194925
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 11651,
+      "error_rate": 0.0058255,
+      "wilson95": [
+       0.005720972600270593,
+       0.005931925816842126
+      ],
+      "gap_recovered": 0.1008710311885361
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 11334,
+      "error_rate": 0.005667,
+      "wilson95": [
+       0.005563909289500142,
+       0.005771989736505009
+      ],
+      "gap_recovered": 0.18994099466142164
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 10186,
+      "error_rate": 0.005093,
+      "wilson95": [
+       0.004995291118185593,
+       0.005192610112893723
+      ],
+      "gap_recovered": 0.5125035122225342
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "learned": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 12010,
+      "error_rate": 0.006005,
+      "wilson95": [
+       0.005898869368891152,
+       0.006113028358655692
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 11570,
+      "error_rate": 0.005785,
+      "wilson95": [
+       0.005680837793163964,
+       0.0058910607795332574
+      ],
+      "gap_recovered": 0.12363023321157614
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 11262,
+      "error_rate": 0.005631,
+      "wilson95": [
+       0.0055282384409357545,
+       0.005735660723366729
+      ],
+      "gap_recovered": 0.2101713964596798
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 10844,
+      "error_rate": 0.005422,
+      "wilson95": [
+       0.005321170848539106,
+       0.005524729118656236
+      ],
+      "gap_recovered": 0.3276201180106773
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 10095,
+      "error_rate": 0.0050475,
+      "wilson95": [
+       0.004950230610318913,
+       0.005146670795552866
+      ],
+      "gap_recovered": 0.5380724922731105
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 9541,
+      "error_rate": 0.0047705,
+      "wilson95": [
+       0.004675950707257765,
+       0.004866951762735169
+      ],
+      "gap_recovered": 0.6937341949985953
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 9076,
+      "error_rate": 0.004538,
+      "wilson95": [
+       0.004445796308447358,
+       0.004632107054715862
+      ],
+      "gap_recovered": 0.8243888732790108
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 8672,
+      "error_rate": 0.004336,
+      "wilson95": [
+       0.004245884146869274,
+       0.004428019992295655
+      ],
+      "gap_recovered": 0.9379039055914585
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 8496,
+      "error_rate": 0.004248,
+      "wilson95": [
+       0.004158809087192032,
+       0.004339095390033048
+      ],
+      "gap_recovered": 0.9873559988760888
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8453,
+      "error_rate": 0.0042265,
+      "wilson95": [
+       0.004137536537803819,
+       0.004317368022015503
+      ],
+      "gap_recovered": 0.9994380443944928
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "learned+disagree": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 12010,
+      "error_rate": 0.006005,
+      "wilson95": [
+       0.005898869368891152,
+       0.006113028358655692
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 11327,
+      "error_rate": 0.0056635,
+      "wilson95": [
+       0.005560441243589974,
+       0.005768457795860752
+      ],
+      "gap_recovered": 0.1919078392806967
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 10789,
+      "error_rate": 0.0053945,
+      "wilson95": [
+       0.005293927911327755,
+       0.005496972161511385
+      ],
+      "gap_recovered": 0.34307389716212416
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 9957,
+      "error_rate": 0.0049785,
+      "wilson95": [
+       0.004881900947230799,
+       0.005077000723710872
+      ],
+      "gap_recovered": 0.5768474290531046
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 8953,
+      "error_rate": 0.0044765,
+      "wilson95": [
+       0.004384926885935059,
+       0.004569976713486107
+      ],
+      "gap_recovered": 0.8589491430177019
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 8728,
+      "error_rate": 0.004364,
+      "wilson95": [
+       0.004273591844852411,
+       0.004456312186747924
+      ],
+      "gap_recovered": 0.9221691486372579
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 8595,
+      "error_rate": 0.0042975,
+      "wilson95": [
+       0.004207787627413731,
+       0.004389116659652513
+      ],
+      "gap_recovered": 0.9595391964034841
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 8509,
+      "error_rate": 0.0042545,
+      "wilson95": [
+       0.0041652404378452745,
+       0.004345664014409452
+      ],
+      "gap_recovered": 0.9837032874402925
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 8454,
+      "error_rate": 0.004227,
+      "wilson95": [
+       0.004138031241610691,
+       0.0043178733162878334
+      ],
+      "gap_recovered": 0.9991570665917394
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8450,
+      "error_rate": 0.004225,
+      "wilson95": [
+       0.004136052428286629,
+       0.004315852137295081
+      ],
+      "gap_recovered": 1.000280977802754
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "oracle": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 12010,
+      "error_rate": 0.006005,
+      "wilson95": [
+       0.005898869368891152,
+       0.006113028358655692
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 11480,
+      "error_rate": 0.00574,
+      "wilson95": [
+       0.005636245091579565,
+       0.0058456536539893255
+      ],
+      "gap_recovered": 0.1489182354593985
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 10976,
+      "error_rate": 0.005488,
+      "wilson95": [
+       0.005386556587708801,
+       0.0055913431259414295
+      ],
+      "gap_recovered": 0.29053104804720437
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 9910,
+      "error_rate": 0.004955,
+      "wilson95": [
+       0.004858630325465244,
+       0.005053271435753853
+      ],
+      "gap_recovered": 0.5900533857825231
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ]
+   },
+   "random_expectation": [
+    {
+     "fraction": 0.0,
+     "error_rate": 0.006005
+    },
+    {
+     "fraction": 0.0005,
+     "error_rate": 0.00600411025
+    },
+    {
+     "fraction": 0.001,
+     "error_rate": 0.0060032205
+    },
+    {
+     "fraction": 0.002,
+     "error_rate": 0.006001441
+    },
+    {
+     "fraction": 0.005,
+     "error_rate": 0.0059961025
+    },
+    {
+     "fraction": 0.01,
+     "error_rate": 0.005987205
+    },
+    {
+     "fraction": 0.02,
+     "error_rate": 0.00596941
+    },
+    {
+     "fraction": 0.05,
+     "error_rate": 0.005916025
+    },
+    {
+     "fraction": 0.1,
+     "error_rate": 0.00582705
+    },
+    {
+     "fraction": 0.2,
+     "error_rate": 0.0056491
+    },
+    {
+     "fraction": 0.5,
+     "error_rate": 0.00511525
+    },
+    {
+     "fraction": 1.0,
+     "error_rate": 0.0042255
+    }
+   ],
+   "paired_tests": {
+    "0.01": {
+     "best_free": "disagree",
+     "best_free_vs_random": {
+      "only_a_wrong": 788,
+      "only_b_wrong": 3549,
+      "p_value": 0.0,
+      "a_rate": 0.004606,
+      "b_rate": 0.0059865
+     },
+     "best_free_vs_tesseract": {
+      "only_a_wrong": 1589,
+      "only_b_wrong": 828,
+      "p_value": 8.465129922472321e-55,
+      "a_rate": 0.004606,
+      "b_rate": 0.0042255
+     },
+     "learned_vs_best_free": {
+      "only_a_wrong": 1708,
+      "only_b_wrong": 1379,
+      "p_value": 3.4447964295677724e-09,
+      "a_rate": 0.0047705,
+      "b_rate": 0.004606
+     },
+     "learned+disagree_vs_best_free": {
+      "only_a_wrong": 591,
+      "only_b_wrong": 1075,
+      "p_value": 9.503642727582278e-33,
+      "a_rate": 0.004364,
+      "b_rate": 0.004606
+     }
+    },
+    "0.05": {
+     "best_free": "disagree",
+     "best_free_vs_random": {
+      "only_a_wrong": 1064,
+      "only_b_wrong": 3916,
+      "p_value": 0.0,
+      "a_rate": 0.004482,
+      "b_rate": 0.005908
+     },
+     "best_free_vs_tesseract": {
+      "only_a_wrong": 1058,
+      "only_b_wrong": 545,
+      "p_value": 4.486510290455883e-38,
+      "a_rate": 0.004482,
+      "b_rate": 0.0042255
+     },
+     "learned_vs_best_free": {
+      "only_a_wrong": 781,
+      "only_b_wrong": 1073,
+      "p_value": 1.2701131722423208e-11,
+      "a_rate": 0.004336,
+      "b_rate": 0.004482
+     },
+     "learned+disagree_vs_best_free": {
+      "only_a_wrong": 571,
+      "only_b_wrong": 1026,
+      "p_value": 2.6733154443830346e-30,
+      "a_rate": 0.0042545,
+      "b_rate": 0.004482
+     }
+    },
+    "0.2": {
+     "best_free": "disagree",
+     "best_free_vs_random": {
+      "only_a_wrong": 1210,
+      "only_b_wrong": 3885,
+      "p_value": 6e-323,
+      "a_rate": 0.0043295,
+      "b_rate": 0.005667
+     },
+     "best_free_vs_tesseract": {
+      "only_a_wrong": 396,
+      "only_b_wrong": 188,
+      "p_value": 4.781891893643785e-18,
+      "a_rate": 0.0043295,
+      "b_rate": 0.0042255
+     },
+     "learned_vs_best_free": {
+      "only_a_wrong": 194,
+      "only_b_wrong": 400,
+      "p_value": 1.9401996086216212e-17,
+      "a_rate": 0.0042265,
+      "b_rate": 0.0043295
+     },
+     "learned+disagree_vs_best_free": {
+      "only_a_wrong": 190,
+      "only_b_wrong": 399,
+      "p_value": 4.612783655821292e-18,
+      "a_rate": 0.004225,
+      "b_rate": 0.0043295
+     }
+    }
+   }
+  },
+  "correlated_matching": {
+   "base_error_rate": 0.0052245,
+   "tesseract_error_rate": 0.0042255,
+   "base_vs_tesseract_differ_fraction": 0.002315,
+   "signals": {
+    "disagree": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 10449,
+      "error_rate": 0.0052245,
+      "wilson95": [
+       0.005125532023246766,
+       0.005325368702663119
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 10273,
+      "error_rate": 0.0051365,
+      "wilson95": [
+       0.005038372804030495,
+       0.00523652825993954
+      ],
+      "gap_recovered": 0.0880880880880885
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 10074,
+      "error_rate": 0.005037,
+      "wilson95": [
+       0.004939832316785077,
+       0.005136069129423425
+      ],
+      "gap_recovered": 0.18768768768768787
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 9725,
+      "error_rate": 0.0048625,
+      "wilson95": [
+       0.0047670386034656875,
+       0.004959863513100726
+      ],
+      "gap_recovered": 0.36236236236236274
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 9301,
+      "error_rate": 0.0046505,
+      "wilson95": [
+       0.004557153919509558,
+       0.004745749011474492
+      ],
+      "gap_recovered": 0.5745745745745745
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 9212,
+      "error_rate": 0.004606,
+      "wilson95": [
+       0.004513104105032425,
+       0.004700798996902496
+      ],
+      "gap_recovered": 0.6191191191191193
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 9114,
+      "error_rate": 0.004557,
+      "wilson95": [
+       0.004464602372561124,
+       0.004651300917611836
+      ],
+      "gap_recovered": 0.6681681681681679
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 8964,
+      "error_rate": 0.004482,
+      "wilson95": [
+       0.004390370314823474,
+       0.004575533263468932
+      ],
+      "gap_recovered": 0.7432432432432434
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 8842,
+      "error_rate": 0.004421,
+      "wilson95": [
+       0.004329999722068271,
+       0.004513904090561285
+      ],
+      "gap_recovered": 0.8043043043043048
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8659,
+      "error_rate": 0.0043295,
+      "wilson95": [
+       0.004239452139291045,
+       0.004421452024844235
+      ],
+      "gap_recovered": 0.8958958958958959
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8465,
+      "error_rate": 0.0042325,
+      "wilson95": [
+       0.004143473004405552,
+       0.004323431532364214
+      ],
+      "gap_recovered": 0.9929929929929929
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "corr_weight": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 10449,
+      "error_rate": 0.0052245,
+      "wilson95": [
+       0.005125532023246766,
+       0.005325368702663119
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 10416,
+      "error_rate": 0.005208,
+      "wilson95": [
+       0.0051091891187449055,
+       0.005308711670551258
+      ],
+      "gap_recovered": 0.01651651651651654
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 10374,
+      "error_rate": 0.005187,
+      "wilson95": [
+       0.0050883894244223744,
+       0.0052875114455472345
+      ],
+      "gap_recovered": 0.037537537537537746
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 10324,
+      "error_rate": 0.005162,
+      "wilson95": [
+       0.005063628421176756,
+       0.005262272544832668
+      ],
+      "gap_recovered": 0.06256256256256262
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 10220,
+      "error_rate": 0.00511,
+      "wilson95": [
+       0.00501212742401476,
+       0.00520977374175748
+      ],
+      "gap_recovered": 0.11461461461461464
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 10085,
+      "error_rate": 0.0050425,
+      "wilson95": [
+       0.0049452790285644515,
+       0.005141622396515291
+      ],
+      "gap_recovered": 0.18218218218218207
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 9873,
+      "error_rate": 0.0049365,
+      "wilson95": [
+       0.004840311288384906,
+       0.005034590543903653
+      ],
+      "gap_recovered": 0.2882882882882884
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 9523,
+      "error_rate": 0.0047615,
+      "wilson95": [
+       0.004667040411988948,
+       0.004857862092578322
+      ],
+      "gap_recovered": 0.4634634634634634
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 9227,
+      "error_rate": 0.0046135,
+      "wilson95": [
+       0.004520528077098048,
+       0.0047083749960249305
+      ],
+      "gap_recovered": 0.6116116116116113
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8838,
+      "error_rate": 0.004419,
+      "wilson95": [
+       0.004328020432619703,
+       0.0045118833876930395
+      ],
+      "gap_recovered": 0.8063063063063062
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8474,
+      "error_rate": 0.004237,
+      "wilson95": [
+       0.004147925384274203,
+       0.004327979135208396
+      ],
+      "gap_recovered": 0.9884884884884882
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "plain_weight": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 10449,
+      "error_rate": 0.0052245,
+      "wilson95": [
+       0.005125532023246766,
+       0.005325368702663119
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 10407,
+      "error_rate": 0.0052035,
+      "wilson95": [
+       0.005104732006816739,
+       0.005304168799766591
+      ],
+      "gap_recovered": 0.02102102102102121
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 10384,
+      "error_rate": 0.005192,
+      "wilson95": [
+       0.005093341695302659,
+       0.0052925591554589865
+      ],
+      "gap_recovered": 0.032532532532532944
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 10333,
+      "error_rate": 0.0051665,
+      "wilson95": [
+       0.005068085358462885,
+       0.005266815590259373
+      ],
+      "gap_recovered": 0.05805805805805796
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 10224,
+      "error_rate": 0.005112,
+      "wilson95": [
+       0.005014108184062052,
+       0.005211792974027005
+      ],
+      "gap_recovered": 0.11261261261261238
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 10073,
+      "error_rate": 0.0050365,
+      "wilson95": [
+       0.0049393371626327235,
+       0.005135564285496575
+      ],
+      "gap_recovered": 0.188188188188188
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 9879,
+      "error_rate": 0.0049395,
+      "wilson95": [
+       0.004843281919701484,
+       0.005037619901062299
+      ],
+      "gap_recovered": 0.28528528528528496
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 9541,
+      "error_rate": 0.0047705,
+      "wilson95": [
+       0.004675950707257765,
+       0.004866951762735169
+      ],
+      "gap_recovered": 0.4544544544544549
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 9214,
+      "error_rate": 0.004607,
+      "wilson95": [
+       0.0045140939643510845,
+       0.004701809133742245
+      ],
+      "gap_recovered": 0.6181181181181182
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8823,
+      "error_rate": 0.0044115,
+      "wilson95": [
+       0.004320598139506357,
+       0.004504305709618329
+      ],
+      "gap_recovered": 0.8138138138138142
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8479,
+      "error_rate": 0.0042395,
+      "wilson95": [
+       0.004150398939709251,
+       0.004330505570169367
+      ],
+      "gap_recovered": 0.9859859859859859
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "n_events": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 10449,
+      "error_rate": 0.0052245,
+      "wilson95": [
+       0.005125532023246766,
+       0.005325368702663119
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 10425,
+      "error_rate": 0.0052125,
+      "wilson95": [
+       0.005113646249485331,
+       0.005313254522523667
+      ],
+      "gap_recovered": 0.012012012012011871
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 10419,
+      "error_rate": 0.0052095,
+      "wilson95": [
+       0.00511067482690266,
+       0.005310225956631115
+      ],
+      "gap_recovered": 0.015015015015015273
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 10389,
+      "error_rate": 0.0051945,
+      "wilson95": [
+       0.00509581783949435,
+       0.005295083001663314
+      ],
+      "gap_recovered": 0.03003003003002968
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 10327,
+      "error_rate": 0.0051635,
+      "wilson95": [
+       0.0050651140648219194,
+       0.0052637868954251155
+      ],
+      "gap_recovered": 0.06106106106106136
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 10228,
+      "error_rate": 0.005114,
+      "wilson95": [
+       0.005016088947929946,
+       0.005213812202475924
+      ],
+      "gap_recovered": 0.11061061061061098
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 10084,
+      "error_rate": 0.005042,
+      "wilson95": [
+       0.004944783871728846,
+       0.005141117555271693
+      ],
+      "gap_recovered": 0.18268268268268306
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 9802,
+      "error_rate": 0.004901,
+      "wilson95": [
+       0.0048051595077243815,
+       0.004998742460940717
+      ],
+      "gap_recovered": 0.32382382382382385
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 9497,
+      "error_rate": 0.0047485,
+      "wilson95": [
+       0.004654170137413743,
+       0.00484473241709423
+      ],
+      "gap_recovered": 0.4764764764764764
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 9156,
+      "error_rate": 0.004578,
+      "wilson95": [
+       0.004485388498501603,
+       0.004672514710997911
+      ],
+      "gap_recovered": 0.6471471471471476
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8592,
+      "error_rate": 0.004296,
+      "wilson95": [
+       0.004206303384405512,
+       0.004387600908423122
+      ],
+      "gap_recovered": 0.9294294294294292
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "random": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 10449,
+      "error_rate": 0.0052245,
+      "wilson95": [
+       0.005125532023246766,
+       0.005325368702663119
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 10447,
+      "error_rate": 0.0052235,
+      "wilson95": [
+       0.005124541537008234,
+       0.005324359192743245
+      ],
+      "gap_recovered": 0.001001001001001134
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 10444,
+      "error_rate": 0.005222,
+      "wilson95": [
+       0.005123055809384687,
+       0.0053228449261291805
+      ],
+      "gap_recovered": 0.002502502502502401
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 10441,
+      "error_rate": 0.0052205,
+      "wilson95": [
+       0.005121570083843036,
+       0.0053213306574332216
+      ],
+      "gap_recovered": 0.004004004004003667
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 10437,
+      "error_rate": 0.0052185,
+      "wilson95": [
+       0.005119589119694212,
+       0.005319311629265229
+      ],
+      "gap_recovered": 0.006006006006005936
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 10410,
+      "error_rate": 0.005205,
+      "wilson95": [
+       0.005106217708701046,
+       0.005305683092119896
+      ],
+      "gap_recovered": 0.019519519519519073
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 10384,
+      "error_rate": 0.005192,
+      "wilson95": [
+       0.005093341695302659,
+       0.0052925591554589865
+      ],
+      "gap_recovered": 0.032532532532532944
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 10320,
+      "error_rate": 0.00516,
+      "wilson95": [
+       0.005061647566278192,
+       0.005260253407414418
+      ],
+      "gap_recovered": 0.0645645645645649
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 10212,
+      "error_rate": 0.005106,
+      "wilson95": [
+       0.005008165915390919,
+       0.005205735265747693
+      ],
+      "gap_recovered": 0.11861861861861832
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 10023,
+      "error_rate": 0.0050115,
+      "wilson95": [
+       0.004914579767060415,
+       0.0051103217771087004
+      ],
+      "gap_recovered": 0.21321321321321288
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 9402,
+      "error_rate": 0.004701,
+      "wilson95": [
+       0.00460714567188067,
+       0.004796757065102954
+      ],
+      "gap_recovered": 0.5240240240240237
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "learned": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 10449,
+      "error_rate": 0.0052245,
+      "wilson95": [
+       0.005125532023246766,
+       0.005325368702663119
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 10317,
+      "error_rate": 0.0051585,
+      "wilson95": [
+       0.005060161927576699,
+       0.0052587390518782995
+      ],
+      "gap_recovered": 0.06606606606606616
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 10208,
+      "error_rate": 0.005104,
+      "wilson95": [
+       0.005006185166818837,
+       0.00520371602200296
+      ],
+      "gap_recovered": 0.12062062062062058
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 10069,
+      "error_rate": 0.0050345,
+      "wilson95": [
+       0.00493735654846516,
+       0.0051335449073473234
+      ],
+      "gap_recovered": 0.1901901901901903
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 9730,
+      "error_rate": 0.004865,
+      "wilson95": [
+       0.004769513940738159,
+       0.0049623881662242755
+      ],
+      "gap_recovered": 0.35985985985985947
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 9454,
+      "error_rate": 0.004727,
+      "wilson95": [
+       0.004632885079128176,
+       0.004823017557974039
+      ],
+      "gap_recovered": 0.4979979979979977
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 9112,
+      "error_rate": 0.004556,
+      "wilson95": [
+       0.0044636125694857195,
+       0.004650290724528834
+      ],
+      "gap_recovered": 0.669169169169169
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 8737,
+      "error_rate": 0.0043685,
+      "wilson95": [
+       0.004278044956430444,
+       0.004460859057882725
+      ],
+      "gap_recovered": 0.856856856856857
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 8510,
+      "error_rate": 0.004255,
+      "wilson95": [
+       0.0041657351593264585,
+       0.004346169291007474
+      ],
+      "gap_recovered": 0.9704704704704704
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8456,
+      "error_rate": 0.004228,
+      "wilson95": [
+       0.004139020650175817,
+       0.004318883903881116
+      ],
+      "gap_recovered": 0.9974974974974976
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "learned+disagree": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 10449,
+      "error_rate": 0.0052245,
+      "wilson95": [
+       0.005125532023246766,
+       0.005325368702663119
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 10414,
+      "error_rate": 0.005207,
+      "wilson95": [
+       0.0051081986478009305,
+       0.005307702145336825
+      ],
+      "gap_recovered": 0.017517517517517674
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 10314,
+      "error_rate": 0.005157,
+      "wilson95": [
+       0.005058676290995454,
+       0.005257224694221934
+      ],
+      "gap_recovered": 0.06756756756756743
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 9968,
+      "error_rate": 0.004984,
+      "wilson95": [
+       0.004887347342347538,
+       0.005082554307465372
+      ],
+      "gap_recovered": 0.24074074074074103
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 8953,
+      "error_rate": 0.0044765,
+      "wilson95": [
+       0.004384926885935059,
+       0.004569976713486107
+      ],
+      "gap_recovered": 0.7487487487487492
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 8728,
+      "error_rate": 0.004364,
+      "wilson95": [
+       0.004273591844852411,
+       0.004456312186747924
+      ],
+      "gap_recovered": 0.8613613613613617
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 8595,
+      "error_rate": 0.0042975,
+      "wilson95": [
+       0.004207787627413731,
+       0.004389116659652513
+      ],
+      "gap_recovered": 0.9279279279279279
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 8509,
+      "error_rate": 0.0042545,
+      "wilson95": [
+       0.0041652404378452745,
+       0.004345664014409452
+      ],
+      "gap_recovered": 0.9709709709709714
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 8454,
+      "error_rate": 0.004227,
+      "wilson95": [
+       0.004138031241610691,
+       0.0043178733162878334
+      ],
+      "gap_recovered": 0.9984984984984987
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8450,
+      "error_rate": 0.004225,
+      "wilson95": [
+       0.004136052428286629,
+       0.004315852137295081
+      ],
+      "gap_recovered": 1.000500500500501
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ],
+    "oracle": [
+     {
+      "fraction": 0.0,
+      "escalated": 0,
+      "errors": 10449,
+      "error_rate": 0.0052245,
+      "wilson95": [
+       0.005125532023246766,
+       0.005325368702663119
+      ],
+      "gap_recovered": 0.0
+     },
+     {
+      "fraction": 0.0005,
+      "escalated": 1000,
+      "errors": 9973,
+      "error_rate": 0.0049865,
+      "wilson95": [
+       0.004889822986414351,
+       0.005085078653794578
+      ],
+      "gap_recovered": 0.23823823823823864
+     },
+     {
+      "fraction": 0.001,
+      "escalated": 2000,
+      "errors": 9551,
+      "error_rate": 0.0047755,
+      "wilson95": [
+       0.004680900908375513,
+       0.004872001542409459
+      ],
+      "gap_recovered": 0.44944944944944926
+     },
+     {
+      "fraction": 0.002,
+      "escalated": 4000,
+      "errors": 8729,
+      "error_rate": 0.0043645,
+      "wilson95": [
+       0.004274086633818867,
+       0.0044568173958606724
+      ],
+      "gap_recovered": 0.8608608608608607
+     },
+     {
+      "fraction": 0.005,
+      "escalated": 10000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.01,
+      "escalated": 20000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.02,
+      "escalated": 40000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.05,
+      "escalated": 100000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.1,
+      "escalated": 200000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.2,
+      "escalated": 400000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 0.5,
+      "escalated": 1000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     },
+     {
+      "fraction": 1.0,
+      "escalated": 2000000,
+      "errors": 8451,
+      "error_rate": 0.0042255,
+      "wilson95": [
+       0.00413654713114173,
+       0.0043163574325191835
+      ],
+      "gap_recovered": 1.0
+     }
+    ]
+   },
+   "random_expectation": [
+    {
+     "fraction": 0.0,
+     "error_rate": 0.0052245
+    },
+    {
+     "fraction": 0.0005,
+     "error_rate": 0.0052240005
+    },
+    {
+     "fraction": 0.001,
+     "error_rate": 0.005223501
+    },
+    {
+     "fraction": 0.002,
+     "error_rate": 0.005222502
+    },
+    {
+     "fraction": 0.005,
+     "error_rate": 0.005219505
+    },
+    {
+     "fraction": 0.01,
+     "error_rate": 0.00521451
+    },
+    {
+     "fraction": 0.02,
+     "error_rate": 0.00520452
+    },
+    {
+     "fraction": 0.05,
+     "error_rate": 0.00517455
+    },
+    {
+     "fraction": 0.1,
+     "error_rate": 0.0051246
+    },
+    {
+     "fraction": 0.2,
+     "error_rate": 0.0050247
+    },
+    {
+     "fraction": 0.5,
+     "error_rate": 0.004725
+    },
+    {
+     "fraction": 1.0,
+     "error_rate": 0.0042255
+    }
+   ],
+   "paired_tests": {
+    "0.01": {
+     "best_free": "disagree",
+     "best_free_vs_random": {
+      "only_a_wrong": 505,
+      "only_b_wrong": 1703,
+      "p_value": 5.1770954838231674e-151,
+      "a_rate": 0.004606,
+      "b_rate": 0.005205
+     },
+     "best_free_vs_tesseract": {
+      "only_a_wrong": 1589,
+      "only_b_wrong": 828,
+      "p_value": 8.465129922472321e-55,
+      "a_rate": 0.004606,
+      "b_rate": 0.0042255
+     },
+     "learned_vs_best_free": {
+      "only_a_wrong": 1564,
+      "only_b_wrong": 1322,
+      "p_value": 7.169851609877763e-06,
+      "a_rate": 0.004727,
+      "b_rate": 0.004606
+     },
+     "learned+disagree_vs_best_free": {
+      "only_a_wrong": 591,
+      "only_b_wrong": 1075,
+      "p_value": 9.503642727582278e-33,
+      "a_rate": 0.004364,
+      "b_rate": 0.004606
+     }
+    },
+    "0.05": {
+     "best_free": "disagree",
+     "best_free_vs_random": {
+      "only_a_wrong": 792,
+      "only_b_wrong": 2148,
+      "p_value": 4.296146958723025e-143,
+      "a_rate": 0.004482,
+      "b_rate": 0.00516
+     },
+     "best_free_vs_tesseract": {
+      "only_a_wrong": 1058,
+      "only_b_wrong": 545,
+      "p_value": 4.486510290455883e-38,
+      "a_rate": 0.004482,
+      "b_rate": 0.0042255
+     },
+     "learned_vs_best_free": {
+      "only_a_wrong": 851,
+      "only_b_wrong": 1078,
+      "p_value": 2.585951860915559e-07,
+      "a_rate": 0.0043685,
+      "b_rate": 0.004482
+     },
+     "learned+disagree_vs_best_free": {
+      "only_a_wrong": 571,
+      "only_b_wrong": 1026,
+      "p_value": 2.6733154443830346e-30,
+      "a_rate": 0.0042545,
+      "b_rate": 0.004482
+     }
+    },
+    "0.2": {
+     "best_free": "disagree",
+     "best_free_vs_random": {
+      "only_a_wrong": 994,
+      "only_b_wrong": 2358,
+      "p_value": 4.197602019360101e-126,
+      "a_rate": 0.0043295,
+      "b_rate": 0.0050115
+     },
+     "best_free_vs_tesseract": {
+      "only_a_wrong": 396,
+      "only_b_wrong": 188,
+      "p_value": 4.781891893643785e-18,
+      "a_rate": 0.0043295,
+      "b_rate": 0.0042255
+     },
+     "learned_vs_best_free": {
+      "only_a_wrong": 197,
+      "only_b_wrong": 400,
+      "p_value": 6.917318071156251e-17,
+      "a_rate": 0.004228,
+      "b_rate": 0.0043295
+     },
+     "learned+disagree_vs_best_free": {
+      "only_a_wrong": 190,
+      "only_b_wrong": 399,
+      "p_value": 4.612783655821292e-18,
+      "a_rate": 0.004225,
+      "b_rate": 0.0043295
+     }
+    }
+   }
+  }
+ },
+ "wall_seconds": 5201.6
+}
