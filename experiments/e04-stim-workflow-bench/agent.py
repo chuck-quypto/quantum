@@ -3,6 +3,7 @@
     python agent.py --setup bare                     # one reply per task, no tools
     python agent.py --setup repair --families dec    # agent may run and fix its code
     python agent.py --agent gemini --model gemini-3-pro
+    python agent.py --suite v2 --setup bare          # version 2 tasks
 
 Solutions land in results/e04/<label>/<task-id>.py, the score in score.json, costs in the ledger.
 """
@@ -15,12 +16,11 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import run as bench  # noqa: E402
-import tasks as task_defs  # noqa: E402
+import run as bench
 
-from qwb.agents import run_agent  # noqa: E402
-from qwb.ledger import Entry, Ledger  # noqa: E402
-from qwb.referees.stats import wilson  # noqa: E402
+from qwb.agents import run_agent
+from qwb.ledger import Entry, Ledger
+from qwb.referees.stats import wilson
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -33,12 +33,14 @@ def main() -> None:
     ap.add_argument("--families", nargs="*", help="task id prefixes, e.g. gen dec fix")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--timeout", type=float, default=600)
+    ap.add_argument("--suite", default="v1", choices=sorted(bench.SUITES))
     a = ap.parse_args()
 
-    label = f"{a.agent}-{a.model or 'default'}-{a.setup}"
+    task_defs, expected_path = bench.suite(a.suite)
+    label = f"{a.agent}-{a.model or 'default'}-{a.setup}" + ("" if a.suite == "v1" else f"-{a.suite}")
     out = ROOT / "results" / "e04" / label
     out.mkdir(parents=True, exist_ok=True)
-    expected = json.loads(bench.EXPECTED.read_text())
+    expected = json.loads(expected_path.read_text())
     todo = [t for t in task_defs.build() if not a.families or t.id.split("-")[0] in a.families]
     todo = todo[: a.limit or None]
     ledger, rows = Ledger(), []

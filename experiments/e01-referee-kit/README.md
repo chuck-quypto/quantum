@@ -2,6 +2,8 @@
 
 The frontier-lab results of autumn 2026 all ran one loop: a model proposes a circuit, an independent checker scores it. This experiment builds a small open version of that loop for reversible arithmetic and runs it with models anyone can use.
 
+Status: **Pilot.** The referee and loop work; one search run on one task with one model (model name not recorded). The [code review](../../docs/reviews/2026-12-15-code-review.md) (H2) found that the referee can be gamed by a candidate that subclasses `ReversibleCircuit` and reports its own cost; the committed best candidate does not do this and was re-verified on 2 million extra inputs. Fix the referee before any longer search.
+
 ## What is here
 
 - `tasks.py` defines three tasks with fixed qubit layouts: an adder, a comparator and a popcount (count the ones in a bit string).

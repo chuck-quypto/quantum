@@ -1,6 +1,6 @@
 # AI × Quantum Field Map
 
-As of 4 December 2026. Generated from `report/data.js`; edit that file and run `node report/build.js`.
+As of 4 December 2026 (research snapshot; the experiment and article lists were updated on 15 December 2026, the research sections were not). Generated from `report/data.js`; edit that file and run `node report/build.js`.
 
 ## Four findings
 
@@ -413,6 +413,7 @@ Yes. A single repository with a shared core environment covers circuits, error c
 
 - Every experiment has a referee that does not depend on the model being tested.
 - Every quantum result ships with a tuned classical baseline, repeated seeds and a shuffled-label or ablated control.
+- No method is reported as failing until the harness has shown it working somewhere (a positive control): its published number, its own training distribution, or a fit to the training set that carries over to held-out data.
 - Every run writes its cost to the ledger. Published results include it.
 - No agent submits to hardware without passing the budget guard. No pay-as-you-go instance is attached by default.
 - Model-written tests are never the only check on model-written quantum code.
@@ -586,8 +587,10 @@ Thread E · stretch
 3. **What does 290 times cheaper mean?.** A guide to reading fault-tolerant resource claims, built around one routine that two papers improved by very different factors. Introduces Toffoli counts, logical qubits, and what a cost metric leaves out. Draws on: E2, E1.
 4. **Can a laptop decoder beat matching?.** Error-correction decoding from first principles, what AlphaQubit 2 and its rivals really achieved, and what happened when we trained a small one with fair baselines. Draws on: E5, E6.
 5. **If you can train it, can you simulate it?.** Quantum machine learning for people who know machine learning. Barren plateaus, dequantization, the claims that fell and the narrow ones still standing, with a replication readers can run. Draws on: E8, E9, E10.
-6. **Do quantum coding benchmarks measure anything?.** Saturated scores, a benchmark that never ran its tests, models that cannot be told apart statistically, and our own measurement of whether MCP servers and skills help. Draws on: E3, E4.
-7. **Ten free minutes on a quantum computer.** What real hardware teaches that simulators do not, how to spend a tiny budget well, and what happened when an agent was given a target and a time limit. Draws on: E9, E11.
+6. **Fine-tuning a small decoder on real Google Willow data.** Classical and neural decoders on Google's public Willow hardware shots, and what it takes to give a neural decoder a fair attempt. Draws on: E6.
+7. **Do quantum coding benchmarks measure anything?.** Saturated scores, a benchmark that never ran its tests, models that cannot be told apart statistically, and our own measurement of whether MCP servers and skills help. Draws on: E3, E4.
+8. **Does IBM's local AI transpiler beat Qiskit?.** A gate-count, depth and compile-time comparison. The first version was withdrawn because the metric counted untranslated gates; it will be rewritten from a corrected benchmark. Draws on: E12.
+9. **Ten free minutes on a quantum computer.** What real hardware teaches that simulators do not, how to spend a tiny budget well, and what happened when an agent was given a target and a time limit. Draws on: E9, E11.
 
 ## Caveats on this map
 
@@ -595,4 +598,4 @@ Thread E · stretch
 - Model names in late 2026 papers are reproduced as the sources print them.
 - A few very recent arXiv identifiers should be rechecked before being cited in published writing.
 - Not covered to a citable standard: Pasqal and QuEra machine learning results, quantum natural language processing, quantum Boltzmann machines on hardware, and queue times on the IBM free plan.
-- Nothing was test-installed. Environment compatibility rests on each package's declared requirements.
+- When this map was written nothing had been test-installed. The workbench has since been installed and used for nine experiments; the root README and each experiment README hold the current state, and three reviews dated 15 December 2026 in docs/reviews/ correct several early results. The research sections here were not revised.

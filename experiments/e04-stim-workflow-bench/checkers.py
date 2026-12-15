@@ -159,4 +159,52 @@ def fixed(got, expected, params):
     return True, "fixed"
 
 
-CHECKERS = {f.__name__: f for f in (circuit_matches, handbuilt, exact, rate, rate_pair, ratio, band, sinter_table, fixed)}
+def dem_matches(got, expected, params):
+    """The candidate circuit's detector error model must equal the reference's (stored as text)."""
+    if not isinstance(got, stim.Circuit):
+        return False, "solve() did not return a stim.Circuit"
+    ref = stim.DetectorErrorModel(expected["dem"])
+    if (got.num_detectors, got.num_observables) != (expected["detectors"], expected["observables"]):
+        return False, "detector or observable count differs from the base circuit"
+    try:
+        dem = got.detector_error_model(decompose_errors=False, flatten_loops=True, approximate_disjoint_errors=True)
+    except ValueError as e:
+        return False, f"detector error model failed: {str(e)[:120]}"
+    if not dem.approx_equals(ref, atol=1e-9):
+        return False, "noise does not match the specification (detector error models differ)"
+    return True, "detector error model matches"
+
+
+def reordered(got, expected, params):
+    """Only whole CX layers (each with its DEPOLARIZE2 line) may move, between the CX slots of one round."""
+    if not isinstance(got, stim.Circuit):
+        return False, "solve() did not return a stim.Circuit"
+    orig = str(stim.Circuit(params["original"]).flattened()).splitlines()
+    new = str(got.flattened()).splitlines()
+    if len(orig) != len(new):
+        return False, "instruction count changed"
+    cx = [k for k, ln in enumerate(orig) if ln.startswith("CX")]
+    slots = set(cx) | {k + 1 for k in cx}
+    for k, (a, b) in enumerate(zip(orig, new)):
+        if k not in slots and a != b:
+            return False, f"line {k} changed: only CX layers may move"
+    canon = lambda ln: (ln.split()[0], tuple(sorted(zip(ln.split()[1::2], ln.split()[2::2]))))
+    for j in range(0, len(cx), 4):
+        block = cx[j:j + 4]
+        if sorted((canon(orig[k]), canon(orig[k + 1])) for k in block) != \
+                sorted((canon(new[k]), canon(new[k + 1])) for k in block):
+            return False, "CX layers were edited, not just reordered within a round"
+        if any(canon(new[k])[1] != canon(new[k + 1])[1] for k in block):
+            return False, "a DEPOLARIZE2 line no longer follows its CX line"
+    try:
+        got.detector_error_model(decompose_errors=True)
+    except ValueError as e:
+        return False, f"detectors are not deterministic: {str(e)[:100]}"
+    d = len(got.shortest_graphlike_error())
+    if d != params["distance"]:
+        return False, f"circuit-level distance is {d}"
+    return True, "repaired"
+
+
+CHECKERS = {f.__name__: f for f in (circuit_matches, handbuilt, exact, rate, rate_pair, ratio, band, sinter_table, fixed,
+                                    dem_matches, reordered)}

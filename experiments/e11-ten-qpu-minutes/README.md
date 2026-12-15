@@ -1,8 +1,8 @@
 # E11. An agent, ten QPU minutes, and a target
 
-Status: **Redone 15 December 2026** with a real fidelity estimate, three interleaved repeats, and an agent arm. The 11 December run below is kept for the record; its fidelity formula was wrong (see the end of this file).
+Status: **Complete as designed (15 December 2026).** Parity-oscillation fidelity, three interleaved repeats, and an agent arm, on `ibm_fez`. The 11 December pilot, whose fidelity formula was wrong, is kept below for the record.
 
-## The 15 December redo
+## The 15 December redo (workstream W6)
 
 **Question.** Given the device's current calibration data and a fixed QPU allowance, can a coding agent prepare a 12-qubit GHZ state on IBM hardware better than Qiskit's own compilation of the textbook circuits?
 
@@ -41,21 +41,35 @@ Raw counts: `results/e11/redo/ibm_fez/hardware-raw.json`; summary: `hardware-sum
 
 Reproduce: `redo.py agents|rehearse|run|analyze --backend ibm_fez` (the `run` step needs `QWB_ALLOW_QPU=1`; `--backend fake_fez` runs everything offline).
 
-## The 11 December run (superseded)
+## The 11 December pilot (superseded)
 
-Status: **Complete (11 December 2026).** 12-qubit GHZ state preparation on real 156-qubit IBM Heron hardware (`ibm_fez`, jobs `dce8tpvamn1s73ar6jfg` & `dce8tugm0k8s738m6280`, 4,096 shots each, ~14 QPU seconds via `BudgetGuard`). Raw results: `results/e11/ghz12-hardware.json`.
+> **Corrected 15 December 2026.** This experiment was planned as "an agent, ten QPU minutes, and a target": give an agent a target and a hard cap on QPU time and score its choices. What ran on 11 December is a fixed script with three hand-written strategies; the redo above adds the agent arm. The first version of this README also used F = ½(P(0…0) + P(1…1) + ⟨X^⊗12⟩) as a GHZ fidelity and said F > 0.5 certifies genuine 12-qubit entanglement. It does not: the product state |+⟩^⊗12 scores 0.5002 on that formula. The claims that depth beat gate count and that dynamical decoupling hurt are withdrawn too (reasons below). The "~14 QPU seconds" were fallback constants in `run.py`; IBM's measured usage, read back on 15 December, is 10 seconds (6 for the first job, 4 for the decoupling job). The raw counts stand. See the [consistency review](../../docs/reviews/2026-12-15-consistency-review.md) (C2, C5), the [code review](../../docs/reviews/2026-12-15-code-review.md) (C2, H1) and the [direction review](../../docs/reviews/2026-12-15-direction.md) (section 2.3).
 
-### Results (12-qubit GHZ on `ibm_fez`, 4,096 shots)
+The 11 December pilot: three single hardware runs, no repeats, no agent, no valid fidelity estimate. Raw results: `results/e11/ghz12-hardware.json` (jobs `dce8tpvamn1s73ar6jfg` and `dce8tugm0k8s738m6280`, 4,096 shots each, 10 QPU seconds as measured by IBM).
 
-The quantity reported in this run, $\frac{1}{2}(P(0^{12}) + P(1^{12}) + \langle X^{\otimes 12} \rangle)$, is **not** a fidelity or a lower bound on one (the product state $|+\rangle^{\otimes 12}$ scores 0.5), so it certifies nothing. The valid two-setting lower bound from the same counts is 0.393, 0.506 and 0.413. The table is kept as it was published.
+### Raw results (12-qubit GHZ, 4,096 shots, one job per row)
 
-| Strategy | `FakeTorino` noisy sim $F$ | **Real `ibm_fez` $F$** | Z-population | X-parity $\langle X^{\otimes 12} \rangle$ | Depth | 2Q gates |
-|---|---:|---:|---:|---:|---:|---:|
-| `linear_opt0` | 0.4700 | **0.5395** | 0.7070 | 0.3721 | 48 | 11 |
-| **`tree_opt3`** | **0.6045** | **0.6714** (+13.2 pts) | 0.6690 | **0.6738** | 39 | 30 |
-| `tree_opt3_dd` (`XY4`) | — | **0.6129** (-5.9 pts) | 0.6008 | 0.6250 | 39 | 30 |
+| Strategy | Z-population P(0…0)+P(1…1) | X-parity ⟨X^⊗12⟩ | Stabiliser lower bound on fidelity | Hardware depth | Hardware 2Q gates |
+|---|---:|---:|---:|---:|---:|
+| `linear_opt0` | 0.7070 | 0.3721 | 0.393 | 48 | 11 |
+| `tree_opt3` | 0.6690 | 0.6738 | 0.506 ± 0.009 | 39 | 30 |
+| `tree_opt3_dd` (`XY4`, separate job) | 0.6008 | 0.6250 | 0.413 | 39 | 30 |
 
-#### Findings as published, with corrections
-1. *(Withdrawn: the two arms differed in optimisation level and layout as well as shape. With both at level 3 in the redo, the chain beat the tree, 0.735 against 0.663.)* **Depth beat raw two-qubit gate count.** `tree_opt3` used more 2Q gates (`30` vs `11`) to route a log-depth tree onto heavy-hex, yet cutting depth (`39` vs `48`) nearly doubled X-basis phase coherence (`0.6738` vs `0.3721`) and lifted GHZ fidelity by **+13.2 percentage points** (`0.6714` vs `0.5395`).
-2. *(Withdrawn: two single runs in separate jobs. In the redo, interleaved and repeated, decoupling made no clear difference.)* **Blindly enabling `XY4` dynamical decoupling hurt.** On this short-depth 12-qubit circuit, `XY4` DD dropped fidelity by **5.9 points** (`0.6129` vs `0.6714`).
-3. **Budget discipline:** The real QPU usage of the E9 and E11 jobs was not recorded. The "~24 QPU seconds" first reported here was the sum of fallback constants in `run.py`, not IBM's measurement; the ledger entries are now marked unmeasured, and the guard now reads usage from IBM and refuses to invent it.
+The lower bound is the standard two-setting one, F ≥ P(0…0) + P(1…1) + ⟨X^⊗12⟩/2 − 1/2, which these two measured bases do support. No row is certified entangled: the best, `tree_opt3`, is 0.6 standard errors above 0.5. A real fidelity estimate needs parity oscillations (13 phase settings) or a stabiliser witness.
+
+The `FakeTorino` noisy simulation of `linear_opt0` and `tree_opt3` gave lower values than the real chip on both quantities (for example X-parity 0.351 and 0.515), which nobody has explained. The simulated `tree_opt3` compiled to a different circuit (depth 32, 26 two-qubit gates) from the hardware one.
+
+### What these runs can and cannot say
+
+- **They can say** that a 12-qubit GHZ circuit on `ibm_fez` puts about 0.60 to 0.71 of its population in the two ideal bit strings.
+- **Depth against gate count is confounded.** `linear_opt0` uses the trivial layout at optimisation level 0; `tree_opt3` uses noise-aware layout at level 3. Circuit shape, layout and optimisation level all change together, and the linear chain had the better Z-population.
+- **Decoupling is confounded with drift.** `tree_opt3_dd` ran in a separate job from `tree_opt3`, one run each, so the 5.9-point drop cannot be separated from calibration drift or shot noise.
+- **No agent chose anything.** The three strategies were written by hand.
+
+### Run the pilot
+
+Needs the `hardware` extra, `python-dotenv`, an IBM Quantum account saved locally, and `QWB_ALLOW_QPU=1` set by a person. Follow `.claude/skills/qpu-guard/SKILL.md` first.
+
+```
+uv run python experiments/e11-ten-qpu-minutes/run.py --backend ibm_fez
+```
