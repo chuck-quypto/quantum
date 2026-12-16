@@ -117,8 +117,8 @@ def finetune_one(
     eval_layout: dict | None = None,
     include_epoch0: bool = False,
     amp: bool = True,
-) -> tuple[nn.Module, float, float]:
-    """Fine-tune a copy of ``base_model``; return the best-on-validation model.
+) -> tuple[nn.Module, float, float, list[dict[str, float]]]:
+    """Fine-tune a copy of ``base_model``; return the best-on-validation model and the curve.
 
     ``det_tr`` is either one array (with ``obs_tr``) or a list of ``(layout, det, obs)`` groups,
     where ``layout`` comes from ``ntu_model.layout_tensors`` (None keeps the model's own).
@@ -145,6 +145,7 @@ def finetune_one(
     best_va_err = _val_err() if include_epoch0 else 1.0
     best_state = copy.deepcopy(model.state_dict())
     prior_seconds = 0.0
+    history: list[dict[str, float]] = [{"epoch": 0, "val_err": best_va_err}] if include_epoch0 else []
 
     if ckpt_path is not None and ckpt_path.exists():
         ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
@@ -156,6 +157,7 @@ def finetune_one(
         best_va_err = float(ckpt["best_va_err"])
         best_state = ckpt["best_state"]
         prior_seconds = float(ckpt["run_seconds"])
+        history = list(ckpt.get("history", history))
         print(f"  resumed {ckpt_path.name} at ep {start_ep}/{epochs} (best_va={best_va_err:.5f})", flush=True)
 
     t_loop_start = time.perf_counter()
@@ -166,6 +168,7 @@ def finetune_one(
             perm = torch.randperm(len(det), generator=gen).numpy()
             plan += [(gi, perm[i : i + batch]) for i in range(0, len(perm), batch)]
         order = torch.randperm(len(plan), generator=gen).numpy() if len(groups) > 1 else range(len(plan))
+        loss_sum, loss_n = 0.0, 0
         for k in order:
             gi, j = plan[k]
             layout, det, obs = groups[gi]
@@ -177,6 +180,8 @@ def finetune_one(
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
                 loss = loss_fn(final_logits(model(x)).float(), y)
             loss.backward()
+            loss_sum += float(loss.detach()) * len(j)
+            loss_n += len(j)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             sched.step()
@@ -185,6 +190,8 @@ def finetune_one(
             best_va_err = va_err
             best_state = copy.deepcopy(model.state_dict())
         run_seconds = prior_seconds + (time.perf_counter() - t_loop_start)
+        history.append({"epoch": ep + 1, "val_err": va_err, "train_loss": loss_sum / max(1, loss_n),
+                        "seconds": round(run_seconds, 1)})
         if ckpt_path is not None:
             _save_torch_atomic(
                 ckpt_path,
@@ -197,6 +204,7 @@ def finetune_one(
                     "best_va_err": best_va_err,
                     "best_state": best_state,
                     "run_seconds": run_seconds,
+                    "history": history,
                 },
             )
         print(f"  ep {ep + 1}/{epochs} val_err={va_err:.5f} (best={best_va_err:.5f}, {run_seconds:.0f}s)", flush=True)
@@ -205,7 +213,7 @@ def finetune_one(
     model.load_state_dict(best_state)
     if eval_layout is not None:
         use_layout(model, eval_layout)
-    return model, best_va_err, total_seconds
+    return model, best_va_err, total_seconds, history
 
 
 def _config_hash(args: argparse.Namespace) -> str:
@@ -237,6 +245,8 @@ def main() -> None:
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--label", default="d7-z-r10-fixed")
     ap.add_argument("--no-ledger", action="store_true")
+    ap.add_argument("--save-dir", type=Path, default=None,
+                    help="keep each run's best weights and its test/val logits here (for paired_eval.py)")
     args = ap.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9._-]+", args.label):
         raise ValueError(f"Invalid --label {args.label!r}")
@@ -291,12 +301,19 @@ def main() -> None:
         progress["elapsed_seconds_prior"] = elapsed_prior + (time.perf_counter() - t_start)
         _write_json_atomic(progress_path, progress)
 
+    save_dir = args.save_dir
+    if save_dir is not None:
+        save_dir.mkdir(parents=True, exist_ok=True)
+
     zs_wrong_path = ckpt_dir / "zero_shot_wrong.npy"
     if progress["zero_shot"] is not None and zs_wrong_path.exists():
         zero_shot, w_zs = progress["zero_shot"], np.load(zs_wrong_path)
     else:
         t0 = time.perf_counter()
-        w_zs = (predict_logits(base_model, det_te, batch=args.eval_batch, device=args.device) >= 0) != y_te
+        zs_logits = predict_logits(base_model, det_te, batch=args.eval_batch, device=args.device)
+        w_zs = (zs_logits >= 0) != y_te
+        if save_dir is not None:
+            np.save(save_dir / "zero_shot-test-logits.npy", np.asarray(zs_logits, dtype=np.float32))
         zero_shot = {
             "error_rate": float(w_zs.mean()), "errors": int(w_zs.sum()),
             "wilson95": stats.wilson(int(w_zs.sum()), len(w_zs)),
@@ -323,12 +340,20 @@ def main() -> None:
         tr_groups = groups if kind == "finetuned" else [
             (lay, det, obs[rng.permutation(len(obs))]) for lay, det, obs in groups]
         run_ckpt = ckpt_dir / f"{key}.pt"
-        model, best_va, ft_seconds = finetune_one(
+        model, best_va, ft_seconds, history = finetune_one(
             base_model, tr_groups, None, det_va, split.obs_val,
             epochs=args.epochs, batch=args.batch, lr=args.lr, device=args.device, seed=seed,
             ckpt_path=run_ckpt, eval_batch=args.eval_batch, eval_layout=eval_layout, include_epoch0=True,
         )
-        w = (predict_logits(model, det_te, batch=args.eval_batch, device=args.device) >= 0) != y_te
+        te_logits = predict_logits(model, det_te, batch=args.eval_batch, device=args.device)
+        w = (te_logits >= 0) != y_te
+        if save_dir is not None:
+            np.save(save_dir / f"{key}-test-logits.npy", np.asarray(te_logits, dtype=np.float32))
+            va_logits = predict_logits(model, det_va, batch=args.eval_batch, device=args.device)
+            np.save(save_dir / f"{key}-val-logits.npy", np.asarray(va_logits, dtype=np.float32))
+            _save_torch_atomic(save_dir / f"{key}-best.pt",
+                               {"model_state": model.state_dict(), "val_err": best_va, "config_hash": cfg,
+                                "label": args.label, "seed": seed, "kind": kind})
         r = {
             "kind": kind, "seed": seed, "error_rate": float(w.mean()), "errors": int(w.sum()),
             "val_error_rate": round(best_va, 5), "wilson95": stats.wilson(int(w.sum()), len(w)),
@@ -336,6 +361,7 @@ def main() -> None:
             "vs_matching": stats.mcnemar(w, w_m),
             "vs_correlated_matching": stats.mcnemar(w, w_c),
             "vs_zero_shot": stats.mcnemar(w, w_zs),
+            "history": history,
         }
         runs.append(r)
         progress["completed_runs"][key] = r
