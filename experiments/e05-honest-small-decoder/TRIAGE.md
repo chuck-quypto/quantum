@@ -128,6 +128,18 @@ Base: correlated matching. Percentages are the share of the 902-error gap to Tes
 
 The learned score alone is significantly worse than disagreement (1%: 631 against 252 discordant shots, *p* = 3×10⁻³⁸) and, from 1% up, also worse than the free `corr_weight` signal. `learned+disagree` is level with `disagree` (1%: 106 against 120, *p* = 0.39; 5% *p* = 0.45; 20% *p* = 0.60), so it fails the rule that a learned arm must beat the free signal. One candidate cause: matching errors are rarer at distance 7 (0.24% against 0.60%), so 10M shots hold about 24,000 positive examples against 60,000, for a larger input. A 100M run at distance 7 would test that. The shots that `learned+disagree` picks were cheaper for Tesseract in one timing sample (36 against 62 ms per shot at 1%, random 12 ms). That is a lead, not a result.
 
+**With more training data the learned arm does carry over to distance 7** (16 December, `diag.py`, `results/e05/diag-d7.json`). The 30M and 60M models from the GPU queue (`train.py`, seed 0), scored on the same 2M shots, Tesseract run on every escalated shot. Base: correlated matching, 3,590 errors; Tesseract on all shots 2,688.
+
+| Escalated | `disagree` (free) | corr-base 30M, `learned+disagree` | plain-base 30M, `learned+disagree` | plain-base 60M, `learned` | plain-base 60M, `learned+disagree` | shuffled control, `learned+disagree` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.1% | 3,269 (36%) | 3,251 | 3,367 | 3,449 | 3,393 | 3,283 |
+| 0.2% | 3,127 | 3,076 | 3,064 | 3,349 | 3,042 | 3,134 |
+| 0.5% | 3,102 | 2,962 | 2,919 | 3,179 | 2,879 | 3,133 |
+| 1% | 3,073 (57%) | 2,873 (79%) | 2,832 (84%) | 3,029 | **2,779 (90%)** | 3,131 |
+| 2% | 3,037 | 2,800 | 2,778 | 2,919 | **2,755 (93%)** | 3,125 |
+
+Paired against `disagree` at 1%: corr-base 30M *p* = 7×10⁻¹⁶, plain-base 30M *p* = 2×10⁻²⁰, plain-base 60M *p* = 2×10⁻²⁷; the shuffled control is worse than `disagree` (*p* = 2×10⁻⁶). So the 10M failure above was a data limit: from 30M shots up, `learned+disagree` beats the free signal from 0.2% escalation up, and the 60M model at 1% closes 90% of the gap, close to the distance-5 100M model's 96%. Below 0.2% the free signal is still as good or better, as at distance 5. The distance-5 100M model rescored by `diag.py` gives 8,537 errors at 1% against 8,538 in the table above, a check that the two scripts agree. One seed per model; the Tesseract cost of the escalated shots was not timed in this run.
+
 ## Willow hardware data
 
 Google's Willow 105-qubit runs `d5_at_q4_7/Z/r10` and `d7_at_q6_7/Z/r10` (Zenodo 13273331), with the same 10,000 held-out test shots and the hardware DEM as E6 (`results/e05/triage-willow-*.json`). The error counts match E6's baselines exactly.
