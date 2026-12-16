@@ -1,0 +1,51 @@
+label shots 4000000: corr!=tess 3828 (0.00096); corr wrong 7220, tess wrong 5432
+tesseract known for 134601 shots from /home/chuck/quantum-w5/.data/triage/tess-partial-d7-r7-p0.003-z-2000000.npz
+tesseract on 4503 escalated test shots, 13 workers
+  tesseract 22/4503 shots, 1s, eta 176s
+  tesseract 308/4503 shots, 1s, eta 20s
+  tesseract 594/4503 shots, 2s, eta 14s
+  tesseract 880/4503 shots, 3s, eta 12s
+  tesseract 1166/4503 shots, 4s, eta 12s
+  tesseract 1452/4503 shots, 5s, eta 11s
+  tesseract 1738/4503 shots, 6s, eta 9s
+  tesseract 2024/4503 shots, 7s, eta 8s
+  tesseract 2310/4503 shots, 7s, eta 7s
+  tesseract 2596/4503 shots, 8s, eta 6s
+  tesseract 2882/4503 shots, 10s, eta 5s
+  tesseract 3159/4503 shots, 10s, eta 4s
+  tesseract 3432/4503 shots, 11s, eta 4s
+  tesseract 3705/4503 shots, 12s, eta 3s
+  tesseract 3978/4503 shots, 12s, eta 2s
+  tesseract 4251/4503 shots, 13s, eta 1s
+
+== finetune: 570s  validation positives 391  AUC 0.9782  AP 0.0748
+  triage 0.100%: disagree 3269  learned 3404  learned+disagree 3253  (p vs disagree 1.3e-07 / 0.397)
+  triage 0.200%: disagree 3127  learned 3334  learned+disagree 3077  (p vs disagree 7.29e-13 / 1.61e-05)
+  triage 0.500%: disagree 3102  learned 3179  learned+disagree 2949  (p vs disagree 0.0126 / 1.78e-13)
+  triage 1.000%: disagree 3073  learned 3029  learned+disagree 2868  (p vs disagree 0.163 / 1.01e-16)
+  triage 2.000%: disagree 3037  learned 2902  learned+disagree 2787  (p vs disagree 1.14e-05 / 4.67e-21)
+tesseract on 15805 escalated test shots, 13 workers
+  tesseract 76/15805 shots, 2s, eta 473s
+  tesseract 1064/15805 shots, 5s, eta 65s
+  tesseract 2052/15805 shots, 6s, eta 41s
+  tesseract 3040/15805 shots, 9s, eta 37s
+  tesseract 4028/15805 shots, 11s, eta 31s
+  tesseract 5016/15805 shots, 13s, eta 27s
+  tesseract 6004/15805 shots, 15s, eta 25s
+  tesseract 6992/15805 shots, 17s, eta 21s
+  tesseract 7980/15805 shots, 19s, eta 18s
+  tesseract 8968/15805 shots, 22s, eta 17s
+  tesseract 9956/15805 shots, 24s, eta 14s
+  tesseract 10944/15805 shots, 25s, eta 11s
+  tesseract 11932/15805 shots, 28s, eta 9s
+  tesseract 12920/15805 shots, 30s, eta 7s
+  tesseract 13908/15805 shots, 32s, eta 4s
+  tesseract 14896/15805 shots, 35s, eta 2s
+
+== scratch: 575s  validation positives 391  AUC 0.9158  AP 0.0161
+  triage 0.100%: disagree 3269  learned 3535  learned+disagree 3247  (p vs disagree 1.26e-31 / 0.216)
+  triage 0.200%: disagree 3127  learned 3505  learned+disagree 3123  (p vs disagree 5.33e-43 / 0.636)
+  triage 0.500%: disagree 3102  learned 3415  learned+disagree 3068  (p vs disagree 3.35e-28 / 0.0159)
+  triage 1.000%: disagree 3073  learned 3309  learned+disagree 3024  (p vs disagree 6.31e-16 / 0.00557)
+  triage 2.000%: disagree 3037  learned 3176  learned+disagree 2947  (p vs disagree 2.95e-06 / 2.17e-05)
+wrote results/e05/triage-target-d7-4000000-v1.json
