@@ -140,6 +140,8 @@ The learned score alone is significantly worse than disagreement (1%: 631 agains
 
 Paired against `disagree` at 1%: corr-base 30M *p* = 7×10⁻¹⁶, plain-base 30M *p* = 2×10⁻²⁰, plain-base 60M *p* = 2×10⁻²⁷; the shuffled control is worse than `disagree` (*p* = 2×10⁻⁶). So the 10M failure above was a data limit: from 30M shots up, `learned+disagree` beats the free signal from 0.2% escalation up, and the 60M model at 1% closes 90% of the gap, close to the distance-5 100M model's 96%. Below 0.2% the free signal is still as good or better, as at distance 5. The distance-5 100M model rescored by `diag.py` gives 8,537 errors at 1% against 8,538 in the table above, a check that the two scripts agree. One seed per model; the Tesseract cost of the escalated shots was not timed in this run.
 
+The distance-5 correlated-base model, retrained on 10M shots with weights saved (`results/e05/diag-d5corr.json`), shows the same pattern: as a decoder it barely flips (0.521% against correlated matching's 0.522%, *p* = 0.11) because its most confident 0.01% of shots are base errors only 56% of the time, yet its ROC AUC is 0.972 and as a triage ranker it closes 80% of the gap at 1% (8,816 errors against 9,212 for `disagree`, *p* = 7×10⁻²⁴).
+
 ## Willow hardware data
 
 Google's Willow 105-qubit runs `d5_at_q4_7/Z/r10` and `d7_at_q6_7/Z/r10` (Zenodo 13273331), with the same 10,000 held-out test shots and the hardware DEM as E6 (`results/e05/triage-willow-*.json`). The error counts match E6's baselines exactly.
