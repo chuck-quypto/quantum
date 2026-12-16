@@ -142,6 +142,17 @@ Paired against `disagree` at 1%: corr-base 30M *p* = 7×10⁻¹⁶, plain-base 3
 
 The plain-base 100M model (`diag-d7-100m.json`) improves a little on the 60M one: `learned+disagree` leaves 3,382 / 3,017 / 2,845 / **2,770 (91%)** / **2,729 (95%)** errors at 0.1 / 0.2 / 0.5 / 1 / 2% (*p* = 6×10⁻²⁸ against `disagree` at 1%), and is still worse than `disagree` at 0.1%. The step from 60M to 100M is small (2,779 to 2,770 at 1%), so this network's triage quality is close to saturating.
 
+**The gain holds on fresh test shots** (`diag.py --test-seed 5000`, `results/e05/diag-fresh-s5000.json`): 2,000,000 shots from a seed no E5 run had used. Base: correlated matching, 3,574 errors. `learned+disagree`:
+
+| Escalated | `disagree` | plain-base 60M | plain-base 100M | corr-base 30M |
+|---:|---:|---:|---:|---:|
+| 0.1% | 3,343 | 3,437 | 3,428 | 3,324 |
+| 0.5% | 3,173 | 2,956 | 2,960 | 3,055 |
+| 1% | 3,141 | 2,892 | **2,867** | 2,981 |
+| 2% | 3,128 | 2,834 | **2,831** | 2,910 |
+
+The 60M and 100M models beat `disagree` from 0.2% up (*p* < 10⁻¹⁰), by 7 to 10% fewer errors at 0.5 to 2%, slightly less than on the seed-2000 shots (8 to 10%); at 0.1% they are worse. On fresh shots 60M and 100M are level, so 60M training shots are enough for this network. At distance 5 the 100M model gives 8,464 against 9,225 at 1% (*p* = 2×10⁻⁶⁰).
+
 **Training directly on the triage target does not help with 4M labelled shots** (`train_triage.py`, `results/e05/triage-target-d7-4000000-v1.json`). Tesseract labelled 4,000,000 fresh shots (seed 4000; 1.8 h on 13 CPU workers); correlated matching differs from Tesseract on 3,828 of them (0.096%). A network with correlated matching's answer as input was trained on the target "correlated matching differs from Tesseract", from scratch and fine-tuned from the 30M correlated-base model. `learned+disagree`, errors out of 3,590:
 
 | Escalated | `disagree` | from scratch | fine-tuned | its starting model (corr-base 30M) | plain-base 100M |
