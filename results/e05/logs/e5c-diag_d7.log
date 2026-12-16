@@ -1,0 +1,148 @@
+d=7: test 2000000 shots, train sample 2000000
+tesseract on 73069 escalated test shots, 13 workers
+  tesseract 352/73069 shots, 18s, eta 3742s
+  tesseract 4928/73069 shots, 38s, eta 529s
+  tesseract 9504/73069 shots, 55s, eta 369s
+  tesseract 14080/73069 shots, 75s, eta 313s
+  tesseract 18656/73069 shots, 95s, eta 276s
+  tesseract 23227/73069 shots, 112s, eta 241s
+  tesseract 27790/73069 shots, 136s, eta 221s
+  tesseract 32353/73069 shots, 154s, eta 194s
+  tesseract 36916/73069 shots, 170s, eta 166s
+  tesseract 41479/73069 shots, 188s, eta 143s
+  tesseract 46042/73069 shots, 206s, eta 121s
+  tesseract 50605/73069 shots, 228s, eta 101s
+  tesseract 55168/73069 shots, 248s, eta 80s
+  tesseract 59731/73069 shots, 270s, eta 60s
+  tesseract 64294/73069 shots, 290s, eta 40s
+  tesseract 68857/73069 shots, 312s, eta 19s
+
+== d7-r7-p0.003-z-30000000-corrbase-packed-w5-e4-b4096-lr0.002-w32-model-s0.pt
+ base=correlated pos_weight=23.7
+ train positives 3552 (0.00178)  weighted loss 0.07435 vs constant 0.17628  calibrated 0.007929 vs 0.013023  AUC 0.9744  AP 0.1058  best net {'shots_flipped': 14, 'net_fixes': 6}
+        top: 0.0100%: 64/200 (0.32)  0.0200%: 117/400 (0.29)  0.0500%: 239/1000 (0.24)  0.1000%: 396/2000 (0.20)  0.2000%: 653/4000 (0.16)  0.5000%: 1201/10000 (0.12)  1.0000%: 1761/20000 (0.09)  5.0000%: 3059/100000 (0.03)
+ test  positives 3590 (0.00179)  weighted loss 0.07464 vs constant 0.17772  calibrated 0.007985 vs 0.013143  AUC 0.9745  AP 0.1046  best net {'shots_flipped': 0, 'net_fixes': 0}
+        top: 0.0100%: 60/200 (0.30)  0.0200%: 110/400 (0.28)  0.0500%: 241/1000 (0.24)  0.1000%: 424/2000 (0.21)  0.2000%: 671/4000 (0.17)  0.5000%: 1204/10000 (0.12)  1.0000%: 1795/20000 (0.09)  5.0000%: 3103/100000 (0.03)
+  triage 0.100%: disagree 3269  learned 3434  learned+disagree 3251  (p=0.337)
+  triage 0.200%: disagree 3127  learned 3363  learned+disagree 3076  (p=8.29e-06)
+  triage 0.500%: disagree 3102  learned 3218  learned+disagree 2962  (p=1.52e-11)
+  triage 1.000%: disagree 3073  learned 3078  learned+disagree 2873  (p=7.49e-16)
+  triage 2.000%: disagree 3037  learned 2933  learned+disagree 2800  (p=8.22e-19)
+tesseract on 11577 escalated test shots, 13 workers
+  tesseract 56/11577 shots, 2s, eta 411s
+  tesseract 784/11577 shots, 5s, eta 69s
+  tesseract 1512/11577 shots, 6s, eta 41s
+  tesseract 2240/11577 shots, 10s, eta 42s
+  tesseract 2968/11577 shots, 11s, eta 33s
+  tesseract 3696/11577 shots, 15s, eta 31s
+  tesseract 4424/11577 shots, 19s, eta 30s
+  tesseract 5152/11577 shots, 20s, eta 24s
+  tesseract 5880/11577 shots, 21s, eta 21s
+  tesseract 6608/11577 shots, 25s, eta 19s
+  tesseract 7336/11577 shots, 27s, eta 16s
+  tesseract 8057/11577 shots, 29s, eta 13s
+  tesseract 8772/11577 shots, 31s, eta 10s
+  tesseract 9487/11577 shots, 35s, eta 8s
+  tesseract 10202/11577 shots, 37s, eta 5s
+  tesseract 10917/11577 shots, 39s, eta 2s
+
+== d7-r7-p0.003-z-30000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.pt
+ base=matching pos_weight=20.1
+ train positives 4960 (0.00248)  weighted loss 0.07342 vs constant 0.20010  calibrated 0.009535 vs 0.017356  AUC 0.9806  AP 0.1974  best net {'shots_flipped': 233, 'net_fixes': 47}
+        top: 0.0100%: 119/200 (0.59)  0.0200%: 211/400 (0.53)  0.0500%: 428/1000 (0.43)  0.1000%: 693/2000 (0.35)  0.2000%: 1137/4000 (0.28)  0.5000%: 1969/10000 (0.20)  1.0000%: 2746/20000 (0.14)  5.0000%: 4454/100000 (0.04)
+ test  positives 4881 (0.00244)  weighted loss 0.07246 vs constant 0.19768  calibrated 0.009428 vs 0.017118  AUC 0.9808  AP 0.1895  best net {'shots_flipped': 225, 'net_fixes': 45}
+        top: 0.0100%: 118/200 (0.59)  0.0200%: 209/400 (0.52)  0.0500%: 407/1000 (0.41)  0.1000%: 681/2000 (0.34)  0.2000%: 1095/4000 (0.27)  0.5000%: 1895/10000 (0.19)  1.0000%: 2698/20000 (0.13)  5.0000%: 4387/100000 (0.04)
+  triage 0.100%: disagree 3269  learned 3458  learned+disagree 3367  (p=2.13e-07)
+  triage 0.200%: disagree 3127  learned 3378  learned+disagree 3064  (p=6.35e-07)
+  triage 0.500%: disagree 3102  learned 3237  learned+disagree 2919  (p=3.47e-16)
+  triage 1.000%: disagree 3073  learned 3098  learned+disagree 2832  (p=2.18e-20)
+  triage 2.000%: disagree 3037  learned 2950  learned+disagree 2778  (p=4.02e-21)
+tesseract on 7381 escalated test shots, 13 workers
+  tesseract 36/7381 shots, 2s, eta 312s
+  tesseract 504/7381 shots, 3s, eta 42s
+  tesseract 972/7381 shots, 4s, eta 28s
+  tesseract 1440/7381 shots, 6s, eta 26s
+  tesseract 1908/7381 shots, 8s, eta 23s
+  tesseract 2376/7381 shots, 10s, eta 20s
+  tesseract 2844/7381 shots, 11s, eta 18s
+  tesseract 3312/7381 shots, 12s, eta 15s
+  tesseract 3776/7381 shots, 14s, eta 14s
+  tesseract 4231/7381 shots, 15s, eta 11s
+  tesseract 4686/7381 shots, 17s, eta 10s
+  tesseract 5141/7381 shots, 19s, eta 8s
+  tesseract 5596/7381 shots, 20s, eta 6s
+  tesseract 6051/7381 shots, 21s, eta 5s
+  tesseract 6506/7381 shots, 23s, eta 3s
+  tesseract 6961/7381 shots, 25s, eta 2s
+
+== d7-r7-p0.003-z-60000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.pt
+ base=matching pos_weight=20.1
+ train positives 4960 (0.00248)  weighted loss 0.06505 vs constant 0.20010  calibrated 0.008821 vs 0.017356  AUC 0.9850  AP 0.2572  best net {'shots_flipped': 418, 'net_fixes': 158}
+        top: 0.0100%: 153/200 (0.77)  0.0200%: 273/400 (0.68)  0.0500%: 526/1000 (0.53)  0.1000%: 871/2000 (0.44)  0.2000%: 1345/4000 (0.34)  0.5000%: 2252/10000 (0.23)  1.0000%: 3050/20000 (0.15)  5.0000%: 4612/100000 (0.05)
+ test  positives 4881 (0.00244)  weighted loss 0.06374 vs constant 0.19768  calibrated 0.008715 vs 0.017118  AUC 0.9857  AP 0.2421  best net {'shots_flipped': 228, 'net_fixes': 76}
+        top: 0.0100%: 135/200 (0.68)  0.0200%: 235/400 (0.59)  0.0500%: 487/1000 (0.49)  0.1000%: 798/2000 (0.40)  0.2000%: 1284/4000 (0.32)  0.5000%: 2219/10000 (0.22)  1.0000%: 3057/20000 (0.15)  5.0000%: 4548/100000 (0.05)
+  triage 0.100%: disagree 3269  learned 3449  learned+disagree 3393  (p=8.53e-11)
+  triage 0.200%: disagree 3127  learned 3349  learned+disagree 3042  (p=1.99e-10)
+  triage 0.500%: disagree 3102  learned 3179  learned+disagree 2879  (p=1.47e-21)
+  triage 1.000%: disagree 3073  learned 3029  learned+disagree 2779  (p=1.85e-27)
+  triage 2.000%: disagree 3037  learned 2919  learned+disagree 2755  (p=1.71e-23)
+tesseract on 37409 escalated test shots, 13 workers
+  tesseract 180/37409 shots, 4s, eta 788s
+  tesseract 2520/37409 shots, 7s, eta 92s
+  tesseract 4860/37409 shots, 10s, eta 67s
+  tesseract 7200/37409 shots, 14s, eta 60s
+  tesseract 9540/37409 shots, 17s, eta 49s
+  tesseract 11880/37409 shots, 20s, eta 44s
+  tesseract 14220/37409 shots, 24s, eta 39s
+  tesseract 16560/37409 shots, 27s, eta 34s
+  tesseract 18900/37409 shots, 31s, eta 30s
+  tesseract 21240/37409 shots, 34s, eta 26s
+  tesseract 23580/37409 shots, 38s, eta 22s
+  tesseract 25920/37409 shots, 41s, eta 18s
+  tesseract 28260/37409 shots, 45s, eta 14s
+  tesseract 30600/37409 shots, 48s, eta 11s
+  tesseract 32934/37409 shots, 52s, eta 7s
+  tesseract 35261/37409 shots, 55s, eta 3s
+
+== d7-r7-p0.003-z-30000000-packed-w5-e4-b4096-lr0.002-w32-shuffled_control-s0.pt
+ base=matching pos_weight=20.1
+ train positives 4960 (0.00248)  weighted loss 0.20025 vs constant 0.20010  calibrated 0.017217 vs 0.017356  AUC 0.4032  AP 0.0020  best net {'shots_flipped': 0, 'net_fixes': 0}
+        top: 0.0100%: 0/200 (0.00)  0.0200%: 1/400 (0.00)  0.0500%: 4/1000 (0.00)  0.1000%: 10/2000 (0.01)  0.2000%: 18/4000 (0.00)  0.5000%: 30/10000 (0.00)  1.0000%: 51/20000 (0.00)  5.0000%: 216/100000 (0.00)
+ test  positives 4881 (0.00244)  weighted loss 0.19782 vs constant 0.19768  calibrated 0.016990 vs 0.017118  AUC 0.4069  AP 0.0020  best net {'shots_flipped': 0, 'net_fixes': 0}
+        top: 0.0100%: 1/200 (0.01)  0.0200%: 2/400 (0.01)  0.0500%: 7/1000 (0.01)  0.1000%: 10/2000 (0.01)  0.2000%: 15/4000 (0.00)  0.5000%: 27/10000 (0.00)  1.0000%: 53/20000 (0.00)  5.0000%: 200/100000 (0.00)
+  triage 0.100%: disagree 3269  learned 3587  learned+disagree 3283  (p=0.491)
+  triage 0.200%: disagree 3127  learned 3587  learned+disagree 3134  (p=0.143)
+  triage 0.500%: disagree 3102  learned 3579  learned+disagree 3133  (p=0.00134)
+  triage 1.000%: disagree 3073  learned 3575  learned+disagree 3131  (p=2.47e-06)
+  triage 2.000%: disagree 3037  learned 3566  learned+disagree 3125  (p=2.08e-08)
+d=5: test 2000000 shots, train sample 2000000
+tesseract on 69137 escalated test shots, 13 workers
+  tesseract 333/69137 shots, 4s, eta 828s
+  tesseract 4662/69137 shots, 7s, eta 100s
+  tesseract 8991/69137 shots, 11s, eta 77s
+  tesseract 13320/69137 shots, 16s, eta 65s
+  tesseract 17649/69137 shots, 19s, eta 56s
+  tesseract 21978/69137 shots, 23s, eta 49s
+  tesseract 26307/69137 shots, 27s, eta 44s
+  tesseract 30625/69137 shots, 30s, eta 38s
+  tesseract 34941/69137 shots, 34s, eta 33s
+  tesseract 39257/69137 shots, 38s, eta 29s
+  tesseract 43573/69137 shots, 42s, eta 25s
+  tesseract 47889/69137 shots, 46s, eta 20s
+  tesseract 52205/69137 shots, 50s, eta 16s
+  tesseract 56521/69137 shots, 54s, eta 12s
+  tesseract 60837/69137 shots, 59s, eta 8s
+  tesseract 65153/69137 shots, 63s, eta 4s
+
+== d5-r5-p0.003-z-100000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.pt
+ base=matching pos_weight=13.0
+ train positives 11727 (0.00586)  weighted loss 0.08096 vs constant 0.27516  calibrated 0.016102 vs 0.035979  AUC 0.9860  AP 0.4339  best net {'shots_flipped': 3592, 'net_fixes': 1306}
+        top: 0.0100%: 183/200 (0.92)  0.0200%: 357/400 (0.89)  0.0500%: 835/1000 (0.83)  0.1000%: 1492/2000 (0.75)  0.2000%: 2648/4000 (0.66)  0.5000%: 4893/10000 (0.49)  1.0000%: 6856/20000 (0.34)  5.0000%: 10776/100000 (0.11)
+ test  positives 12010 (0.00600)  weighted loss 0.08465 vs constant 0.28000  calibrated 0.016686 vs 0.036703  AUC 0.9848  AP 0.4259  best net {'shots_flipped': 4399, 'net_fixes': 1283}
+        top: 0.0100%: 180/200 (0.90)  0.0200%: 345/400 (0.86)  0.0500%: 784/1000 (0.78)  0.1000%: 1490/2000 (0.74)  0.2000%: 2623/4000 (0.66)  0.5000%: 4931/10000 (0.49)  1.0000%: 6913/20000 (0.35)  5.0000%: 10884/100000 (0.11)
+  triage 0.100%: disagree 10074  learned 10181  learned+disagree 10403  (p=2.91e-36)
+  triage 0.200%: disagree 9725  learned 9957  learned+disagree 10127  (p=4.2e-36)
+  triage 0.500%: disagree 9301  learned 9540  learned+disagree 8710  (p=3.42e-52)
+  triage 1.000%: disagree 9212  learned 9175  learned+disagree 8537  (p=2.86e-49)
+  triage 2.000%: disagree 9114  learned 8899  learned+disagree 8482  (p=4.11e-44)
+wrote results/e05/diag-d7.json in 784s
