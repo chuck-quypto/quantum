@@ -1,0 +1,32 @@
+d=5: test 2000000 shots, train sample 2000000
+tesseract known for 69137 shots from /home/chuck/quantum-w5/.data/triage/tess-partial-d5-r5-p0.003-z-2000000.npz
+tesseract on 13284 escalated test shots, 13 workers
+  tesseract 64/13284 shots, 1s, eta 107s
+  tesseract 896/13284 shots, 1s, eta 10s
+  tesseract 1728/13284 shots, 1s, eta 7s
+  tesseract 2560/13284 shots, 2s, eta 7s
+  tesseract 3392/13284 shots, 2s, eta 5s
+  tesseract 4224/13284 shots, 2s, eta 5s
+  tesseract 5056/13284 shots, 3s, eta 4s
+  tesseract 5888/13284 shots, 3s, eta 4s
+  tesseract 6720/13284 shots, 3s, eta 3s
+  tesseract 7552/13284 shots, 4s, eta 3s
+  tesseract 8384/13284 shots, 4s, eta 2s
+  tesseract 9216/13284 shots, 5s, eta 2s
+  tesseract 10048/13284 shots, 5s, eta 2s
+  tesseract 10880/13284 shots, 5s, eta 1s
+  tesseract 11709/13284 shots, 6s, eta 1s
+  tesseract 12528/13284 shots, 6s, eta 0s
+
+== d5-r5-p0.003-z-10000000-corrbase-packed-w5c-e4-b4096-lr0.002-w32-model-s0.pt
+ base=correlated pos_weight=14.0
+ train positives 10151 (0.00508)  weighted loss 0.10591 vs constant 0.26108  calibrated 0.018318 vs 0.031878  AUC 0.9730  AP 0.2039  best net {'shots_flipped': 175, 'net_fixes': 35}
+        top: 0.0100%: 113/200 (0.56)  0.0200%: 214/400 (0.54)  0.0500%: 468/1000 (0.47)  0.1000%: 856/2000 (0.43)  0.2000%: 1468/4000 (0.37)  0.5000%: 2778/10000 (0.28)  1.0000%: 4087/20000 (0.20)  5.0000%: 8241/100000 (0.08)
+ test  positives 10449 (0.00522)  weighted loss 0.11002 vs constant 0.26669  calibrated 0.018892 vs 0.032662  AUC 0.9715  AP 0.2065  best net {'shots_flipped': 398, 'net_fixes': 46}
+        top: 0.0100%: 111/200 (0.56)  0.0200%: 222/400 (0.56)  0.0500%: 501/1000 (0.50)  0.1000%: 893/2000 (0.45)  0.2000%: 1520/4000 (0.38)  0.5000%: 2780/10000 (0.28)  1.0000%: 4131/20000 (0.21)  5.0000%: 8374/100000 (0.08)
+  triage 0.100%: disagree 10074  learned 10020  learned+disagree 9910  (p=7.38e-08)
+  triage 0.200%: disagree 9725  learned 9771  learned+disagree 9609  (p=2.65e-05)
+  triage 0.500%: disagree 9301  learned 9433  learned+disagree 9000  (p=3.15e-21)
+  triage 1.000%: disagree 9212  learned 9182  learned+disagree 8816  (p=6.68e-24)
+  triage 2.000%: disagree 9114  learned 8930  learned+disagree 8674  (p=1.18e-25)
+wrote results/e05/diag-d5corr.json in 47s
