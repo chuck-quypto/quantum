@@ -222,7 +222,7 @@ def finetune_one(
 
 def _config_hash(args: argparse.Namespace) -> str:
     keys = ("folder", "extra_folders", "epochs", "batch", "lr", "seeds", "d", "rounds", "ckpt", "controls",
-            "limit_train")
+            "limit_train", "dem_shots", "dem_seed")
     cfg = {k: str(getattr(args, k)) for k in keys}
     return hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
 
@@ -250,6 +250,10 @@ def main() -> None:
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--label", default="d7-z-r10-fixed")
     ap.add_argument("--no-ledger", action="store_true")
+    ap.add_argument("--dem-shots", type=int, default=0,
+                    help="add N synthetic training shots sampled from the r10 folder's error model (the RL-optimised "
+                         "prior correlated matching uses); validation and test stay real")
+    ap.add_argument("--dem-seed", type=int, default=12345)
     ap.add_argument("--micro-batch", type=int, default=0,
                     help="split each batch into chunks of this size and accumulate gradients (fits 8 GB cards)")
     ap.add_argument("--limit-train", type=int, default=0, help="smoke test: keep only N shots per training group")
@@ -293,6 +297,15 @@ def main() -> None:
         groups.append((layout_tensors(base_model, FM(args.d, r)), ex_match.apply(ex.det_train), ex.obs_train))
         extra_info.append({"folder": Path(folder).name, "rounds": r, "shots": len(ex.det_train)})
         print(f"extra training data {folder}: rounds={r} shots={len(ex.det_train)}", flush=True)
+    if args.dem_shots:
+        if split.dem.num_detectors != split.circuit.num_detectors:
+            raise ValueError("error model and circuit disagree on the detector count")
+        sampler = split.dem.compile_sampler(seed=args.dem_seed)
+        syn_det, syn_obs, _ = sampler.sample(args.dem_shots)
+        groups.append((eval_layout, match.apply(syn_det.astype(bool)), syn_obs.astype(bool)))
+        extra_info.append({"folder": "synthetic-from-r10-dem", "rounds": args.rounds, "shots": args.dem_shots,
+                           "seed": args.dem_seed, "error_rate_obs0": float(syn_obs[:, 0].mean())})
+        print(f"synthetic training data from the r10 error model: {args.dem_shots} shots", flush=True)
     if args.limit_train:
         groups = [(lay, det[: args.limit_train], obs[: args.limit_train]) for lay, det, obs in groups]
     n_train = sum(len(g[1]) for g in groups)
