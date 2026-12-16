@@ -16,7 +16,7 @@ Signals (lower rank = escalated first):
   nn_vs_corr        NTU and correlated matching differ, ordered by |logit|; then the rest by |logit|
   nn_conf+disagree  plain/correlated disagreement first, ordered by |logit|; then the rest by |logit|
   union             NTU, plain or correlated matching do not all agree, ordered by |logit|; then |logit|
-  oracle            exactly the shots where base and Tesseract differ (not available in practice)
+  oracle            exactly the shots where the base is wrong and Tesseract right (not available in practice)
 
 Tesseract's per-shot predictions are cached next to ``--out`` so reruns are fast.
 """
@@ -166,7 +166,7 @@ def main() -> None:
         }
         for base_name, base_pred in (("correlated_matching", p_corr), ("ntu", p_nn)):
             sig = dict(signals)
-            sig["oracle"] = _rank_with_priority(base_pred != p_tess, np.zeros(n))
+            sig["oracle"] = _rank_with_priority((base_pred != y) & (p_tess == y), np.zeros(n))
             r["triage"][base_name] = triage_table(base_pred, p_tess, y, sig, FRACTIONS, base_name)
         out["runs"][name] = r
         t1 = r["triage"]["correlated_matching"]["fractions"]["0.010"]
