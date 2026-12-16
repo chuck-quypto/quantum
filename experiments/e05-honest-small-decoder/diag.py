@@ -172,15 +172,18 @@ class Escalator:
         return self.pred[idx]
 
 
-def partial_cache(key, test_shots: int) -> Path:
+def partial_cache(key, test_shots: int, test_seed: int = 2000) -> Path:
     d, r, p, b = key
-    return ROOT / ".data" / "triage" / f"tess-partial-d{d}-r{r}-p{p}-{b}-{test_shots}.npz"
+    seed = "" if test_seed == 2000 else f"-s{test_seed}"
+    return ROOT / ".data" / "triage" / f"tess-partial-d{d}-r{r}-p{p}-{b}-{test_shots}{seed}.npz"
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("models", nargs="+")
     ap.add_argument("--test-shots", type=int, default=2_000_000)
+    ap.add_argument("--test-seed", type=int, default=2000,
+                    help="2000 is the held-out set every E5 result uses; another seed gives fresh confirmation shots")
     ap.add_argument("--train-sample", type=int, default=2_000_000, help="shots from the start of each model's training seed")
     ap.add_argument("--tess-workers", type=int, default=max(1, (os.cpu_count() or 4) - 2))
     ap.add_argument("--tess-cache", type=Path, default=None, help="triage.py .npz with full per-shot Tesseract answers")
@@ -202,7 +205,7 @@ def main() -> None:
             circuit = qec.si1000_memory(ck["distance"], ck["rounds"], ck["p"], basis=ck["basis"])
             dem = circuit.detector_error_model(decompose_errors=True)
             idx, grid = qec.detector_grid(circuit)
-            test = qec.sample(circuit, args.test_shots, seed=2000)
+            test = qec.sample(circuit, args.test_shots, seed=args.test_seed)
             plain, _ = matching_with_weights(dem, test.detectors, correlated=False)
             corr, corr_w = matching_with_weights(dem, test.detectors, correlated=True)
             # training-seed sample: the first shots of the packed training draw (train.py --packed, chunk 5M)
@@ -244,8 +247,9 @@ def main() -> None:
 
         if not args.no_triage:
             if c["esc"] is None:
-                c["esc"] = Escalator(circuit, test.detectors, ck["n_obs"], args.tess_workers, args.tess_cache,
-                                     partial_cache(key, args.test_shots))
+                c["esc"] = Escalator(circuit, test.detectors, ck["n_obs"], args.tess_workers,
+                                     args.tess_cache if args.test_seed == 2000 else None,
+                                     partial_cache(key, args.test_shots, args.test_seed))
             esc = c["esc"]
             rng = np.random.default_rng(7)
             disagree = np.any(c["plain"] != c["corr"], axis=1).astype(np.float64)
