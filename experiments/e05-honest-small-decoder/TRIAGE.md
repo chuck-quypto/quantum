@@ -140,6 +140,8 @@ The learned score alone is significantly worse than disagreement (1%: 631 agains
 
 Paired against `disagree` at 1%: corr-base 30M *p* = 7×10⁻¹⁶, plain-base 30M *p* = 2×10⁻²⁰, plain-base 60M *p* = 2×10⁻²⁷; the shuffled control is worse than `disagree` (*p* = 2×10⁻⁶). So the 10M failure above was a data limit: from 30M shots up, `learned+disagree` beats the free signal from 0.2% escalation up, and the 60M model at 1% closes 90% of the gap, close to the distance-5 100M model's 96%. Below 0.2% the free signal is still as good or better, as at distance 5. The distance-5 100M model rescored by `diag.py` gives 8,537 errors at 1% against 8,538 in the table above, a check that the two scripts agree. One seed per model; the Tesseract cost of the escalated shots was not timed in this run.
 
+The plain-base 100M model (`diag-d7-100m.json`) improves a little on the 60M one: `learned+disagree` leaves 3,382 / 3,017 / 2,845 / **2,770 (91%)** / **2,729 (95%)** errors at 0.1 / 0.2 / 0.5 / 1 / 2% (*p* = 6×10⁻²⁸ against `disagree` at 1%), and is still worse than `disagree` at 0.1%. The step from 60M to 100M is small (2,779 to 2,770 at 1%), so this network's triage quality is close to saturating.
+
 The distance-5 correlated-base model, retrained on 10M shots with weights saved (`results/e05/diag-d5corr.json`), shows the same pattern: as a decoder it barely flips (0.521% against correlated matching's 0.522%, *p* = 0.11) because its most confident 0.01% of shots are base errors only 56% of the time, yet its ROC AUC is 0.972 and as a triage ranker it closes 80% of the gap at 1% (8,816 errors against 9,212 for `disagree`, *p* = 7×10⁻²⁴).
 
 ## Willow hardware data
