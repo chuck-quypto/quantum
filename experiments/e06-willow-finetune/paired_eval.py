@@ -86,14 +86,16 @@ def triage_table(base_pred, tess_pred, y, signals, fractions, base_name):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--folder", type=Path, required=True, help="Willow d7_at_q6_7/Z/r10")
-    ap.add_argument("--logits", type=Path, nargs="+", required=True, help="*-test-logits.npy files")
+    ap.add_argument("--logits", type=Path, nargs="+", required=True, help="*-test-logits.npy (or -val-) files")
+    ap.add_argument("--split", choices=["test", "val"], default="test",
+                    help="val: score the 5,000 validation shots instead (checks triage rules chosen on test)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--tess-cache", type=Path, default=None)
     args = ap.parse_args()
 
     split = load_willow_folder(args.folder)
-    det, obs = split.det_test, split.obs_test
+    det, obs = (split.det_test, split.obs_test) if args.split == "test" else (split.det_val, split.obs_val)
     y = obs[:, 0].astype(bool)
     n = len(y)
     test_hash = hashlib.sha256(np.ascontiguousarray(det).tobytes() + np.ascontiguousarray(obs).tobytes()).hexdigest()[:16]
@@ -104,7 +106,7 @@ def main() -> None:
     p_corr, w_corr_wt = m_corr.decode_batch(det, return_weights=True, enable_correlations=True)
     p_plain, p_corr = p_plain[:, 0].astype(bool), p_corr[:, 0].astype(bool)
 
-    cache = args.tess_cache or args.out.with_name(f"tesseract-test-{test_hash}.npz")
+    cache = args.tess_cache or args.out.with_name(f"tesseract-{args.split}-{test_hash}.npz")
     if cache.exists():
         z = np.load(cache)
         if str(z["test_hash"]) != test_hash:
@@ -120,7 +122,7 @@ def main() -> None:
 
     wm, wc, wt = p_plain != y, p_corr != y, p_tess != y
     out = {
-        "experiment": split.name, "test_shots": n, "test_hash": test_hash,
+        "experiment": split.name, "split": args.split, "test_shots": n, "test_hash": test_hash,
         "baselines": {
             "matching": {"errors": int(wm.sum()), "wilson95": stats.wilson(int(wm.sum()), n)},
             "correlated_matching": {"errors": int(wc.sum()), "wilson95": stats.wilson(int(wc.sum()), n),
@@ -137,7 +139,7 @@ def main() -> None:
 
     all_logits = {}
     for path in args.logits:
-        name = re.sub(r"-test-logits\.npy$", "", path.name)
+        name = re.sub(r"-(test|val)-logits\.npy$", "", path.name)
         if path.parent.name.startswith("save-"):
             name = f"{path.parent.name[5:]}/{name}"
         all_logits[name] = np.load(path).astype(np.float64)
