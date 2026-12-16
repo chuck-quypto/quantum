@@ -117,6 +117,7 @@ def finetune_one(
     eval_layout: dict | None = None,
     include_epoch0: bool = False,
     amp: bool = True,
+    micro_batch: int = 0,
 ) -> tuple[nn.Module, float, float, list[dict[str, float]]]:
     """Fine-tune a copy of ``base_model``; return the best-on-validation model and the curve.
 
@@ -174,14 +175,17 @@ def finetune_one(
             layout, det, obs = groups[gi]
             if layout is not None:
                 use_layout(model, layout)
-            x = torch.from_numpy(det[j].astype(np.float32)).to(device)
-            y = torch.from_numpy(obs[j, 0].astype(np.float32)).to(device)
             opt.zero_grad(set_to_none=True)
-            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
-                loss = loss_fn(final_logits(model(x)).float(), y)
-            loss.backward()
-            loss_sum += float(loss.detach()) * len(j)
-            loss_n += len(j)
+            mb = micro_batch or len(j)
+            for i0 in range(0, len(j), mb):
+                jj = j[i0 : i0 + mb]
+                x = torch.from_numpy(det[jj].astype(np.float32)).to(device)
+                y = torch.from_numpy(obs[jj, 0].astype(np.float32)).to(device)
+                with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
+                    loss = loss_fn(final_logits(model(x)).float(), y)
+                (loss * (len(jj) / len(j))).backward()
+                loss_sum += float(loss.detach()) * len(jj)
+                loss_n += len(jj)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             sched.step()
@@ -246,6 +250,8 @@ def main() -> None:
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--label", default="d7-z-r10-fixed")
     ap.add_argument("--no-ledger", action="store_true")
+    ap.add_argument("--micro-batch", type=int, default=0,
+                    help="split each batch into chunks of this size and accumulate gradients (fits 8 GB cards)")
     ap.add_argument("--limit-train", type=int, default=0, help="smoke test: keep only N shots per training group")
     ap.add_argument("--save-dir", type=Path, default=None,
                     help="keep each run's best weights and its test/val logits here (for paired_eval.py)")
@@ -348,6 +354,7 @@ def main() -> None:
             base_model, tr_groups, None, det_va, split.obs_val,
             epochs=args.epochs, batch=args.batch, lr=args.lr, device=args.device, seed=seed,
             ckpt_path=run_ckpt, eval_batch=args.eval_batch, eval_layout=eval_layout, include_epoch0=True,
+            micro_batch=args.micro_batch,
         )
         te_logits = predict_logits(model, det_te, batch=args.eval_batch, device=args.device)
         w = (te_logits >= 0) != y_te
