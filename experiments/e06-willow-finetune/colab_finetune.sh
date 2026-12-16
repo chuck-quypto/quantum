@@ -3,7 +3,7 @@
 # Fetches everything itself: this repo (public), the NTU code at the pinned commit, the public
 # d7.pth checkpoint from Hugging Face, and three Willow d7 Z folders from Zenodo 13273331.
 # Results are printed between BEGIN/END markers so the caller's log holds them.
-# Usage: bash colab_finetune.sh [repo-branch] [epochs] [seeds] [controls] [label]
+# Usage: bash colab_finetune.sh [repo-branch] [epochs] [seeds] [controls] [label] [extra finetune_ntu.py flags]
 #   seeds: space-separated, e.g. "0 1 2"; controls: first|none.
 # With a label other than the default, best weights and test/val logits go to $W/save-LABEL
 # and are packed into $W/LABEL-outputs.tgz for download.
@@ -13,6 +13,7 @@ EPOCHS="${2:-3}"
 SEEDS="${3:-0 1 2}"
 CONTROLS="${4:-first}"
 LABEL="${5:-d7-z-r10-fixed}"
+EXTRA="${6:-}"
 NTU_COMMIT=9048933179a5a515453e54f2ca3a6f12e3206897
 CKPT_SHA=b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13
 W=/content/e06
@@ -51,7 +52,7 @@ python experiments/e06-willow-finetune/finetune_ntu.py \
   --ckpt "$W/d7.pth" --ntu-dir "$W/ntu-decoder/codes/Surface" \
   --epochs "$EPOCHS" --lr 2e-5 --batch 64 --eval-batch 512 --seeds $SEEDS --controls "$CONTROLS" \
   --ckpt-dir "$W/ckpt-$LABEL" --out "$W/willow-r10-ntu-$LABEL.json" \
-  --save-dir "$W/save-$LABEL" --label "$LABEL" --no-ledger
+  --save-dir "$W/save-$LABEL" --label "$LABEL" --no-ledger $EXTRA
 cp "$W/willow-r10-ntu-$LABEL.json" "$W/save-$LABEL/"
 tar -C "$W" -czf "$W/$LABEL-outputs.tgz" "save-$LABEL"
 echo "=====BEGIN_RESULT_JSON====="
