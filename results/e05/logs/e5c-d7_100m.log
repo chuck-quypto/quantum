@@ -1,0 +1,4 @@
+model             seed=0 err=0.00242 flips=0.0005 p_vs_matching=0.274 p_vs_corr=9.42e-111 (16316s)
+matching             err=0.00244
+correlated_matching  err=0.00179
+wrote results/e05/d7-r7-p0.003-z-100000000-packed-w5c.json in 17138s

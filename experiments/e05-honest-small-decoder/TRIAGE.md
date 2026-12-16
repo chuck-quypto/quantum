@@ -128,6 +128,47 @@ Base: correlated matching. Percentages are the share of the 902-error gap to Tes
 
 The learned score alone is significantly worse than disagreement (1%: 631 against 252 discordant shots, *p* = 3×10⁻³⁸) and, from 1% up, also worse than the free `corr_weight` signal. `learned+disagree` is level with `disagree` (1%: 106 against 120, *p* = 0.39; 5% *p* = 0.45; 20% *p* = 0.60), so it fails the rule that a learned arm must beat the free signal. One candidate cause: matching errors are rarer at distance 7 (0.24% against 0.60%), so 10M shots hold about 24,000 positive examples against 60,000, for a larger input. A 100M run at distance 7 would test that. The shots that `learned+disagree` picks were cheaper for Tesseract in one timing sample (36 against 62 ms per shot at 1%, random 12 ms). That is a lead, not a result.
 
+**With more training data the learned arm does carry over to distance 7** (16 December, `diag.py`, `results/e05/diag-d7.json`). The 30M and 60M models from the GPU queue (`train.py`, seed 0), scored on the same 2M shots, Tesseract run on every escalated shot. Base: correlated matching, 3,590 errors; Tesseract on all shots 2,688.
+
+| Escalated | `disagree` (free) | corr-base 30M, `learned+disagree` | plain-base 30M, `learned+disagree` | plain-base 60M, `learned` | plain-base 60M, `learned+disagree` | shuffled control, `learned+disagree` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.1% | 3,269 (36%) | 3,251 | 3,367 | 3,449 | 3,393 | 3,283 |
+| 0.2% | 3,127 | 3,076 | 3,064 | 3,349 | 3,042 | 3,134 |
+| 0.5% | 3,102 | 2,962 | 2,919 | 3,179 | 2,879 | 3,133 |
+| 1% | 3,073 (57%) | 2,873 (79%) | 2,832 (84%) | 3,029 | **2,779 (90%)** | 3,131 |
+| 2% | 3,037 | 2,800 | 2,778 | 2,919 | **2,755 (93%)** | 3,125 |
+
+Paired against `disagree` at 1%: corr-base 30M *p* = 7×10⁻¹⁶, plain-base 30M *p* = 2×10⁻²⁰, plain-base 60M *p* = 2×10⁻²⁷; the shuffled control is worse than `disagree` (*p* = 2×10⁻⁶). So the 10M failure above was a data limit: from 30M shots up, `learned+disagree` beats the free signal from 0.2% escalation up, and the 60M model at 1% closes 90% of the gap, close to the distance-5 100M model's 96%. Below 0.2% the free signal is still as good or better, as at distance 5. The distance-5 100M model rescored by `diag.py` gives 8,537 errors at 1% against 8,538 in the table above, a check that the two scripts agree. One seed per model; the Tesseract cost of the escalated shots was not timed in this run.
+
+The plain-base 100M model (`diag-d7-100m.json`) improves a little on the 60M one: `learned+disagree` leaves 3,382 / 3,017 / 2,845 / **2,770 (91%)** / **2,729 (95%)** errors at 0.1 / 0.2 / 0.5 / 1 / 2% (*p* = 6×10⁻²⁸ against `disagree` at 1%), and is still worse than `disagree` at 0.1%. The step from 60M to 100M is small (2,779 to 2,770 at 1%), so this network's triage quality is close to saturating.
+
+**The gain holds on fresh test shots** (`diag.py --test-seed 5000`, `results/e05/diag-fresh-s5000.json`): 2,000,000 shots from a seed no E5 run had used. Base: correlated matching, 3,574 errors. `learned+disagree`:
+
+| Escalated | `disagree` | plain-base 60M | plain-base 100M | corr-base 30M |
+|---:|---:|---:|---:|---:|
+| 0.1% | 3,343 | 3,437 | 3,428 | 3,324 |
+| 0.5% | 3,173 | 2,956 | 2,960 | 3,055 |
+| 1% | 3,141 | 2,892 | **2,867** | 2,981 |
+| 2% | 3,128 | 2,834 | **2,831** | 2,910 |
+
+The 60M and 100M models beat `disagree` from 0.2% up (*p* < 10⁻¹⁰), by 7 to 10% fewer errors at 0.5 to 2%, slightly less than on the seed-2000 shots (8 to 10%); at 0.1% they are worse. On fresh shots 60M and 100M are level, so 60M training shots are enough for this network. At distance 5 the 100M model gives 8,464 against 9,225 at 1% (*p* = 2×10⁻⁶⁰).
+
+**A second training seed agrees** (plain-base 60M, seed 1; `diag-d7-60m-s1.json`, `diag-d7-60m-s1-fresh-s5000.json`). `learned+disagree` at 0.5 / 1 / 2%: 2,901 / 2,828 / 2,756 on the seed-2000 shots (seed 0: 2,879 / 2,779 / 2,755) and 2,984 / 2,907 / 2,845 on the fresh shots (seed 0: 2,956 / 2,892 / 2,834), all *p* < 10⁻¹⁵ against `disagree`. Over two seeds and two test sets the network cuts the errors left by `disagree` by 6 to 10% at 0.5 to 2% escalation.
+
+**And it makes triage cheaper, not dearer** (`timing.py`, `results/e05/timing-d7-...-60000000-...-s0.json`, Chuck's PC: RTX 4060 Ti, Ryzen 7 7700). For 2M shots: plain + correlated matching 31 s, the network 18 s on the GPU (9 µs a shot), Tesseract 14.9 ms a shot on one worker for random shots, 59.9 ms for the `disagree` top 1% and 45.7 ms for the `learned+disagree` top 1% (2,000 sampled shots each, one run). So escalating 1% costs about 1,230 s with `disagree` and 960 s with `learned+disagree`: 4.1% and 3.2% of Tesseract on every shot, while leaving fewer errors. The network picks shots that Tesseract finishes faster. These add GPU seconds to single-worker CPU seconds, are batch costs (not single-shot latency), and come from one timing run.
+
+**Training directly on the triage target does not help with 4M labelled shots** (`train_triage.py`, `results/e05/triage-target-d7-4000000-v1.json`). Tesseract labelled 4,000,000 fresh shots (seed 4000; 1.8 h on 13 CPU workers); correlated matching differs from Tesseract on 3,828 of them (0.096%). A network with correlated matching's answer as input was trained on the target "correlated matching differs from Tesseract", from scratch and fine-tuned from the 30M correlated-base model. `learned+disagree`, errors out of 3,590:
+
+| Escalated | `disagree` | from scratch | fine-tuned | its starting model (corr-base 30M) | plain-base 100M |
+|---:|---:|---:|---:|---:|---:|
+| 0.5% | 3,102 | 3,068 | 2,949 | 2,962 | **2,845** |
+| 1% | 3,073 | 3,024 | 2,868 | 2,873 | **2,770** |
+| 2% | 3,037 | 2,947 | 2,787 | 2,800 | **2,729** |
+
+Fine-tuning changes the starting model by 5 to 13 errors; from scratch it is barely better than the free signal (1%: *p* = 0.006). The likely cause is the number of positives: 3,828 Tesseract-disagreement shots against about 240,000 matching errors in the 100M run, which cost no Tesseract time. Matching about a tenth of the 100M run's positives would need roughly 25M labelled shots (about 11 h of CPU on this PC). Not pursued.
+
+The distance-5 correlated-base model, retrained on 10M shots with weights saved (`results/e05/diag-d5corr.json`), shows the same pattern: as a decoder it barely flips (0.521% against correlated matching's 0.522%, *p* = 0.11) because its most confident 0.01% of shots are base errors only 56% of the time, yet its ROC AUC is 0.972 and as a triage ranker it closes 80% of the gap at 1% (8,816 errors against 9,212 for `disagree`, *p* = 7×10⁻²⁴).
+
 ## Willow hardware data
 
 Google's Willow 105-qubit runs `d5_at_q4_7/Z/r10` and `d7_at_q6_7/Z/r10` (Zenodo 13273331), with the same 10,000 held-out test shots and the hardware DEM as E6 (`results/e05/triage-willow-*.json`). The error counts match E6's baselines exactly.

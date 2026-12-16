@@ -1,0 +1,2 @@
+label shots 4000000: corr!=tess 3828 (0.00096); corr wrong 7220, tess wrong 5432
+tesseract known for 129436 shots from /home/chuck/quantum-w5/.data/triage/tess-partial-d7-r7-p0.003-z-2000000.npz

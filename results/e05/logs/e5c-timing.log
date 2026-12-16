@@ -1,0 +1,23 @@
+random 14.9 ms/shot
+disagree@1% 59.9 ms/shot
+learned+disagree@1% 45.7 ms/shot
+{
+ "model": "results/e05/models/d7-r7-p0.003-z-60000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.pt",
+ "shots": 2000000,
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 4060 Ti",
+ "plain_matching_s": 8.981667491956614,
+ "corr_matching_s": 22.11769094504416,
+ "network_s": 18.33376035396941,
+ "tesseract_ms_per_shot_one_worker": {
+  "random": 14.85797592200106,
+  "disagree@1%": 59.914961337519344,
+  "learned+disagree@1%": 45.67594802653184
+ },
+ "cost_share_of_full_tesseract": {
+  "disagree@1%": 0.0413716710688347,
+  "learned+disagree@1%": 0.0324052241158807,
+  "note": "single-thread CPU seconds for matching and Tesseract, GPU wall seconds for the network"
+ }
+}
+wrote results/e05/timing-d7-r7-p0.003-z-60000000-packed-w5-e4-b4096-lr0.002-w32-model-s0.json
