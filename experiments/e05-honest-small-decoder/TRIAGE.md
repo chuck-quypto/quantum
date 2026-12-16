@@ -142,6 +142,16 @@ Paired against `disagree` at 1%: corr-base 30M *p* = 7×10⁻¹⁶, plain-base 3
 
 The plain-base 100M model (`diag-d7-100m.json`) improves a little on the 60M one: `learned+disagree` leaves 3,382 / 3,017 / 2,845 / **2,770 (91%)** / **2,729 (95%)** errors at 0.1 / 0.2 / 0.5 / 1 / 2% (*p* = 6×10⁻²⁸ against `disagree` at 1%), and is still worse than `disagree` at 0.1%. The step from 60M to 100M is small (2,779 to 2,770 at 1%), so this network's triage quality is close to saturating.
 
+**Training directly on the triage target does not help with 4M labelled shots** (`train_triage.py`, `results/e05/triage-target-d7-4000000-v1.json`). Tesseract labelled 4,000,000 fresh shots (seed 4000; 1.8 h on 13 CPU workers); correlated matching differs from Tesseract on 3,828 of them (0.096%). A network with correlated matching's answer as input was trained on the target "correlated matching differs from Tesseract", from scratch and fine-tuned from the 30M correlated-base model. `learned+disagree`, errors out of 3,590:
+
+| Escalated | `disagree` | from scratch | fine-tuned | its starting model (corr-base 30M) | plain-base 100M |
+|---:|---:|---:|---:|---:|---:|
+| 0.5% | 3,102 | 3,068 | 2,949 | 2,962 | **2,845** |
+| 1% | 3,073 | 3,024 | 2,868 | 2,873 | **2,770** |
+| 2% | 3,037 | 2,947 | 2,787 | 2,800 | **2,729** |
+
+Fine-tuning changes the starting model by 5 to 13 errors; from scratch it is barely better than the free signal (1%: *p* = 0.006). The likely cause is the number of positives: 3,828 Tesseract-disagreement shots against about 240,000 matching errors in the 100M run, which cost no Tesseract time. Matching about a tenth of the 100M run's positives would need roughly 25M labelled shots (about 11 h of CPU on this PC). Not pursued.
+
 The distance-5 correlated-base model, retrained on 10M shots with weights saved (`results/e05/diag-d5corr.json`), shows the same pattern: as a decoder it barely flips (0.521% against correlated matching's 0.522%, *p* = 0.11) because its most confident 0.01% of shots are base errors only 56% of the time, yet its ROC AUC is 0.972 and as a triage ranker it closes 80% of the gap at 1% (8,816 errors against 9,212 for `disagree`, *p* = 7×10⁻²⁴).
 
 ## Willow hardware data
