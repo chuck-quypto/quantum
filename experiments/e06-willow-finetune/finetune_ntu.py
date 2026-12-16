@@ -217,7 +217,8 @@ def finetune_one(
 
 
 def _config_hash(args: argparse.Namespace) -> str:
-    keys = ("folder", "extra_folders", "epochs", "batch", "lr", "seeds", "d", "rounds", "ckpt", "controls")
+    keys = ("folder", "extra_folders", "epochs", "batch", "lr", "seeds", "d", "rounds", "ckpt", "controls",
+            "limit_train")
     cfg = {k: str(getattr(args, k)) for k in keys}
     return hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
 
@@ -245,6 +246,7 @@ def main() -> None:
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--label", default="d7-z-r10-fixed")
     ap.add_argument("--no-ledger", action="store_true")
+    ap.add_argument("--limit-train", type=int, default=0, help="smoke test: keep only N shots per training group")
     ap.add_argument("--save-dir", type=Path, default=None,
                     help="keep each run's best weights and its test/val logits here (for paired_eval.py)")
     args = ap.parse_args()
@@ -285,6 +287,8 @@ def main() -> None:
         groups.append((layout_tensors(base_model, FM(args.d, r)), ex_match.apply(ex.det_train), ex.obs_train))
         extra_info.append({"folder": Path(folder).name, "rounds": r, "shots": len(ex.det_train)})
         print(f"extra training data {folder}: rounds={r} shots={len(ex.det_train)}", flush=True)
+    if args.limit_train:
+        groups = [(lay, det[: args.limit_train], obs[: args.limit_train]) for lay, det, obs in groups]
     n_train = sum(len(g[1]) for g in groups)
 
     w_m = np.any(_decode_matching(split.dem, split.det_test, correlated=False) != split.obs_test, axis=1)
