@@ -76,11 +76,12 @@ Question: with more training, does the fine-tuned NTU decoder close the gap to c
 | `d7-short-s0` | same | 3 | 1.55% (155) | *p* = 0.08 | *p* = 1e-5 | 1.90% |
 | `d7-dem300k-s0` | same + 300k synthetic from the r10 RL-prior `.dem` | 3 | 1.57% (157) | *p* = 0.05 | *p* = 2e-6 | 1.66% |
 | `d7-dem300k-s1` | same | 3 | 1.41% (141) | *p* = 0.51 | *p* = 7e-4 | 1.76% |
+| `d7-short-s1` | r10 train + r13 (85k real) | 3 | 1.62% (162) | *p* = 0.02 | *p* = 1e-6 | 1.82% |
 | `d7-real-r30-s0` | r10 train + r13 + r30 (135k real) | 3 | 1.50% (150) | *p* = 0.18 | *p* = 8e-5 | 1.66% |
 | Mean logit of the six runs above | | | 1.40% (140) | *p* = 0.57 | *p* = 0.001 | 1.72% |
 
 1. **Longer training does not help.** Ten epochs give 1.51% and 1.69% against 1.53-1.55% for three (15 December, and `d7-short-s0` here). Training loss keeps falling (0.28 to 0.13 over ten epochs on seed 2) while validation error flattens after epoch 4 to 9: the network fits the 85,000 shots, not the noise. A 5,000-shot validation set has a standard error of about 0.18 points, the size of the differences between epochs, so best-epoch selection is itself noisy.
-2. **Synthetic shots from Willow's own error model do not help measurably.** Seeds land at 1.57% and 1.41%, inside the spread of the real-only runs. That is expected in hindsight: shots drawn from the model correlated matching already decodes with cannot teach what that model misses, which is the only room a learned decoder has to beat it.
+2. **Synthetic shots from Willow's own error model do not help measurably.** Paired against the plain 3-epoch run with the same seed (`matched.py`): seed 0 157 against 155 errors (*p* = 0.92), seed 1 141 against 162 (*p* = 0.053). One borderline gain and one null; more seeds would be needed to claim an effect. That is expected in hindsight: shots drawn from the model correlated matching already decodes with cannot teach what that model misses, which is the only room a learned decoder has to beat it.
 3. **Fifty thousand more real shots (the 30-round experiment) give 1.50% against 1.55% for the same seed without them**, five errors in 10,000: inside seed noise, though validation error was still falling at epoch 3.
 4. **No run, and no ensemble, beats correlated matching; every one loses to Tesseract.** Seed-to-seed spread (1.41% to 1.69%) is as large as any effect we tried.
 
