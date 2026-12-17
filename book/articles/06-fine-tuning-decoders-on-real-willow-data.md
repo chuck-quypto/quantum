@@ -1,6 +1,6 @@
 # Fine-tuning a decoder on real Google Willow data
 
-*Article 6 of the series. Built from E6 ("Fine-tuning open decoders on real Willow data") and the Willow part of E5b. Every decoder is scored on identical held-out hardware shots from Google's public Willow dataset (Zenodo 13273331). Rewritten 15 December 2026 after a positive control found and fixed a fault in how we fed the transformer its input; the first version's claims, and what was wrong with them, are listed at the end.*
+*Article 6 of the series. Built from E6 ("Fine-tuning open decoders on real Willow data") and the Willow part of E5b. Every decoder is scored on identical held-out hardware shots from Google's public Willow dataset (Zenodo 13273331). Rewritten 15 December 2026 after a positive control found and fixed a fault in how we fed the transformer its input; the first version's claims, and what was wrong with them, are listed at the end. Extended 17 December with longer and larger fine-tuning runs and a triage test.*
 
 In our previous experiment on simulated surface codes (Article 4), a small 3D convolutional decoder needed 100 to 300 million shots just to get level with correlated matching, and two free, untrained classical decoders, belief matching and Tesseract, beat it outright.
 
@@ -43,13 +43,40 @@ On the real data, the layout fix alone moves zero-shot from 48.5% to 5.2%. Fine-
 
 ## What holds
 
-1. **Fine-tuning works for a decoder that started out competent.** The fine-tuned transformer beats plain matching clearly (p below 1e-12 on every seed) and ends up behind correlated matching's 1.32%, though not significantly on 10,000 shots (p = 0.08 to 0.13). The shuffled-label control never learned anything, so the gain needs the real labels. Validation error was still falling when training stopped, so more epochs might close more of the gap. The layout fix and the extra 13-round training data arrived together, so this run does not say how much each contributed to fine-tuning.
+1. **Fine-tuning works for a decoder that started out competent.** The fine-tuned transformer beats plain matching clearly (p below 1e-12 on every seed) and ends up behind correlated matching's 1.32%, though not significantly on 10,000 shots (p = 0.08 to 0.13). The shuffled-label control never learned anything, so the gain needs the real labels. Validation error was still falling when training stopped; the next section shows that more epochs did not close the gap. The layout fix and the extra 13-round training data arrived together, so this run does not say how much each contributed to fine-tuning.
 2. **It still does not beat the free classical decoders that use Google's own error model.** Tesseract, untrained, is at 1.02%. Even the zero-shot transformer is held back by two things the positive control found: it was trained on 7 rounds, not 10 (on simulated 10-round data it falls behind correlated matching), and something else about Willow's circuit, gate schedule or noise, that we did not separate.
 3. **The residual CNN result says nothing about sim-to-real transfer.** It was pretrained on far less data than Article 4 showed it needs, so there was nothing to fine-tune; it never flipped an answer, exactly like its control.
 4. **Correlated matching and Tesseract are strong on hardware, with one open caveat.** We have not checked whether Google's shipped error model was fitted on shots that fall in our test split. If it was, every classical number here is optimistic.
 5. **There is no measurable ranking change between belief matching and correlated matching.** 282 against 284 errors at distance 5 (p = 0.94), 142 against 132 at distance 7 (p = 0.44). Our first version called this a reversal.
 
 One more result points somewhere useful. Tesseract is slow: on Willow data it takes 28 ms per shot at distance 5 and 156 ms at distance 7 per CPU worker, six to seven times more than on simulated data. Sending only the shots where plain and correlated matching disagree to Tesseract, 5% of them at distance 7, cut plain matching's 275 errors to 110, against 102 for Tesseract on every shot. That triage idea is the subject of the E5b study.
+
+## Trying harder: more epochs, more data, and a different job
+
+Validation error was still falling when the three-epoch runs stopped, so the obvious next step was to train longer and on more data. We kept the weights this time, and ran six more fine-tunes on Chuck's desktop GPU:
+
+| Run | Training data | Epochs | Test error |
+|---|---|---:|---:|
+| seed 2 | 85k real shots (r10 + r13) | 10 | 1.69% |
+| seed 0 | same | 10 | 1.51% |
+| seed 0 | same | 3 | 1.55% |
+| seed 0 | + 300k synthetic shots from Willow's own error model | 3 | 1.57% |
+| seed 1 | same | 3 | 1.41% |
+| seed 0 | + 50k real shots from the 30-round experiment | 3 | 1.50% |
+| average of the six | | | 1.40% |
+
+None of these beats correlated matching's 1.32% (the closest, the six-run average, has p = 0.57), and every one loses to Tesseract. Ten epochs overfit: training loss kept falling, validation error stopped improving around epoch 4 to 9. The synthetic shots were never going to help much once we thought about it, because they are drawn from the same error model correlated matching decodes with, and what a learned decoder could add is exactly what that model leaves out. Fifty thousand more real shots moved the result by five errors in 10,000, less than the spread between seeds (1.41% to 1.69%).
+
+So the transformer on its own is a correlated-matching-class decoder on this hardware. But Article 10 found that a network which cannot beat a decoder can still tell you where the decoder is wrong, and the same holds here. Let correlated matching answer every shot, and send to Tesseract only the shots where the fine-tuned network disagrees with it, topped up with its least confident shots to 2% of the total. We spotted that rule on one run's test shots, so we checked it on the 5,000 validation shots, which played no part in choosing it:
+
+| Recipe | Errors in 5,000 validation shots |
+|---|---:|
+| correlated matching alone | 87 |
+| + Tesseract on the 2% where plain and correlated matching disagree (free) | 79 |
+| + Tesseract on the 2% the network flags (six runs) | 65 to 72 |
+| Tesseract on every shot | 60 |
+
+The network-picked 2% beats correlated matching alone in every run (p = 0.0001 to 0.01) and beats the free signal in five of six (p = 0.004 to 0.02). It recovers about 70% of Tesseract's improvement while running Tesseract on one shot in fifty. The zero-shot network cannot do this; the fine-tuning is what makes it a useful referee.
 
 ## What the first version got wrong
 
