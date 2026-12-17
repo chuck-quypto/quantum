@@ -43,7 +43,7 @@ def test_finetune_one_checkpoint_resume_matches_uninterrupted(tmp_path: Path) ->
     base = _TinyDecoder(8)
 
     # Uninterrupted 3-epoch run
-    m_full, va_full, _ = mod.finetune_one(
+    m_full, va_full, _, hist_full = mod.finetune_one(
         base,
         det_tr,
         obs_tr,
@@ -105,7 +105,7 @@ def test_finetune_one_checkpoint_resume_matches_uninterrupted(tmp_path: Path) ->
     assert ckpt_data["epoch"] == 1
 
     # Resume for epochs 2..3
-    m_resumed, va_resumed, _ = mod.finetune_one(
+    m_resumed, va_resumed, _, hist_resumed = mod.finetune_one(
         base,
         det_tr,
         obs_tr,
@@ -123,3 +123,21 @@ def test_finetune_one_checkpoint_resume_matches_uninterrupted(tmp_path: Path) ->
 
     assert va_resumed == va_full
     assert np.allclose(logits_resumed, logits_full, atol=1e-6)
+    assert [h["val_err"] for h in hist_resumed] == [h["val_err"] for h in hist_full]
+
+
+def test_finetune_one_micro_batch_matches_full_batch() -> None:
+    """Gradient accumulation over micro-batches gives the same model as one full batch (no dropout)."""
+    mod = _load_module()
+    rng = np.random.default_rng(3)
+    det_tr = rng.integers(0, 2, size=(64, 8)).astype(bool)
+    obs_tr = (det_tr[:, 0:1] ^ det_tr[:, 2:3]).astype(bool)
+    det_va = rng.integers(0, 2, size=(32, 8)).astype(bool)
+    obs_va = (det_va[:, 0:1] ^ det_va[:, 2:3]).astype(bool)
+    torch.manual_seed(0)
+    base = _TinyDecoder(8)
+    kw = dict(epochs=2, batch=16, lr=1e-2, device="cpu", seed=5, eval_batch=16)
+    m_a, _, _, _ = mod.finetune_one(base, det_tr, obs_tr, det_va, obs_va, micro_batch=0, **kw)
+    m_b, _, _, _ = mod.finetune_one(base, det_tr, obs_tr, det_va, obs_va, micro_batch=4, **kw)
+    for pa, pb in zip(m_a.parameters(), m_b.parameters()):
+        assert torch.allclose(pa, pb, atol=1e-4)

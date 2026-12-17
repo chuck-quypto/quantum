@@ -1,0 +1,167 @@
+{
+ "experiment": "r10",
+ "config_hash": "11b9a650bc97",
+ "load_report": {
+  "checkpoint": "d7.pth",
+  "checkpoint_sha256": "b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13",
+  "upstream_commit": "9048933179a5a515453e54f2ca3a6f12e3206897",
+  "tensors_in_checkpoint": 126,
+  "learnable_loaded": 117,
+  "missing_total": 9,
+  "missing_nonbuffer": 0,
+  "unexpected_nonbuffer": 0,
+  "parameters": 31530497
+ },
+ "layout": {
+  "chosen_linear_map": [
+   [
+    -1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "candidates": [
+   {
+    "linear_map": [
+     [
+      1.0,
+      -1.0
+     ],
+     [
+      -1.0,
+      -1.0
+     ]
+    ],
+    "matching_error_via_reference": 0.38055
+   },
+   {
+    "linear_map": [
+     [
+      -1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "matching_error_via_reference": 0.0028
+   }
+  ]
+ },
+ "gpu_name": "NVIDIA GeForce RTX 4060 Ti",
+ "train_shots": 135000,
+ "extra_training_folders": [
+  {
+   "folder": "r13",
+   "rounds": 13,
+   "shots": 50000
+  },
+  {
+   "folder": "r30",
+   "rounds": 30,
+   "shots": 50000
+  }
+ ],
+ "hyperparameters": {
+  "epochs": 3,
+  "batch": 64,
+  "lr": 2e-05
+ },
+ "baselines": {
+  "matching": {
+   "error_rate": 0.0275,
+   "errors": 275
+  },
+  "correlated_matching": {
+   "error_rate": 0.0132,
+   "errors": 132
+  }
+ },
+ "zero_shot": {
+  "error_rate": 0.0516,
+  "errors": 516,
+  "wilson95": [
+   0.04743373093848816,
+   0.05611065145157285
+  ],
+  "eval_seconds": 38.5,
+  "vs_matching": {
+   "only_a_wrong": 408,
+   "only_b_wrong": 167,
+   "p_value": 2.916210271662518e-24,
+   "a_rate": 0.0516,
+   "b_rate": 0.0275
+  },
+  "vs_correlated_matching": {
+   "only_a_wrong": 447,
+   "only_b_wrong": 63,
+   "p_value": 2.4294057279819035e-72,
+   "a_rate": 0.0516,
+   "b_rate": 0.0132
+  }
+ },
+ "runs": [
+  {
+   "kind": "finetuned",
+   "seed": 0,
+   "error_rate": 0.015,
+   "errors": 150,
+   "val_error_rate": 0.0166,
+   "wilson95": [
+    0.012797005178388858,
+    0.017575486925044684
+   ],
+   "ft_seconds": 10787.8,
+   "vs_matching": {
+    "only_a_wrong": 74,
+    "only_b_wrong": 199,
+    "p_value": 2.1367605599169412e-14,
+    "a_rate": 0.015,
+    "b_rate": 0.0275
+   },
+   "vs_correlated_matching": {
+    "only_a_wrong": 88,
+    "only_b_wrong": 70,
+    "p_value": 0.1760441896723597,
+    "a_rate": 0.015,
+    "b_rate": 0.0132
+   },
+   "vs_zero_shot": {
+    "only_a_wrong": 41,
+    "only_b_wrong": 407,
+    "p_value": 6.97266272100685e-77,
+    "a_rate": 0.015,
+    "b_rate": 0.0516
+   },
+   "history": [
+    {
+     "epoch": 0,
+     "val_err": 0.0486
+    },
+    {
+     "epoch": 1,
+     "val_err": 0.022,
+     "train_loss": 0.31682126369135866,
+     "seconds": 3685.8
+    },
+    {
+     "epoch": 2,
+     "val_err": 0.0178,
+     "train_loss": 0.23463332392935451,
+     "seconds": 7230.8
+    },
+    {
+     "epoch": 3,
+     "val_err": 0.0166,
+     "train_loss": 0.21557327928301637,
+     "seconds": 10787.2
+    }
+   ]
+  }
+ ],
+ "wall_seconds": 10961.9
+}

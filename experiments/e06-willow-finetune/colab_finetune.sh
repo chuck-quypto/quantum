@@ -3,10 +3,17 @@
 # Fetches everything itself: this repo (public), the NTU code at the pinned commit, the public
 # d7.pth checkpoint from Hugging Face, and three Willow d7 Z folders from Zenodo 13273331.
 # Results are printed between BEGIN/END markers so the caller's log holds them.
-# Usage: bash colab_finetune.sh [repo-branch] [epochs]
+# Usage: bash colab_finetune.sh [repo-branch] [epochs] [seeds] [controls] [label] [extra finetune_ntu.py flags]
+#   seeds: space-separated, e.g. "0 1 2"; controls: first|none.
+# With a label other than the default, best weights and test/val logits go to $W/save-LABEL
+# and are packed into $W/LABEL-outputs.tgz for download.
 set -euo pipefail
-BRANCH="${1:-claude/project-thread-sge3fz}"
+BRANCH="${1:-main}"
 EPOCHS="${2:-3}"
+SEEDS="${3:-0 1 2}"
+CONTROLS="${4:-first}"
+LABEL="${5:-d7-z-r10-fixed}"
+EXTRA="${6:-}"
 NTU_COMMIT=9048933179a5a515453e54f2ca3a6f12e3206897
 CKPT_SHA=b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13
 W=/content/e06
@@ -30,7 +37,7 @@ ZIP=google_105Q_surface_code_d3_d5_d7.zip
 if [ ! -d willow ]; then
   curl -sSL -o "$ZIP" "https://zenodo.org/records/13273331/files/$ZIP?download=1"
   mkdir -p willow
-  for r in r10 r01 r13; do
+  for r in r10 r13; do
     unzip -q "$ZIP" "*d7_at_q6_7/Z/$r/*" -d willow
   done
   rm -f "$ZIP"
@@ -41,11 +48,13 @@ ls "$D7"
 cd quantum
 export PYTHONPATH="$PWD"
 python experiments/e06-willow-finetune/finetune_ntu.py \
-  --folder "$D7/r10" --extra-folders "$D7/r01" "$D7/r13" \
+  --folder "$D7/r10" --extra-folders "$D7/r13" \
   --ckpt "$W/d7.pth" --ntu-dir "$W/ntu-decoder/codes/Surface" \
-  --epochs "$EPOCHS" --lr 2e-5 --batch 64 --eval-batch 512 --seeds 0 1 2 \
-  --ckpt-dir "$W/ckpt" --out "$W/willow-r10-ntu-d7-z-r10-fixed.json" \
-  --label d7-z-r10-fixed --no-ledger
+  --epochs "$EPOCHS" --lr 2e-5 --batch 64 --eval-batch 512 --seeds $SEEDS --controls "$CONTROLS" \
+  --ckpt-dir "$W/ckpt-$LABEL" --out "$W/willow-r10-ntu-$LABEL.json" \
+  --save-dir "$W/save-$LABEL" --label "$LABEL" --no-ledger $EXTRA
+cp "$W/willow-r10-ntu-$LABEL.json" "$W/save-$LABEL/"
+tar -C "$W" -czf "$W/$LABEL-outputs.tgz" "save-$LABEL"
 echo "=====BEGIN_RESULT_JSON====="
-cat "$W/willow-r10-ntu-d7-z-r10-fixed.json"
+cat "$W/willow-r10-ntu-$LABEL.json"
 echo "=====END_RESULT_JSON====="

@@ -1,0 +1,19 @@
+loaded d7.pth: {'checkpoint': 'd7.pth', 'checkpoint_sha256': 'b471a07ef5b4cd6a924bc953ffeedccd53b29e19d5d78c2172dda2a339324b13', 'upstream_commit': '9048933179a5a515453e54f2ca3a6f12e3206897', 'tensors_in_checkpoint': 126, 'learnable_loaded': 117, 'missing_total': 9, 'missing_nonbuffer': 0, 'unexpected_nonbuffer': 0, 'parameters': 31530497}
+extra training data ~/e06data/Z/r13: rounds=13 shots=50000
+zero_shot err=0.05160 matching=0.02750 corr=0.01320
+~/quantum-w5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:9:10: fatal error: Python.h: No such file or directory
+    9 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+  ep 1/10 val_err=0.02660 (best=0.02660, 1221s)
+  ep 2/10 val_err=0.02160 (best=0.02160, 2234s)
+  ep 3/10 val_err=0.02140 (best=0.02140, 3275s)
+  ep 4/10 val_err=0.01960 (best=0.01960, 4261s)
+  ep 5/10 val_err=0.01860 (best=0.01860, 5226s)
+  ep 6/10 val_err=0.01900 (best=0.01860, 6085s)
+  ep 7/10 val_err=0.01840 (best=0.01840, 6924s)
+  ep 8/10 val_err=0.01800 (best=0.01800, 7798s)
+  ep 9/10 val_err=0.01780 (best=0.01780, 8669s)
+  ep 10/10 val_err=0.01760 (best=0.01760, 9543s)
+finetuned         seed=0 err=0.01510 (9543.3s)
+wrote ~/e06long/save-d7-long-s0/willow-r10-ntu-d7-long-s0.json in 9766.2s
