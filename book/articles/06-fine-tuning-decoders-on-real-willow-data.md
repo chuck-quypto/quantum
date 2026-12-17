@@ -53,7 +53,7 @@ One more result points somewhere useful. Tesseract is slow: on Willow data it ta
 
 ## Trying harder: more epochs, more data, and a different job
 
-Validation error was still falling when the three-epoch runs stopped, so the obvious next step was to train longer and on more data. We kept the weights this time, and ran six more fine-tunes on Chuck's desktop GPU:
+Validation error was still falling when the three-epoch runs stopped, so the obvious next step was to train longer and on more data. We kept the weights this time, and ran eight more fine-tunes on Chuck's desktop GPU:
 
 | Run | Training data | Epochs | Test error |
 |---|---|---:|---:|
