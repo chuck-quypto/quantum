@@ -78,7 +78,7 @@ So the transformer on its own is a correlated-matching-class decoder on this har
 | + Tesseract on the 2% the network flags (eight runs) | 65 to 72 |
 | Tesseract on every shot | 60 |
 
-The network-picked 2% beats correlated matching alone in every run (p = 0.0001 to 0.01) and beats the free signal in seven of eight (p = 0.004 to 0.04). It recovers about 70% of Tesseract's improvement while running Tesseract on one shot in fifty. The zero-shot network cannot do this; the fine-tuning is what makes it a useful referee.
+The network-picked 2% beats correlated matching alone in every run (p = 0.0001 to 0.01) and beats the free signal in seven of eight (p = 0.004 to 0.04). It recovers about 70% of Tesseract's improvement while running Tesseract on one shot in fifty. Those flagged shots are the hard ones, about four times slower for Tesseract than an average shot, and the network's own pass costs something too; measured on Chuck's desktop, the whole recipe is still about seven times cheaper than Tesseract on everything (107 s against about 800 s for 10,000 shots on one CPU worker). The zero-shot network cannot do this; the fine-tuning is what makes it a useful referee.
 
 ## What the first version got wrong
 
