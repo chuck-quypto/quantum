@@ -63,6 +63,40 @@ On its training setup the checkpoint beats correlated matching (paired p = 0.002
 
 **What this changes.** A published 30M-parameter decoder, fine-tuned for about 36 minutes on 85,000 real shots, gets within a statistically unresolved distance of correlated matching and well ahead of plain matching. It does not beat the free classical decoders that use Google's own error model. The training-data change (r13 added) and the layout fix happened together, so this run does not split the old 12.65% from the new 1.54% between them; the layout fix alone moves zero-shot from 48.46% to 5.16%.
 
+## NTU decoder: longer fine-tuning, more data, and triage (16-17 December 2026)
+
+Question: with more training, does the fine-tuned NTU decoder close the gap to correlated matching on real Willow d=7 r10? Code: `finetune_ntu.py` (now keeps the best weights, the per-shot test and validation logits and the training curve; `--micro-batch` for 8 GB cards; `--dem-shots` for synthetic shots), `paired_eval.py` (paired tests and Tesseract triage from saved logits; `--split val`). Results: `results/e06/long/`. Same 35,000 / 5,000 / 10,000 split, same baselines; Tesseract `det_beam = 15` reproduces 1.02% (102 errors). Every run passed the zero-shot check (5.16%, the positive control of the 15 December run). All runs on Chuck's RTX 4060 Ti (Colab refused L4 sessions all day), batch 64, learning rate 2e-5 with one-cycle schedule, epoch 0 included in best-on-validation selection.
+
+**The decoder alone** (10,000 test shots; *p* is exact McNemar, paired):
+
+| Run | Training data | Epochs | Test error | vs correlated (1.32%) | vs Tesseract (1.02%) | Val error (5,000) |
+|---|---|---:|---:|---:|---:|---:|
+| `d7-long-s2` | r10 train + r13 (85k real) | 10 | 1.69% (169) | *p* = 0.005 | *p* = 1e-7 | 1.74% |
+| `d7-long-s0` | same | 10 | 1.51% (151) | *p* = 0.17 | *p* = 3e-5 | 1.76% |
+| `d7-short-s0` | same | 3 | 1.55% (155) | *p* = 0.08 | *p* = 1e-5 | 1.90% |
+| `d7-dem300k-s0` | same + 300k synthetic from the r10 RL-prior `.dem` | 3 | 1.57% (157) | *p* = 0.05 | *p* = 2e-6 | 1.66% |
+| `d7-dem300k-s1` | same | 3 | 1.41% (141) | *p* = 0.51 | *p* = 7e-4 | 1.76% |
+R30_ROW| Mean logit of the five runs above | | | 1.42% (142) | *p* = 0.46 | *p* = 7e-4 | 1.72% |
+
+1. **Longer training does not help.** Ten epochs give 1.51% and 1.69% against 1.53-1.55% for three (15 December, and `d7-short-s0` here). Training loss keeps falling (0.28 to 0.13 over ten epochs on seed 2) while validation error flattens after epoch 4 to 9: the network fits the 85,000 shots, not the noise. A 5,000-shot validation set has a standard error of about 0.18 points, the size of the differences between epochs, so best-epoch selection is itself noisy.
+2. **Synthetic shots from Willow's own error model do not help measurably.** Seeds land at 1.57% and 1.41%, inside the spread of the real-only runs. That is expected in hindsight: shots drawn from the model correlated matching already decodes with cannot teach what that model misses, which is the only room a learned decoder has to beat it.
+3. **No run, and no ensemble, beats correlated matching; every one loses to Tesseract.** Seed-to-seed spread (1.41% to 1.69%) is as large as any effect we tried.
+
+**Triage: the decoder as a referee.** Correlated matching answers every shot; the shots where the NTU network disagrees with it (then the least confident ones, up to the escalation fraction) are sent to Tesseract (`nn_vs_corr` in `paired_eval.py`). The free comparison is E5b's signal, plain and correlated matching disagreeing (`disagree`). The 2% rule was spotted on seed 2's test shots, so it was then checked on the 5,000 validation shots, which played no part in choosing it:
+
+| Escalated to Tesseract | Validation (5,000): errors | Test (10,000): errors |
+|---|---|---|
+| none (correlated matching) | 87 | 132 |
+| 2%, free `disagree` | 79 | 116 |
+| 2%, `nn_vs_corr`, per run | 68, 68, 68, 72, 65 | 104, 94, 106, 101, 105 |
+| 5%, `nn_vs_corr`, per run | 62, 60, 61, 63, 62 | 101, 97, 106, 99, 99 |
+| all shots (Tesseract) | 60 | 102 |
+| oracle, 2% | 50 | 59 |
+
+On validation, `nn_vs_corr` at 2% beats correlated matching alone for every run (test *p* = 3e-5 to 0.006; validation *p* = 1e-4 to 0.011) and beats the free signal for four of five runs (validation *p* = 0.004 to 0.02; the fifth, `d7-dem300k-s0`, *p* = 0.17). It is level with Tesseract on all shots at 5% (no run differs significantly). The zero-shot network is useless here (136 errors at 2% on test), so the fine-tuning is what makes the signal. At 2% escalation this recovers about 70% of Tesseract's gain over correlated matching on validation (87 to 68 against 87 to 60), for Tesseract on 2% of shots plus one forward pass of a 30M-parameter network per shot. We did not time the escalated shots; E5b found them 3 to 5 times slower than an average shot for Tesseract.
+
+**Conclusion.** On real Willow d=7 data the fine-tuned NTU transformer is a correlated-matching-class decoder, not a better one, and neither more epochs nor synthetic data from the same error model changes that. Its value is as a selector: it finds the shots correlated matching gets wrong better than the free plain-versus-correlated signal does, which repeats E5b's simulation result on hardware data. What would move the decoder itself is more real data; Willow's d=7 set has 50,000 shots per round count, and longer runs cost proportionally more on an 8 GB card (r50 does not fit at micro-batch 16).
+
 ## Blocker Audit
 
 | Dependency | Source | Access Status | Notes |
