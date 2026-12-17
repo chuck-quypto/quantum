@@ -53,7 +53,7 @@ One more result points somewhere useful. Tesseract is slow: on Willow data it ta
 
 ## Trying harder: more epochs, more data, and a different job
 
-Validation error was still falling when the three-epoch runs stopped, so the obvious next step was to train longer and on more data. We kept the weights this time, and ran six more fine-tunes on Chuck's desktop GPU:
+Validation error was still falling when the three-epoch runs stopped, so the obvious next step was to train longer and on more data. We kept the weights this time, and ran eight more fine-tunes on Chuck's desktop GPU:
 
 | Run | Training data | Epochs | Test error |
 |---|---|---:|---:|
@@ -63,9 +63,11 @@ Validation error was still falling when the three-epoch runs stopped, so the obv
 | seed 0 | + 300k synthetic shots from Willow's own error model | 3 | 1.57% |
 | seed 1 | same | 3 | 1.41% |
 | seed 0 | + 50k real shots from the 30-round experiment | 3 | 1.50% |
-| average of the six | | | 1.40% |
+| seed 1 | same, no extra data | 3 | 1.62% |
+| seed 1 | + 50k real shots from the 30-round experiment | 3 | 1.45% |
+| average of the eight | | | 1.41% |
 
-None of these beats correlated matching's 1.32% (the closest, the six-run average, has p = 0.57), and every one loses to Tesseract. Ten epochs overfit: training loss kept falling, validation error stopped improving around epoch 4 to 9. The synthetic shots were never going to help much once we thought about it, because they are drawn from the same error model correlated matching decodes with, and what a learned decoder could add is exactly what that model leaves out. Fifty thousand more real shots moved the result by five errors in 10,000, less than the spread between seeds (1.41% to 1.69%).
+None of these beats correlated matching's 1.32% (the closest, the eight-run average, has p = 0.51), and every one loses to Tesseract. Ten epochs overfit: training loss kept falling, validation error stopped improving around epoch 4 to 9. The synthetic shots were never going to help much once we thought about it, because they are drawn from the same error model correlated matching decodes with, and what a learned decoder could add is exactly what that model leaves out. Fifty thousand more real shots improved both seeds, by 5 and 17 errors in 10,000, but neither is significant (p = 0.62 and 0.06), and the spread between seeds (1.41% to 1.69%) is as large.
 
 So the transformer on its own is a correlated-matching-class decoder on this hardware. But Article 10 found that a network which cannot beat a decoder can still tell you where the decoder is wrong, and the same holds here. Let correlated matching answer every shot, and send to Tesseract only the shots where the fine-tuned network disagrees with it, topped up with its least confident shots to 2% of the total. We spotted that rule on one run's test shots, so we checked it on the 5,000 validation shots, which played no part in choosing it:
 
@@ -73,10 +75,10 @@ So the transformer on its own is a correlated-matching-class decoder on this har
 |---|---:|
 | correlated matching alone | 87 |
 | + Tesseract on the 2% where plain and correlated matching disagree (free) | 79 |
-| + Tesseract on the 2% the network flags (six runs) | 65 to 72 |
+| + Tesseract on the 2% the network flags (eight runs) | 65 to 72 |
 | Tesseract on every shot | 60 |
 
-The network-picked 2% beats correlated matching alone in every run (p = 0.0001 to 0.01) and beats the free signal in five of six (p = 0.004 to 0.02). It recovers about 70% of Tesseract's improvement while running Tesseract on one shot in fifty. The zero-shot network cannot do this; the fine-tuning is what makes it a useful referee.
+The network-picked 2% beats correlated matching alone in every run (p = 0.0001 to 0.01) and beats the free signal in seven of eight (p = 0.004 to 0.04). It recovers about 70% of Tesseract's improvement while running Tesseract on one shot in fifty. The zero-shot network cannot do this; the fine-tuning is what makes it a useful referee.
 
 ## What the first version got wrong
 

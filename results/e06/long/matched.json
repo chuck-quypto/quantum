@@ -1,0 +1,63 @@
+{
+ "experiment": "r10",
+ "split": "test",
+ "shots": 10000,
+ "pairs": {
+  "dem300k-vs-plain-s0": {
+   "a": "d7-dem300k-s0-finetuned_seed0-test-logits.npy",
+   "b": "d7-short-s0-finetuned_seed0-test-logits.npy",
+   "a_errors": 157,
+   "b_errors": 155,
+   "diff": 2,
+   "mcnemar": {
+    "only_a_wrong": 50,
+    "only_b_wrong": 48,
+    "p_value": 0.9196068309220428,
+    "a_rate": 0.0157,
+    "b_rate": 0.0155
+   }
+  },
+  "dem300k-vs-plain-s1": {
+   "a": "d7-dem300k-s1-finetuned_seed1-test-logits.npy",
+   "b": "d7-short-s1-finetuned_seed1-test-logits.npy",
+   "a_errors": 141,
+   "b_errors": 162,
+   "diff": -21,
+   "mcnemar": {
+    "only_a_wrong": 43,
+    "only_b_wrong": 64,
+    "p_value": 0.05266778129862431,
+    "a_rate": 0.0141,
+    "b_rate": 0.0162
+   }
+  },
+  "real-r30-vs-plain-s0": {
+   "a": "d7-real-r30-s0-finetuned_seed0-test-logits.npy",
+   "b": "d7-short-s0-finetuned_seed0-test-logits.npy",
+   "a_errors": 150,
+   "b_errors": 155,
+   "diff": -5,
+   "mcnemar": {
+    "only_a_wrong": 30,
+    "only_b_wrong": 35,
+    "p_value": 0.6201447650813029,
+    "a_rate": 0.015,
+    "b_rate": 0.0155
+   }
+  },
+  "real-r30-vs-plain-s1": {
+   "a": "d7-real-r30-s1-finetuned_seed1-test-logits.npy",
+   "b": "d7-short-s1-finetuned_seed1-test-logits.npy",
+   "a_errors": 145,
+   "b_errors": 162,
+   "diff": -17,
+   "mcnemar": {
+    "only_a_wrong": 28,
+    "only_b_wrong": 45,
+    "p_value": 0.060370037339928545,
+    "a_rate": 0.0145,
+    "b_rate": 0.0162
+   }
+  }
+ }
+}
