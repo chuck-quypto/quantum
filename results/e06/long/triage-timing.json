@@ -1,0 +1,63 @@
+{
+ "experiment": "willow-d7-z-r10",
+ "run": "d7-real-r30-s1",
+ "test_shots": 10000,
+ "gpu": "NVIDIA GeForce RTX 4060 Ti",
+ "cpu": "AMD Ryzen 7 7700 8-Core Processor",
+ "ntu_forward": {
+  "batch": 512,
+  "precision": "fp32",
+  "repeats": 3,
+  "seconds_median": 36.86,
+  "seconds_all": [
+   36.653,
+   36.86,
+   37.198
+  ],
+  "ms_per_shot": 3.686,
+  "errors": 145,
+  "decisions_matching_saved_logits": 10000
+ },
+ "correlated_matching": {
+  "processes": 1,
+  "repeats": 3,
+  "seconds_median": 0.246,
+  "seconds_all": [
+   0.247,
+   0.246,
+   0.241
+  ],
+  "ms_per_shot": 0.0246
+ },
+ "tesseract": {
+  "workers": 1,
+  "det_beam": 15,
+  "setup_seconds": 0.036,
+  "random_seed": 0,
+  "random_300": {
+   "shots": 300,
+   "seconds_total": 23.887,
+   "ms_per_shot": 79.62,
+   "ms_per_shot_without_setup": 79.5,
+   "errors": 4,
+   "agrees_with_cached_predictions": 300,
+   "mean_detection_events": 35.7
+  },
+  "nn_vs_corr_top_2pct": {
+   "shots": 200,
+   "seconds_total": 70.087,
+   "ms_per_shot": 350.43,
+   "ms_per_shot_without_setup": 350.25,
+   "errors": 50,
+   "agrees_with_cached_predictions": 200,
+   "mean_detection_events": 43.6
+  }
+ },
+ "nn_vs_corr": {
+  "fraction": 0.02,
+  "escalated": 200,
+  "disagreements_total": 151,
+  "disagreements_in_escalated": 151
+ },
+ "load_avg_after": 1.07
+}
