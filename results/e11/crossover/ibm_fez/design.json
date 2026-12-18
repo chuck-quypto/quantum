@@ -220,7 +220,7 @@
    "location": "T",
    "native": false,
    "qubits": [
-    78,
+    70,
     69,
     68,
     67,
@@ -228,24 +228,24 @@
     47,
     46,
     45,
-    70,
-    58,
-    71,
-    72
+    78,
+    88,
+    89,
+    90
    ],
    "touched": [
     45,
     46,
     47,
     57,
-    58,
     67,
     68,
     69,
     70,
-    71,
-    72,
-    78
+    78,
+    88,
+    89,
+    90
    ],
    "overlap_with_reference": 1,
    "ideal_fidelity": 1.0,
@@ -253,11 +253,11 @@
    "touched_qubits": 12,
    "two_qubit_gates": 11,
    "depth": 23,
-   "duration_us": 0.54
+   "duration_us": 0.53
   }
  },
  "backend": "ibm_fez",
- "snapshot": "2026-12-18T00:48:16+00:00",
+ "snapshot": "2026-12-18T00:58:53+00:00",
  "order": [
   "chain@Q",
   "chain@A",
