@@ -2,7 +2,7 @@
 
 Existing benchmarks test whether a model can write a quantum circuit. None tests the daily loop of error-correction work: build a memory experiment, derive its error model, decode it, and report a number that is right. This benchmark does, with every answer checked numerically.
 
-Status: **Version 1 complete, and too easy** (see First score). Version 2 is built and scored once: 17 of 17 with the bare setup, so also too easy. Version 3 (6 harder tasks, 18 December 2026) is built and self-tested; not yet scored.
+Status: **Version 1 complete, and too easy** (see First score). Version 2 is built and scored once: 17 of 17 with the bare setup, so also too easy. Version 3 (6 harder tasks, 18 December 2026) was also cleared, 6 of 6, by the bare setup.
 
 ## What is here
 
@@ -73,6 +73,23 @@ Version 2 was cleared 17 of 17 by the bare setup, so it cannot show a difference
 | code-5 | Two Steane blocks with transversal CNOTs between rounds, built by hand from MPP; detectors must follow the stabilizers through the CNOTs | Each stabilizer compared with its own previous value, which is not deterministic after a CNOT |
 
 New checkers: `exact_tuple` (several exact values) and `decoder_bound` (runs the candidate's decoder on fresh samples). With six tasks one score says little about a rate; the point of version 3 is to find out whether these tasks leave room for a model to fail. If they do, the next step is to grow the set to 20 or more of this kind.
+
+### First version 3 score (18 December 2026)
+
+Claude Code 2.1.330, default model (not pinned; the run did not record which model answered, and `agent.py` now writes the model names from the CLI's report into the ledger note), no tools, one reply per task, on the Windows machine: **6 of 6** (95% interval 61% to 100%) for $2.13.
+
+| Task | Result | Cost |
+|---|---|---|
+| ml-1 | exact; the model wrote its own Walsh-Hadamard transform over the 2^25 states without being told the method | $0.32 |
+| count-1 | exact | $0.17 |
+| dec-3 | logical error rate 0.00468 (limit 0.0068), an exact maximum-likelihood lookup table with an approximate fallback for larger models | $0.45 |
+| noise-4 | detector error model matches | $0.21 |
+| dist-1 | exact | $0.75 |
+| code-5 | structure and statistics match | $0.23 |
+
+The first ml-1 call exited after 2.6 seconds with no reply and was graded as a wrong answer, because the harness only stopped on an error report from the CLI. It was re-run once and passed; the $0 attempt stays in the ledger. `qwb/agents.py` now treats a crashed call as an agent error, so it stops the run instead of being scored.
+
+**What this says.** The tasks were built so that the obvious approach fails, and the model did not take the obvious approach on any of them. A pass/fail task with one known method cannot show headroom for this model: it knows the methods. Two ways forward: score weaker models on versions 2 and 3, so the benchmark measures a ladder instead of a ceiling; and move headroom questions to open-ended, continuously scored tasks such as E1's circuit search, where there is no single answer to recall.
 
 ### Still open
 

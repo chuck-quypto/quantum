@@ -113,7 +113,11 @@ def run_agent(prompt: str, workdir: str | Path, *, agent: str = "claude", setup:
                  "tokens_out": u.get("output_tokens", 0),
                  "models": sorted((env_json.get("modelUsage") or {}).keys())}
     except (json.JSONDecodeError, AttributeError):
-        pass
+        if agent == "claude" and proc.returncode != 0:
+            # The CLI crashed or exited before replying (seen 2026-12-18: 2.6 s, no output). That is not the
+            # model's answer, so callers must not grade it as a failed solution.
+            return AgentResult(code=None, text=text, seconds=round(seconds, 2),
+                               error=f"agent error: exit {proc.returncode}, no JSON reply: {(proc.stderr or '')[-200:]}")
 
     solution = workdir / "solution.py"
     code = solution.read_text() if (setup == "repair" and solution.exists()) else extract_code(text)
