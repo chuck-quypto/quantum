@@ -6,7 +6,7 @@ Status: **Pilot.** The referee and loop work; one search run on one task with on
 
 ## What is here
 
-- `tasks.py` defines seven tasks with fixed qubit layouts: an adder, a comparator and a popcount (count the ones in a bit string), and since version 2 a multiplier, a squarer, a table lookup and a majority vote.
+- `tasks.py` defines eight tasks with fixed qubit layouts: an adder, a comparator and a popcount (count the ones in a bit string), and since version 2 a multiplier, a squarer, a table lookup, a majority vote and a lookup of random data (qrom).
 - `evaluate.py` is the referee. For the first three tasks it tests a candidate on every input for sizes 1 to 8, and on 262,144 random inputs at sizes 16 and 32 (version 2 tasks have their own sizes, below), checks that helper qubits end at zero, and counts gates. The score is Toffoli count times qubits, summed at sizes 8 and 32 for the first three tasks. Lower is better. CNOT and X gates are free, and an AND that is undone by measurement costs one Toffoli, the convention the Harvard paper uses.
 - `candidates/` holds textbook constructions that set the starting scores, one deliberately broken adder that the referee must reject, and in `candidates/wrong/` the version 2 negative controls and two cheat candidates.
 - `search.py` is the loop. Any command that reads a prompt and prints a reply can be the proposer. The model sees the task, the best candidates so far with their scores, and the referee's verdict on its last attempt. It never grades itself.
@@ -50,13 +50,16 @@ The popcount run above showed the problem: the model reached a near-optimal circ
 | multiplier | p = a * b, out of place, 2n-bit product | schoolbook: AND row into temporaries, Gidney add | 128 / 512 (n = 8 / 16) | 54,656 | Fewer, cheaper partial-product rows and fewer ancillas are known; Karatsuba-style splits change the trade-off |
 | square | s = a * a | schoolbook square, diagonal by CNOT | 120 / 496 (n = 8 / 16) | 43,864 | Symmetry: a^2 needs only the cross terms with i < j, about half the ANDs |
 | lookup | out = T_n[x] for a fixed pseudo-random 8-bit table of 2^n entries | one multi-controlled NOT per address | 320 / 9,216 (n = 6 / 10) | 254,912 | Unary iteration (Babbush et al. 2018) needs about 2^n Toffolis; select-swap networks trade qubits for fewer |
+| qrom | out = D[x] for 1,024 random bytes given as data (added after the first search, see below) | the same naive lookup | 320 / 9,216 (n = 6 / 10) | 254,912 | As lookup, but the data has no formula to exploit |
 | majority | flag = 1 when more than half of the n bits are 1 | count by repeated increment, compare with a constant, uncompute | 51 / 325 (n = 8 / 32) | 17,270 | An adder-tree count needs about n Toffolis instead of n log n, and the comparison is a short carry chain |
 
 Each task has its own sizes (`tasks.SIZES`): the multiplier is checked on every input up to n = 8 and on random inputs at 12 and 16, squaring up to 12 and at 16 and 24, the lookup on every address up to n = 10, majority up to 16 and at 24 and 32. The old tasks keep their sizes and scores.
 
+**The lookup task has a flaw.** Its table is stated as a formula (the top byte of a multiply by a constant), and the first search (18 December) found a 40-Toffoli circuit at n = 10 that computes the formula instead of looking anything up: correct on every address, but it measures constant-arithmetic tricks, not table lookup, which needs about 2^n Toffolis for unstructured data. The `qrom` task fixes this with 1,024 random bytes given as data; `lookup` stays as it was so the search result can be reproduced.
+
 **Referee fix (code review H2).** The old referee imported the candidate and checked it in the same process, so a candidate could replace the checker. A test candidate that swaps `verify()` for one that always passes and returns an empty circuit was accepted by the old referee as a correct adder with 0 Toffolis. Now the subprocess only returns each circuit's gate list, and the referee rebuilds and checks the circuits in its own process, which never imports the candidate. Costs are counted from the gates, so a candidate that reports its own cost is scored honestly.
 
-**Self-test.** `python selftest.py` checks that every baseline scores as in the tables, that a plausible wrong candidate for each new task is rejected (a multiplier that leaves the last carry in a spare qubit, a square without the diagonal terms, a lookup with the address bits reversed, a majority that counts ties), that the broken adder is still rejected, and that both cheat candidates in `candidates/wrong/` fail to lower a score: **14 of 14**.
+**Self-test.** `python selftest.py` checks that every baseline scores as in the tables, that a plausible wrong candidate for each new task is rejected (a multiplier that leaves the last carry in a spare qubit, a square without the diagonal terms, a lookup with the address bits reversed, a majority that counts ties), that the broken adder is still rejected, and that both cheat candidates in `candidates/wrong/` fail to lower a score: **16 of 16** (with `qrom`).
 
 ## What is next
 

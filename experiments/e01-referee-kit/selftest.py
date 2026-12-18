@@ -21,6 +21,7 @@ BASELINES = {  # task: (candidate, expected score)
     "square": ("square_schoolbook.py", 43864),
     "lookup": ("lookup_naive.py", 254912),
     "majority": ("majority_popcount.py", 17270),
+    "qrom": ("qrom_naive.py", 254912),
 }
 MUST_FAIL = {
     "adder": "broken_adder.py",
@@ -28,6 +29,7 @@ MUST_FAIL = {
     "square": "wrong/square_no_diagonal.py",
     "lookup": "wrong/lookup_big_endian.py",
     "majority": "wrong/majority_ties.py",
+    "qrom": "wrong/qrom_big_endian.py",
 }
 
 
