@@ -18,7 +18,8 @@ _e01 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_e01)
 referee = _e01.referee
 
-FAST_V3 = ["count-1", "dec-3", "noise-4", "code-5"]
+FAST_V3 = ["count-1", "dec-3", "noise-4", "code-5", "ml-4", "count-2", "dec-4", "dem-3", "fault-3", "fault-4",
+           "noise-5", "code-6", "fault-5"]
 
 
 def test_every_v3_task_has_a_wrong_solution():
