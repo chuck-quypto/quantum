@@ -2,6 +2,30 @@
 
 Status: **Complete as designed (15 December 2026).** Parity-oscillation fidelity, three interleaved repeats, and an agent arm, on `ibm_fez`. The 11 December pilot, whose fidelity formula was wrong, is kept below for the record.
 
+## The 18 December rule agents: told what the hardware rewards, does an agent out-pick Qiskit?
+
+Status: **Complete, offline (no QPU).** `rule_agents.py`, `run_rule_agents.sh`; results in `results/e11/rule-agents/ibm_fez/`.
+
+**Setup.** Three one-shot agents (the default `claude -p` model, the same bare setup as 15 December) got the 15 December prompt with today's `ibm_fez` calibration, plus a paragraph stating the crossover's finding: hardware fidelity tracked summed CZ error, readout error and T1 did not help, and the noisy simulation ranked circuits wrongly. Their circuits were scored against Qiskit's level-3 chain and tree, and against a 20-line greedy search that grows the lowest-error 12-qubit tree. "Predicted F" is the crossover's line F = 0.845 - 4.80 x summed CZ error, fitted on six arms. It is a prediction, not a measurement.
+
+| Arm | Qubits | Summed CZ error | Predicted F | ESP | Noisy Aer | 2q gates | 2q depth |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `qiskit_chain` | 105 to 143 | 0.0214 | 0.742 | 0.852 | 0.793 | 11 | 6 |
+| `search` (greedy, no AI) | 117 to 146 | 0.0215 | 0.741 | 0.866 | 0.803 | 11 | 5 |
+| `agent_2` | 104 to 145 | 0.0222 | 0.738 | 0.870 | 0.826 | 11 | 6 |
+| `agent_3` | 104 to 145 | 0.0222 | 0.738 | 0.870 | 0.813 | 11 | 6 |
+| `qiskit_tree` | 101 to 145 | 0.0544 | 0.583 | 0.800 | 0.724 | 26 | 10 |
+| `agent_1` | no reply: the `claude -p` call exited with empty output and no cost; a probe call right after worked, so this was not a sign-in problem | | | | | | |
+
+**Findings.**
+
+1. **The rule closed the gap.** On 15 December the uninstructed agents chose qubits 1 to 24, whose couplers summed to 0.028 to 0.031 CZ error. With the rule, both working agents moved to Qiskit's region and reached 0.0222.
+2. **They tied Qiskit. They did not beat it.** The best agent is 0.0008 above Qiskit's chain, a predicted 0.004 lower in fidelity. A 20-line greedy search ties too, so the agent adds nothing over a simple algorithm once the rule is known. Qiskit's level-3 layout (VF2 with error scoring) already optimises close to this rule for the chain, which explains its 15 December win. Its tree is much worse (26 CZ gates) because routing adds gates.
+3. **Hardware could not separate the top four.** The predicted spread (0.004) is under half the 95% interval of one three-repeat arm (about 0.01), so the 42 QPU seconds left were not spent.
+4. Both agents still optimised readout and T1 terms alongside CZ error (agent 2's cost mixes all three), and the noisy simulation still favours their picks (0.826 against 0.793). That is the same mis-ranking as on 15 December.
+
+Agent cost: $0.80 for the two replies (102 s and 55 s).
+
 ## The 18 December crossover: is it the circuit or the qubits?
 
 Status: **Complete (18 December 2026).** Three jobs on `ibm_fez`, 75 QPU seconds measured by IBM (jobs `dci8au4s3rfc73b97beg`, `dci8c19kg2os73ej7pd0`, `dci8cs63bgfs73dn7trg`, 25.0 s each against an estimate of 23.7 s).
@@ -51,7 +75,7 @@ Today Qiskit's level-3 layout picked exactly the 15 December qubits for the chai
 
 **Limits.** One device, one afternoon, two circuits, three regions. The moved copies overlap their reference qubits 10 of 12, not 12 of 12 (a chain cannot fit onto the agent's tree exactly). Finding 3 is fitted after the fact on six points. Finding 4 is its only out-of-sample check, on four points.
 
-**Recommended follow-up (no QPU needed).** Give the next agent arm the rule from finding 3: tell it that two-qubit error dominates on this device, or score candidate layouts by summed CZ error instead of noisy-Aer fidelity, and check whether its pick matches or beats Qiskit's. That costs only agent tokens. With 42 QPU seconds left, one more four-arm job of about 16 s would fit under the guard if a pick looks worth testing.
+**Follow-up (done, see the rule-agents section above).** Give the next agent arm the rule from finding 3: tell it that two-qubit error dominates on this device, or score candidate layouts by summed CZ error instead of noisy-Aer fidelity, and check whether its pick matches or beats Qiskit's. That costs only agent tokens. With 42 QPU seconds left, one more four-arm job of about 16 s would fit under the guard if a pick looks worth testing.
 
 Raw counts: `results/e11/crossover/ibm_fez/hardware-raw.json`; summary: `hardware-summary.json`; predictions (committed before the run): `predictions.json`; design and frozen circuits: `design.json`, `arms.qpy`.
 
