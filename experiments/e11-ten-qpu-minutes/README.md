@@ -4,7 +4,7 @@ Status: **Complete as designed (15 December 2026).** Parity-oscillation fidelity
 
 ## The 18 December crossover: is it the circuit or the qubits?
 
-Status: **design recorded, hardware run pending.** Results will replace this paragraph.
+Status: **Complete (18 December 2026).** Three jobs on `ibm_fez`, 75 QPU seconds measured by IBM (jobs `dci8au4s3rfc73b97beg`, `dci8c19kg2os73ej7pd0`, `dci8cs63bgfs73dn7trg`, 25.0 s each against an estimate of 23.7 s).
 
 **Question.** On 15 December the plain chain (qubits 105 to 146) beat every agent circuit (qubits 1 to 24), while the noise model built from the same calibration ranked them the other way round. Circuit and location were confounded (finding 3 above). This run separates them.
 
@@ -17,6 +17,46 @@ Status: **design recorded, hardware run pending.** Results will replace this par
 - **Predictions are written before any hardware job**: a noisy-Aer fidelity from today's calibration and an ESP score (product of gate and readout success) for every arm, in `predictions.json`, committed before the run. The run refuses to start if any arm is predicted below 0.4 (a broken qubit or coupler would swamp the comparison).
 
 **What would answer the question.** If location drives the gap, each circuit scores higher at Q than at A, by roughly the 15 December margin (0.03). If the circuit drives it, `chain` beats `agent1` at every location. Both can be true. The third location shows whether either effect holds beyond the two original places, and the rank correlation between the predictions and hardware says whether today's noise model ranks the arms any better than the 15 December one did.
+
+Today Qiskit's level-3 layout picked exactly the 15 December qubits for the chain (overlap 12 of 12), so T fell back to the mid-chip region. A first attempt stopped before any hardware job: the mid-chip layout for `agent1` landed on qubit 72, which IBM reported dead (sx error 1.0), and the predict gate refused it at 0.11. The design was fixed to skip dead qubits and couplers, predictions were recorded again (commit d87f854), and then the jobs ran.
+
+**Results** (pooled over three repeats, 95% intervals over shot noise; repeats agree within 0.02):
+
+| Arm | Qubits | Predicted (noisy Aer / ESP) | **ibm_fez F** | 95% CI | Population | \|coherence\| | Summed CZ error |
+|---|---|---|---:|---|---:|---:|---:|
+| `chain@Q` (native) | 105 to 143 | 0.789 / 0.852 | **0.761** | 0.752 to 0.769 | 0.826 | 0.348 | 0.021 |
+| `agent1@Q` | 104 to 143 | 0.738 / 0.819 | 0.715 | 0.705 to 0.724 | 0.775 | 0.327 | 0.022 |
+| `agent1@A` (native) | 2 to 24 | 0.797 / 0.860 | 0.683 | 0.673 to 0.692 | 0.748 | 0.309 | 0.035 |
+| `chain@A` | 3 to 23 | 0.778 / 0.835 | 0.640 | 0.631 to 0.651 | 0.716 | 0.282 | 0.045 |
+| `agent1@T` | 45 to 90 | 0.715 / 0.798 | 0.634 | 0.623 to 0.643 | 0.728 | 0.270 | 0.045 |
+| `chain@T` | 37 to 71 | 0.726 / 0.802 | 0.612 | 0.602 to 0.622 | 0.708 | 0.258 | 0.045 |
+
+| Comparison | Difference | 95% CI |
+|---|---:|---|
+| `chain`: Q minus A | +0.120 | +0.107 to +0.133 |
+| `agent1`: Q minus A | +0.032 | +0.018 to +0.045 |
+| `chain`: Q minus T | +0.148 | +0.135 to +0.162 |
+| `agent1`: Q minus T | +0.081 | +0.067 to +0.095 |
+| at Q: `chain` minus `agent1` | +0.046 | +0.033 to +0.059 |
+| at A: `chain` minus `agent1` | -0.042 | -0.056 to -0.029 |
+| at T: `chain` minus `agent1` | -0.021 | -0.036 to -0.007 |
+
+**Findings.**
+
+1. **Location is the bigger effect, and Q is the best place for both circuits.** Moving either circuit from Q to A or T costs 0.03 to 0.15. The 15 December "chain beats agents" result was mostly Qiskit picking a better region, not a better circuit.
+2. **Neither circuit is better in general. Each wins on the qubits it was laid out for.** The chain wins at Q by 0.046. The agent circuit wins at A by 0.042 and at T by 0.021. Each layout was fitted to its own couplers, and the moved copy lands on some worse ones (at A the chain uses couplers the agent's tree avoided: summed CZ error 0.045 against 0.035).
+3. **Summed two-qubit error predicts the hardware better than the full noise model.** Across the six arms, the summed calibrated CZ error of the gates used correlates with hardware fidelity at r = -0.96 (Spearman 0.83). The noisy-Aer and ESP predictions reach a rank correlation of only 0.66, and both picked `agent1@A` as best. The model's overprediction grows with that same CZ error (r = 0.86): 0.02 to 0.03 on Q's low-error couplers, 0.08 to 0.14 elsewhere. On real hardware a CZ error costs several times what the model charges for it. Likely causes are crosstalk and leakage, which a per-gate depolarising model leaves out.
+4. **The same rule, checked on the 15 December data it was not fitted to, ranks those arms correctly.** Summed CZ error for `linear_mid`, `agent_3`, `agent_1` and `agent_2` was 0.021, 0.029, 0.028 and 0.031. Their hardware fidelities were 0.735, 0.686, 0.704 and 0.675: the same order apart from one near-tie, where the noise model had ranked them almost backwards. That is four points, a check and not a proof. The 15 December agents chose qubits mainly for readout error and T1, and the readout numbers did not separate the arms here.
+5. **The chain on its own qubits reproduced.** 0.761 today against 0.735 on 15 December, 3 days apart, on the same 12 qubits.
+
+**Limits.** One device, one afternoon, two circuits, three regions. The moved copies overlap their reference qubits 10 of 12, not 12 of 12 (a chain cannot fit onto the agent's tree exactly). Finding 3 is fitted after the fact on six points. Finding 4 is its only out-of-sample check, on four points.
+
+**Recommended follow-up (no QPU needed).** Give the next agent arm the rule from finding 3: tell it that two-qubit error dominates on this device, or score candidate layouts by summed CZ error instead of noisy-Aer fidelity, and check whether its pick matches or beats Qiskit's. That costs only agent tokens. With 42 QPU seconds left, one more four-arm job of about 16 s would fit under the guard if a pick looks worth testing.
+
+Raw counts: `results/e11/crossover/ibm_fez/hardware-raw.json`; summary: `hardware-summary.json`; predictions (committed before the run): `predictions.json`; design and frozen circuits: `design.json`, `arms.qpy`.
+
+Reproduce: `crossover.py design|predict|run|analyze --backend ibm_fez` (`run` needs `QWB_ALLOW_QPU=1` and `--budget`); `run_crossover.sh` chains them.
+
 
 ## The 15 December redo (workstream W6)
 
