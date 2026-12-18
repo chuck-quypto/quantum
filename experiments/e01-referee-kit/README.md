@@ -82,9 +82,28 @@ What this shows:
 
 Results: `results/e01/2026121*-{multiplier,square,lookup,majority,qrom}-claude-default/` (each has every round's candidate, `log.json` and `best.py`).
 
+### Extra rounds on multiplier and qrom (18 December 2026)
+
+These were the two tasks still improving, so each got up to 6 more rounds, seeded with the previous best. Same proposer and machine. The cap was $40: $20 for the multiplier and the rest for qrom. `search.py` gained `--budget-usd`, which stops before a round that could exceed the cap, and `--stop-on-empty`, which stops on a $0 empty reply such as a usage limit. $31.86 in total. Every scored round was verified correct, and both new best circuits were re-checked in a cloud session.
+
+| Task | Start | Rounds (score, cost) | Best: Toffoli / qubits | Cost |
+|---|---|---|---|---|
+| multiplier | 27,261 | 27,261 ($7.34); no `build()` ($2.37); 25,677 ($4.51); 25,345 ($3.55) | 83 / 37 at n = 8, 301 / 74 at n = 16 (was 306 / 78) | $17.77 |
+| qrom | 10,674 | 10,328 ($2.57); 10,328 ($1.61); 8,788 ($3.29); then 8,788 three times ($6.62) | 24 / 22 at n = 6, 140 / 59 at n = 10 (was 144 / 70) | $14.09 |
+
+The multiplier stopped on its budget after 4 rounds, and one more round was lost to a Windows Update restart.
+
+What this shows:
+
+- **The multiplier is close to done for this score.** A 7% gain cost $17.77. The best file explains the method: schoolbook rows that add or subtract with an implicit sign, which costs n^2 + 2n - 1 Toffolis (287 at n = 16). It also reuses finished low product bits as carry space, which saves qubits. Further gains probably need a different algorithm, such as Karatsuba, which only pays off at sizes larger than 16.
+- **Qrom gained 18%, mostly in qubits** (70 to 59 at n = 10). Toffolis barely moved (144 to 140). It plateaued after round 2, and the last three rounds ($6.62) found nothing. CNOTs rose to 8,723 at n = 10.
+- **Each improvement now costs more**: about $7 to $9 per improvement here, against about $2.50 in the first search ($30.97 for 13 improvements).
+
+Results: `results/e01/20261218-{094801,115120}-multiplier-claude-default/` and `results/e01/20261218-122637-qrom-claude-default/`.
+
 ## What is next
 
-1. More rounds on multiplier and qrom, which were still improving, and repeat runs to see how much one search varies. Low-precision arcsin, which ties this to E2, is still open.
+1. Repeat runs, to see how much one search varies. Low-precision arcsin, which ties this to E2, is still open. More rounds on these tasks with this proposer are unlikely to pay.
 2. A second proposer (Gemini) on the same tasks, three or more runs each, to compare cost per verified improvement.
 3. A score that charges for CNOT depth, to see how the answers change.
 
