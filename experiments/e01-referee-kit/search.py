@@ -7,6 +7,7 @@ archive; the best few are shown to the proposer on the next round.
     python search.py --task popcount --rounds 20 --proposer claude
     python search.py --task adder --rounds 5 --proposer "gemini -p"
     python search.py --task adder --rounds 2 --proposer mock      # no model, tests the plumbing
+    python search.py --task lookup --rounds 4 --proposer claude --seed-candidates candidates/lookup_naive.py
 
 The proposer never grades itself: the only signal it gets is the referee's verdict.
 Every round is written to the cost ledger.
@@ -58,15 +59,23 @@ def build(n):
 ```'''
 
 
+def cost_text(task: str) -> str:
+    exhaustive, sampled, report = tasks.SIZES[task]
+    checked = f"every input for n = {exhaustive[0]} to {exhaustive[-1]}"
+    if sampled:
+        checked += " and random inputs at n = " + " and ".join(map(str, sampled))
+    return (f"Cost: an independent referee checks {checked}, then scores Toffoli count times total qubits, "
+            f"summed over n = {' and n = '.join(map(str, report))}. Lower is better. "
+            "Any wrong output or dirty ancilla scores nothing.")
+
+
 def prompt_for(task: str, archive: list[dict], failures: list[str]) -> str:
     parts = [
         "You are designing a reversible circuit for a fault-tolerant quantum computer.",
         f"Task: {task}. {tasks.DESCRIPTIONS[task].strip()}",
         "Write a Python function build(n) that returns the circuit for any n >= 1. Extra ancilla qubits may be "
         "appended after the fixed registers and must end at zero.",
-        "Cost: an independent referee checks every input for n up to 8 and random inputs at n = 16 and 32, then "
-        "scores Toffoli count times total qubits, summed over n = 8 and n = 32. Lower is better. "
-        "Any wrong output or dirty ancilla scores nothing.",
+        cost_text(task),
         "API:" + API,
     ]
     if archive:

@@ -2,7 +2,7 @@
 
 Existing benchmarks test whether a model can write a quantum circuit. None tests the daily loop of error-correction work: build a memory experiment, derive its error model, decode it, and report a number that is right. This benchmark does, with every answer checked numerically.
 
-Status: **Version 1 complete, and too easy** (see First score). Version 2 is built and scored once: 17 of 17 with the bare setup.
+Status: **Version 1 complete, and too easy** (see First score). Version 2 is built and scored once: 17 of 17 with the bare setup, so also too easy. Version 3 (6 harder tasks, 18 December 2026) is built and self-tested; not yet scored.
 
 ## What is here
 
@@ -59,6 +59,21 @@ Claude Code, default model (Fable 5.2 at the time), no tools, one reply per task
 
 The bare setup already passes everything, so version 2 cannot show a gain from tools or repair for this model either. One run per task cannot rule out a modest failure rate. Solutions are in `results/e04/claude-default-bare-v2/`.
 
+## Version 3 (18 December 2026)
+
+Version 2 was cleared 17 of 17 by the bare setup, so it cannot show a difference between models or setups. Version 3 is 6 tasks in `tasks_v3.py`, each of which needs a method, not just careful bookkeeping, and where the obvious approach gives a wrong answer. As in version 2, each has a reference, a checker and a plausible wrong solution. `run.py --suite v3 --self-test` passes **6 of 6** (reference passes; empty answer and wrong solution rejected) in about 30 seconds on 4 cores.
+
+| Task | What is asked | Plausible wrong solution the checker rejects |
+|---|---|---|
+| ml-1 | Exact failure probability of the maximum-likelihood decoder on a d=3, 3-round surface code (219 error mechanisms, so 2^219 patterns). The reference uses two Walsh-Hadamard transforms over the 2^25 detector-and-observable states, about 10 s. Checked to 1e-6. | A 2-million-shot estimate with correlated matching |
+| count-1 | Number and total probability of the weight-3 undetectable logical errors in a d=3 surface code model (136 sets): the leading-order coefficient of the logical error rate | Counting on the decomposed model, whose graphlike pieces are not independent mechanisms (18,834) |
+| dec-3 | Return a decoder for a d=5 colour code (2 rounds, p=0.003) with logical error rate at most 0.0068 on the checker's own 300,000 samples. The optimal decoder gets 0.0047. | Matching on the decomposed model, 0.035 |
+| noise-4 | Convert CX layers to H-CZ-H and add SI1000-style noise, including stronger idle noise in measurement and reset layers. Checked by comparing detector error models. | One idle rate everywhere |
+| dist-1 | True circuit distance of a frozen d=5 circuit with five correlated errors (`v3_data/correlated_d5.stim`): 4 | `shortest_graphlike_error`, which cannot use an error that flips three or more detectors, so says 5 |
+| code-5 | Two Steane blocks with transversal CNOTs between rounds, built by hand from MPP; detectors must follow the stabilizers through the CNOTs | Each stabilizer compared with its own previous value, which is not deterministic after a CNOT |
+
+New checkers: `exact_tuple` (several exact values) and `decoder_bound` (runs the candidate's decoder on fresh samples). With six tasks one score says little about a rate; the point of version 3 is to find out whether these tasks leave room for a model to fail. If they do, the next step is to grow the set to 20 or more of this kind.
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.
@@ -73,4 +88,6 @@ uv run python experiments/e04-stim-workflow-bench/run.py --solutions path/to/sol
 uv run python experiments/e04-stim-workflow-bench/agent.py --setup bare
 uv run python experiments/e04-stim-workflow-bench/run.py --suite v2 --self-test
 uv run python experiments/e04-stim-workflow-bench/agent.py --suite v2 --setup bare
+uv run python experiments/e04-stim-workflow-bench/run.py --suite v3 --self-test
+uv run python experiments/e04-stim-workflow-bench/agent.py --suite v3 --setup bare
 ```

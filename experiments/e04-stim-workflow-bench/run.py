@@ -5,8 +5,8 @@
     python run.py --export prompts.jsonl      # prompts for an agent harness
     python run.py --solutions path/to/dir     # grade a directory of <task-id>.py files
 
-Add --suite v2 to any of these for version 2 (tasks_v2.py, expected_v2.json). In version 2 the
-self-test also requires every task's plausible wrong solution to be rejected.
+Add --suite v2 or --suite v3 to any of these for version 2 or 3 (tasks_v2.py / tasks_v3.py). From version 2 on
+the self-test also requires every task's plausible wrong solution to be rejected.
 """
 from __future__ import annotations
 
@@ -25,7 +25,8 @@ import importlib
 
 from qwb.sandbox import run_candidate
 
-SUITES = {"v1": ("tasks", "expected.json"), "v2": ("tasks_v2", "expected_v2.json")}
+SUITES = {"v1": ("tasks", "expected.json"), "v2": ("tasks_v2", "expected_v2.json"),
+          "v3": ("tasks_v3", "expected_v3.json")}
 EXPECTED = HERE / "expected.json"  # version 1, kept for callers that import it
 
 
@@ -54,6 +55,8 @@ def evaluate(candidate, args: dict):
         if task.check == "dem_matches":
             dem = got.detector_error_model(decompose_errors=False, flatten_loops=True, approximate_disjoint_errors=True)
             return {"dem": str(dem), "detectors": got.num_detectors, "observables": got.num_observables}
+        if task.check == "decoder_bound":
+            return {"reference_rate": checkers.decoder_rate(got, task.params)}
         if isinstance(got, stim.Circuit):
             return None
         if task.check == "sinter_table":
