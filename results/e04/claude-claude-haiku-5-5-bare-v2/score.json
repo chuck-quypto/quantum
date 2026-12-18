@@ -1,0 +1,211 @@
+{
+ "label": "claude-claude-haiku-5-5-bare-v2",
+ "passed": 12,
+ "total": 17,
+ "rows": [
+  {
+   "id": "code-1",
+   "family": "code",
+   "level": 3,
+   "usd": 0.0036281900000000003,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "structure and statistics match",
+   "seconds": 0.1
+  },
+  {
+   "id": "code-2",
+   "family": "code",
+   "level": 4,
+   "usd": 0.00306049,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.06
+  },
+  {
+   "id": "code-3",
+   "family": "code",
+   "level": 3,
+   "usd": 0.00186319,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.06
+  },
+  {
+   "id": "code-4",
+   "family": "code",
+   "level": 4,
+   "usd": 0.006028789999999999,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "structure and statistics match",
+   "seconds": 0.09
+  },
+  {
+   "id": "noise-1",
+   "family": "noise",
+   "level": 3,
+   "usd": 0.00270739,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.05
+  },
+  {
+   "id": "noise-2",
+   "family": "noise",
+   "level": 3,
+   "usd": 0.0030660900000000005,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "detail": "noise does not match the specification (detector error models differ)",
+   "seconds": 0.06
+  },
+  {
+   "id": "noise-3",
+   "family": "noise",
+   "level": 2,
+   "usd": 0.00247089,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.06
+  },
+  {
+   "id": "fault-1",
+   "family": "fault",
+   "level": 3,
+   "usd": 0.00290359,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "detail": "AttributeError: 'stim._stim_sse2.CircuitInstruction' object has no attribute 'gate_data'",
+   "seconds": 0.05124640394933522
+  },
+  {
+   "id": "fault-2",
+   "family": "fault",
+   "level": 4,
+   "usd": 0.00947669,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "repaired",
+   "seconds": 0.06
+  },
+  {
+   "id": "thresh-1",
+   "family": "threshold",
+   "level": 4,
+   "usd": 0.00429659,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "detail": "outside band",
+   "seconds": 0.77
+  },
+  {
+   "id": "thresh-2",
+   "family": "threshold",
+   "level": 3,
+   "usd": 0.00349349,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 0.72
+  },
+  {
+   "id": "dec-1",
+   "family": "decode",
+   "level": 3,
+   "usd": 0.0025978900000000003,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "detail": "_pickle.PicklingError: Can't pickle <function _worker at 0x7ff53b53e520>: import of module 'candidate' failed",
+   "seconds": 0.21692822710610926
+  },
+  {
+   "id": "dec-2",
+   "family": "decode",
+   "level": 3,
+   "usd": 0.00213759,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 0.84
+  },
+  {
+   "id": "size-1",
+   "family": "size",
+   "level": 3,
+   "usd": 0.0025585900000000003,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "detail": "_pickle.PicklingError: Can't pickle <function _worker at 0x7efc47d0a520>: import of module 'candidate' failed",
+   "seconds": 0.22706058900803328
+  },
+  {
+   "id": "size-2",
+   "family": "size",
+   "level": 4,
+   "usd": 0.00257619,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.05
+  },
+  {
+   "id": "dem-1",
+   "family": "dem",
+   "level": 3,
+   "usd": 0.00250429,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.06
+  },
+  {
+   "id": "dem-2",
+   "family": "dem",
+   "level": 2,
+   "usd": 0.00174839,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.11
+  }
+ ]
+}

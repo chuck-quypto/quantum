@@ -30,7 +30,7 @@ _RUNNER = textwrap.dedent(
     out = {"ok": False}
     t = time.perf_counter()
     try:
-        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        mod = importlib.util.module_from_spec(spec); sys.modules["candidate"] = mod; spec.loader.exec_module(mod)
         harness = importlib.util.spec_from_file_location("harness", sys.argv[2])
         h = importlib.util.module_from_spec(harness); harness.loader.exec_module(h)
         out = {"ok": True, "value": h.evaluate(mod, json.loads(sys.argv[3]))}

@@ -1,0 +1,79 @@
+{
+ "label": "claude-claude-haiku-5-5-bare-v3",
+ "passed": 4,
+ "total": 6,
+ "rows": [
+  {
+   "id": "ml-1",
+   "family": "ml",
+   "level": 5,
+   "usd": 0.0036448900000000005,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 81.07
+  },
+  {
+   "id": "count-1",
+   "family": "ml",
+   "level": 4,
+   "usd": 0.00302849,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.05
+  },
+  {
+   "id": "dec-3",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.0033512900000000003,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "detail": "logical error rate 0.03450 (limit 0.0068)",
+   "seconds": 0.49
+  },
+  {
+   "id": "noise-4",
+   "family": "noise",
+   "level": 5,
+   "usd": 0.00835529,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.06
+  },
+  {
+   "id": "dist-1",
+   "family": "dist",
+   "level": 4,
+   "usd": 0.01582579,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 1.21
+  },
+  {
+   "id": "code-5",
+   "family": "code",
+   "level": 5,
+   "usd": 0.016855389999999998,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "detail": "expected 36 detectors and 2 observables",
+   "seconds": 0.17
+  }
+ ]
+}
