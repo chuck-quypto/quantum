@@ -130,6 +130,25 @@ Version 3 separated models but had only 6 tasks, so 14 more of the same kind wer
 
 `checkers.fixed` now also checks, when asked, that detectors are independent and that the observable is not a product of detectors; `exact_tuple` accepts lists.
 
+### Version 3 score on all 20 tasks (18 December 2026)
+
+Bare setup, on the Windows machine, $5.82 for the 14 new tasks on three models (the first 6 reuse the answers scored above). The ledger records the model of every call.
+
+| Model | Score (95% interval) | Failed | Cost of the 14 new tasks |
+|---|---|---|---|
+| default (Fable 5.2) | 19/20 (76% to 99%), **20/20** after the fault-3 prompt fix | fault-3 | $4.71 |
+| Sonnet 5.5 | 16/20 (58% to 92%) | dec-3, dist-1, dec-4, fault-5 | $1.00 |
+| Haiku 5.5 | 16/20 (58% to 92%) | dec-3, code-5, dec-4, count-2 | $0.12 |
+
+Failure details:
+
+- **fault-3, default model: the task's fault, not the model's.** The prompt said "return the same circuit" but not that it must be a `stim.Circuit`, and the model returned the circuit as text. Parsed with `stim.Circuit(...)`, its answer passes the checker. The prompt now says "must return a stim.Circuit", as every other circuit task does. The committed `score.json` keeps the original grading.
+- **dec-4, both smaller models:** they called `detector_error_model()` without `approximate_disjoint_errors=True`, which Stim requires for `HERALDED_ERASE`, so their code crashed. Knowing that is part of the task, so these stay failures.
+- **fault-5, Sonnet:** called `Circuit.flatten()`, which does not exist (`flattened()` does). **count-2, Haiku:** used `DemTarget.is_observable_include`, which does not exist either.
+- dec-3, dist-1 and code-5 are the earlier failures listed above.
+
+**What this says.** The second batch adds less separation than hoped. 11 of the 14 new tasks were passed by all three models, including the exact-computation tasks (ml-2 to ml-4, pm-1, rare-1, undet-1, dem-3). Haiku passed those for $0.12 in all. The tasks that separate the models are decoders for unusual noise or codes (dec-3, dec-4), plus API slips. The default model's lead is 3 to 4 tasks out of 20, and the intervals overlap. Future tasks should be more like dec-3 and dec-4: a decoder or a circuit that must be built for an unusual setting, graded against a bound. Exact-answer computations are not enough, because every model can do them.
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.

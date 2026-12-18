@@ -937,8 +937,8 @@ def build() -> list[Task]:
     add("fault-3", "fault", 4, """
         The circuit below, given to you as the string constant CIRCUIT (already defined at the top of
         solution.py), is a noisy distance-3 surface code X-basis memory with every DETECTOR removed (its
-        observable is kept). solve() must return the same circuit with DETECTOR instructions added (appended at
-        the end is fine) and nothing else changed, declaring a complete set of independent detectors: every
+        observable is kept). solve() must return a stim.Circuit: the same circuit with DETECTOR instructions
+        added (appended at the end is fine) and nothing else changed, declaring a complete set of independent detectors: every
         parity of measurement results that is deterministic without noise must be a product of your detectors
         and the observable, no detector may be a product of the others, and the observable must not be a
         product of detectors.""",
