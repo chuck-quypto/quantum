@@ -1,79 +1,235 @@
 {
  "label": "claude-claude-haiku-5-5-bare-v3",
- "passed": 4,
- "total": 6,
+ "passed": 16,
+ "total": 20,
  "rows": [
   {
    "id": "ml-1",
    "family": "ml",
    "level": 5,
-   "usd": 0.0036448900000000005,
-   "models": [
-    "claude-haiku-5-5"
-   ],
+   "usd": null,
+   "models": null,
    "passed": true,
    "detail": "exact match",
-   "seconds": 81.07
+   "seconds": 94.51
   },
   {
    "id": "count-1",
    "family": "ml",
    "level": 4,
-   "usd": 0.00302849,
-   "models": [
-    "claude-haiku-5-5"
-   ],
+   "usd": null,
+   "models": null,
    "passed": true,
    "detail": "exact match",
-   "seconds": 0.05
+   "seconds": 0.09
   },
   {
    "id": "dec-3",
    "family": "dec",
    "level": 5,
-   "usd": 0.0033512900000000003,
-   "models": [
-    "claude-haiku-5-5"
-   ],
+   "usd": null,
+   "models": null,
    "passed": false,
    "detail": "logical error rate 0.03450 (limit 0.0068)",
-   "seconds": 0.49
+   "seconds": 0.42
   },
   {
    "id": "noise-4",
    "family": "noise",
    "level": 5,
-   "usd": 0.00835529,
-   "models": [
-    "claude-haiku-5-5"
-   ],
+   "usd": null,
+   "models": null,
    "passed": true,
    "detail": "detector error model matches",
-   "seconds": 0.06
+   "seconds": 0.1
   },
   {
    "id": "dist-1",
    "family": "dist",
    "level": 4,
-   "usd": 0.01582579,
-   "models": [
-    "claude-haiku-5-5"
-   ],
+   "usd": null,
+   "models": null,
    "passed": true,
    "detail": "exact match",
-   "seconds": 1.21
+   "seconds": 1.57
   },
   {
    "id": "code-5",
    "family": "code",
    "level": 5,
-   "usd": 0.016855389999999998,
+   "usd": null,
+   "models": null,
+   "passed": false,
+   "detail": "expected 36 detectors and 2 observables",
+   "seconds": 0.09
+  },
+  {
+   "id": "undet-1",
+   "family": "ml",
+   "level": 4,
+   "usd": 0.005922789999999999,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.12
+  },
+  {
+   "id": "ml-2",
+   "family": "ml",
+   "level": 5,
+   "usd": 0.01045259,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 14.82
+  },
+  {
+   "id": "ml-3",
+   "family": "ml",
+   "level": 5,
+   "usd": 0.00922109,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 4.22
+  },
+  {
+   "id": "ml-4",
+   "family": "ml",
+   "level": 4,
+   "usd": 0.00439619,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.26
+  },
+  {
+   "id": "count-2",
+   "family": "ml",
+   "level": 4,
+   "usd": 0.0074154899999999985,
    "models": [
     "claude-haiku-5-5"
    ],
    "passed": false,
-   "detail": "expected 36 detectors and 2 observables",
-   "seconds": 0.17
+   "detail": "AttributeError: 'stim._stim_sse2.DemTarget' object has no attribute 'is_observable_include'",
+   "seconds": 0.1012435810007446
+  },
+  {
+   "id": "pm-1",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.00341779,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 66.63
+  },
+  {
+   "id": "rare-1",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.00664779,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 0.83
+  },
+  {
+   "id": "dec-4",
+   "family": "dec",
+   "level": 4,
+   "usd": 0.02058129,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "detail": "    at instruction #17 [which is HERALDED_ERASE(0.08) 0 2 4 6 8]",
+   "seconds": 0.2212456499983091
+  },
+  {
+   "id": "dem-3",
+   "family": "dem",
+   "level": 4,
+   "usd": 0.0041088900000000005,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.07
+  },
+  {
+   "id": "fault-3",
+   "family": "fault",
+   "level": 4,
+   "usd": 0.00629479,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "fixed",
+   "seconds": 0.08
+  },
+  {
+   "id": "fault-4",
+   "family": "fault",
+   "level": 3,
+   "usd": 0.00574489,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.08
+  },
+  {
+   "id": "noise-5",
+   "family": "noise",
+   "level": 4,
+   "usd": 0.00322449,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.07
+  },
+  {
+   "id": "code-6",
+   "family": "code",
+   "level": 4,
+   "usd": 0.01341239,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.07
+  },
+  {
+   "id": "fault-5",
+   "family": "fault",
+   "level": 5,
+   "usd": 0.01422519,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.07
   }
  ]
 }
