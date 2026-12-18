@@ -1,0 +1,218 @@
+{
+ "backend": "ibm_fez",
+ "snapshot": "2026-12-18T01:18:32+00:00",
+ "fit": {
+  "a": 0.8447,
+  "b": -4.803,
+  "on": "18 Dec crossover, 6 arms"
+ },
+ "search_tree": {
+  "nodes": [
+   123,
+   136,
+   143,
+   142,
+   141,
+   140,
+   144,
+   145,
+   146,
+   124,
+   125,
+   117
+  ],
+  "edges": [
+   [
+    123,
+    136
+   ],
+   [
+    136,
+    143
+   ],
+   [
+    143,
+    142
+   ],
+   [
+    142,
+    141
+   ],
+   [
+    141,
+    140
+   ],
+   [
+    143,
+    144
+   ],
+   [
+    144,
+    145
+   ],
+   [
+    145,
+    146
+   ],
+   [
+    123,
+    124
+   ],
+   [
+    124,
+    125
+   ],
+   [
+    125,
+    117
+   ]
+  ]
+ },
+ "arms": {
+  "agent_1": {
+   "valid": false,
+   "error": "RuntimeError: build failed: Traceback (most recent call last):\n  File \"/tmp/tmpodflj6e5/runner.py\", line 7, in <module>\n    circ, qubits = mod.build(target)\n                   ^^^^^^^^^\nAttributeError: module 'solution' has no attribute 'build'\n"
+  },
+  "qiskit_chain": {
+   "valid": true,
+   "qubits": [
+    140,
+    141,
+    142,
+    143,
+    136,
+    123,
+    124,
+    125,
+    117,
+    105,
+    106,
+    107
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 12,
+   "two_qubit_gates": 11,
+   "depth": 21,
+   "duration_us": 0.58,
+   "summed_cz_error": 0.02141,
+   "predicted_F_from_fit": 0.742,
+   "esp": 0.8522,
+   "twoq_depth": 6,
+   "aer_noisy": 0.793
+  },
+  "qiskit_tree": {
+   "valid": true,
+   "qubits": [
+    142,
+    124,
+    144,
+    116,
+    136,
+    125,
+    145,
+    120,
+    141,
+    123,
+    143,
+    101
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 14,
+   "two_qubit_gates": 26,
+   "depth": 26,
+   "duration_us": 0.9,
+   "summed_cz_error": 0.0544,
+   "predicted_F_from_fit": 0.583,
+   "esp": 0.8,
+   "twoq_depth": 10,
+   "aer_noisy": 0.7243
+  },
+  "search": {
+   "valid": true,
+   "qubits": [
+    136,
+    123,
+    143,
+    142,
+    141,
+    140,
+    144,
+    145,
+    146,
+    124,
+    125,
+    117
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 12,
+   "two_qubit_gates": 11,
+   "depth": 20,
+   "duration_us": 0.46,
+   "summed_cz_error": 0.02151,
+   "predicted_F_from_fit": 0.741,
+   "esp": 0.8662,
+   "twoq_depth": 5,
+   "aer_noisy": 0.80312
+  },
+  "agent_2": {
+   "valid": true,
+   "qubits": [
+    104,
+    105,
+    106,
+    117,
+    123,
+    124,
+    125,
+    136,
+    142,
+    143,
+    144,
+    145
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 12,
+   "two_qubit_gates": 11,
+   "depth": 42,
+   "duration_us": 0.7,
+   "summed_cz_error": 0.02221,
+   "predicted_F_from_fit": 0.738,
+   "esp": 0.8702,
+   "twoq_depth": 6,
+   "aer_noisy": 0.82567
+  },
+  "agent_3": {
+   "valid": true,
+   "qubits": [
+    104,
+    105,
+    106,
+    117,
+    123,
+    124,
+    125,
+    136,
+    142,
+    143,
+    144,
+    145
+   ],
+   "ideal_fidelity": 1.0,
+   "ideal_fidelity_any_phase": 1.0,
+   "touched_qubits": 12,
+   "two_qubit_gates": 11,
+   "depth": 42,
+   "duration_us": 0.7,
+   "summed_cz_error": 0.02221,
+   "predicted_F_from_fit": 0.738,
+   "esp": 0.8702,
+   "twoq_depth": 6,
+   "aer_noisy": 0.81324
+  }
+ },
+ "written": "2026-12-18T01:22:20+00:00"
+}
