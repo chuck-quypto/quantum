@@ -2,6 +2,22 @@
 
 Status: **Complete as designed (15 December 2026).** Parity-oscillation fidelity, three interleaved repeats, and an agent arm, on `ibm_fez`. The 11 December pilot, whose fidelity formula was wrong, is kept below for the record.
 
+## The 18 December crossover: is it the circuit or the qubits?
+
+Status: **design recorded, hardware run pending.** Results will replace this paragraph.
+
+**Question.** On 15 December the plain chain (qubits 105 to 146) beat every agent circuit (qubits 1 to 24), while the noise model built from the same calibration ranked them the other way round. Circuit and location were confounded (finding 3 above). This run separates them.
+
+**Design** (`crossover.py`, `run_crossover.sh`):
+
+- Two frozen circuits: `chain` (the 15 December `linear_mid`, rebuilt on its own qubits) and `agent1` (the best agent circuit on hardware, loaded from its QPY file, its own X-X decoupling included).
+- Three locations: **Q**, the qubits Qiskit chose on 15 December; **A**, the qubits agent 1 chose; **T**, the qubits Qiskit's level-3 layout picks for the chain today, unless they overlap Q or A by 4 or more qubits, in which case a fixed mid-chip region around qubit 68.
+- Six arms (2 circuits x 3 locations). A circuit is moved by a subgraph embedding of its two-qubit interaction graph: the gate list stays the same and only the physical indices change. The embedding with the largest overlap with the location's reference qubits wins and ties go to the smallest qubit tuple. No calibration number enters the choice.
+- Same protocol as the redo: 14 parity-oscillation settings, 1,024 shots, arms interleaved setting by setting, three repeats, one job each, every job through `BudgetGuard`. Estimate about 24 QPU seconds per job (84 circuits), about 75 seconds in total, inside the 117 seconds left of the 240-second allowance.
+- **Predictions are written before any hardware job**: a noisy-Aer fidelity from today's calibration and an ESP score (product of gate and readout success) for every arm, in `predictions.json`, committed before the run. The run refuses to start if any arm is predicted below 0.4 (a broken qubit or coupler would swamp the comparison).
+
+**What would answer the question.** If location drives the gap, each circuit scores higher at Q than at A, by roughly the 15 December margin (0.03). If the circuit drives it, `chain` beats `agent1` at every location. Both can be true. The third location shows whether either effect holds beyond the two original places, and the rank correlation between the predictions and hardware says whether today's noise model ranks the arms any better than the 15 December one did.
+
 ## The 15 December redo (workstream W6)
 
 **Question.** Given the device's current calibration data and a fixed QPU allowance, can a coding agent prepare a 12-qubit GHZ state on IBM hardware better than Qiskit's own compilation of the textbook circuits?
