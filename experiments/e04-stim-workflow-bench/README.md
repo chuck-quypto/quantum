@@ -91,6 +91,22 @@ The first ml-1 call exited after 2.6 seconds with no reply and was graded as a w
 
 **What this says.** The tasks were built so that the obvious approach fails, and the model did not take the obvious approach on any of them. A pass/fail task with one known method cannot show headroom for this model: it knows the methods. Two ways forward: score weaker models on versions 2 and 3, so the benchmark measures a ladder instead of a ceiling; and move headroom questions to open-ended, continuously scored tasks such as E1's circuit search, where there is no single answer to recall.
 
+### Weaker models on versions 2 and 3 (18 December 2026)
+
+Same bare setup, models pinned with `--model`, on the Windows machine, $1.04 for all four runs:
+
+| Model | Version 2 (17) | Version 3 (6) | Version 3 failures |
+|---|---|---|---|
+| default (18 Dec run above) | 17 (15 Dec, Fable 5.2) | **6** | none |
+| Sonnet 5.5 | 16, **17** after the sandbox fix | **4** | dec-3 (rate 0.102, limit 0.0068), dist-1 (its own code crashed) |
+| Haiku 5.5 | 12, **13** after the sandbox fix | **4** | dec-3 (rate 0.0345: decomposed matching, the planted wrong answer), code-5 (wrong detector count) |
+
+Haiku's other version 2 failures: noise-2 (error models differ), fault-1 (used an attribute Stim does not have), thresh-1 (outside the band), dec-1 (outside tolerance after the fix).
+
+**Sandbox fix.** Three version 2 failures were PicklingErrors: the sandbox loaded each solution as a module without registering it, so a solution that used a multiprocessing pool could not run. `qwb/sandbox.py` now registers it. The saved solutions were regraded without new agent calls: Sonnet's dec-1 then passes; Haiku's dec-1 runs and misses the tolerance; Haiku's size-1 passes. The committed `score.json` files keep the original grading; the bold numbers are the regraded ones.
+
+**What this says.** Version 3 separates models where version 2 barely does: two smaller models drop to 4 of 6 on it, while the default model clears it. dec-3 is the strongest discriminator: both smaller models used matching or something worse on a colour code. With 6 tasks the intervals are wide (4 of 6 is 30% to 90%), so this is a sign, not a ranking. Version 3 is worth growing to 20 or more tasks of the same kind.
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.
