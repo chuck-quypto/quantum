@@ -93,7 +93,11 @@ def call(proposer: str, prompt: str, timeout: float) -> tuple[str, dict]:
     if proposer == "mock":
         return MOCK, {}
     cmd = PRESETS.get(proposer, proposer)
-    proc = subprocess.run(shlex.split(cmd), input=prompt, capture_output=True, text=True, timeout=timeout)
+    try:
+        proc = subprocess.run(shlex.split(cmd), input=prompt, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # Not the model's answer: record the round as empty instead of crashing the whole run (18 Dec 2026).
+        return "", {"timeout": True}
     text, usage = proc.stdout, {}
     try:  # Claude Code's JSON envelope
         env = json.loads(proc.stdout)
@@ -144,7 +148,7 @@ def main() -> None:
         reply, usage = call(a.proposer, prompt_for(a.task, archive, failures), a.timeout)
         code = extract_code(reply)
         cand = out / f"round{r:03d}.py"
-        verdict = {"correct": False, "reason": "no build() in reply"}
+        verdict = {"correct": False, "reason": "proposer timed out" if usage.get("timeout") else "no build() in reply"}
         if code:
             cand.write_text(code)
             verdict = referee(cand, a.task)
