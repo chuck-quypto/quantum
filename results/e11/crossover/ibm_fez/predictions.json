@@ -1,0 +1,38 @@
+{
+ "backend": "ibm_fez",
+ "snapshot": "2026-12-18T00:48:16+00:00",
+ "shots": 1024,
+ "arms": {
+  "chain@Q": {
+   "aer_ideal": 0.99778,
+   "aer_noisy": 0.78908,
+   "esp": 0.8521
+  },
+  "chain@A": {
+   "aer_ideal": 1.00024,
+   "aer_noisy": 0.77788,
+   "esp": 0.8348
+  },
+  "chain@T": {
+   "aer_ideal": 1.00153,
+   "aer_noisy": 0.72571,
+   "esp": 0.8015
+  },
+  "agent1@Q": {
+   "aer_ideal": 1.00366,
+   "aer_noisy": 0.73824,
+   "esp": 0.8185
+  },
+  "agent1@A": {
+   "aer_ideal": 0.99631,
+   "aer_noisy": 0.79732,
+   "esp": 0.8596
+  },
+  "agent1@T": {
+   "aer_ideal": 0.99945,
+   "aer_noisy": 0.10933,
+   "esp": 0.0
+  }
+ },
+ "written": "2026-12-18T00:48:53+00:00"
+}
