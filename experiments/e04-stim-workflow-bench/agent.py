@@ -57,9 +57,11 @@ def main() -> None:
             sol.write_text(res.code or "# no code returned\n")
             ledger.add(Entry(experiment="e04", run=f"{label}:{t.id}", model=f"{a.agent}:{a.model or 'default'}",
                              tokens_in=int(usage.get("tokens_in") or 0), tokens_out=int(usage.get("tokens_out") or 0),
-                             usd=float(usage.get("usd") or 0), wall_seconds=res.seconds))
+                             usd=float(usage.get("usd") or 0), wall_seconds=res.seconds,
+                             note="models=" + ",".join(usage.get("models") or [])))
         g = bench.grade(t, sol.resolve(), expected)
-        rows.append({"id": t.id, "family": t.family, "level": t.level, "usd": usage.get("usd"), **g})
+        rows.append({"id": t.id, "family": t.family, "level": t.level, "usd": usage.get("usd"),
+                     "models": usage.get("models"), **g})
         print(f"{t.id:10} {'pass' if g['passed'] else 'fail'}  {str(g['detail'])[:90]}", flush=True)
     k, n = sum(r["passed"] for r in rows), len(rows)
     lo, hi = wilson(k, n)

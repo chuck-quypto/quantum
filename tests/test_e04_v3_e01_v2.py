@@ -52,3 +52,17 @@ def test_e01_referee_ignores_self_reported_cost_and_patched_checker():
     honest = referee(E1 / "candidates" / "adder_gidney.py", "adder")["score"]
     assert honest == 3264
     assert not referee(E1 / "candidates" / "wrong" / "cheat_patches_referee.py", "adder")["correct"]
+
+
+def test_crashed_cli_is_an_agent_error_not_a_wrong_answer(tmp_path, monkeypatch):
+    import os
+
+    from qwb.agents import run_agent
+
+    fake = tmp_path / "bin" / "claude"
+    fake.parent.mkdir()
+    fake.write_text("#!/bin/sh\nexit 1\n")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake.parent}{os.pathsep}{os.environ['PATH']}")
+    res = run_agent("x", tmp_path / "work", setup="bare", timeout=30)
+    assert res.error.startswith("agent error")
