@@ -140,6 +140,44 @@ def fixed(got, expected, params):
         return False, "instructions other than detectors were changed"
     if got.num_detectors != params["detectors"]:
         return False, f"expected {params['detectors']} detectors"
+    if params.get("independent"):
+        seen, rows = 0, []  # measurements so far; rec[-k] in a DETECTOR is measurement seen - k
+        for inst in got.flattened():
+            if inst.name == "DETECTOR":
+                v = 0
+                for t in inst.targets_copy():
+                    v ^= 1 << (seen + t.value)
+                rows.append(v)
+            elif inst.name not in ("OBSERVABLE_INCLUDE", "TICK", "QUBIT_COORDS", "SHIFT_COORDS"):
+                one = stim.Circuit()
+                one.append(inst)
+                seen += one.num_measurements
+        basis: dict[int, int] = {}  # GF(2) elimination by highest set bit
+        for v in rows:
+            while v:
+                h = v.bit_length() - 1
+                if h not in basis:
+                    basis[h] = v
+                    break
+                v ^= basis[h]
+            else:
+                return False, "some detectors are products of others"
+        seen, v = 0, 0  # the observable must not be a product of detectors
+        for inst in got.flattened():
+            if inst.name == "OBSERVABLE_INCLUDE":
+                for t in inst.targets_copy():
+                    v ^= 1 << (seen + t.value)
+            elif inst.name not in ("DETECTOR", "TICK", "QUBIT_COORDS", "SHIFT_COORDS"):
+                one = stim.Circuit()
+                one.append(inst)
+                seen += one.num_measurements
+        while v:
+            h = v.bit_length() - 1
+            if h not in basis:
+                break
+            v ^= basis[h]
+        else:
+            return False, "the observable is a product of detectors"
     try:
         got.detector_error_model(decompose_errors=False)
     except ValueError as e:
@@ -215,6 +253,9 @@ def exact_tuple(got, expected, params):
         for g, e, kind in zip(got, expected, params["kinds"]):
             if kind == "int":
                 if isinstance(g, bool) or int(g) != g or int(g) != int(e):
+                    return False, "wrong value"
+            elif kind == "list":
+                if [int(x) for x in g] != [int(x) for x in e]:
                     return False, "wrong value"
             elif not math.isclose(float(g), float(e), rel_tol=1e-6, abs_tol=0.0):
                 return False, "wrong value"

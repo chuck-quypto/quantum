@@ -332,6 +332,437 @@ STEANE2_REF = _code('''
 # Plausible but wrong: compares every stabilizer with its own previous value, ignoring the CNOTs.
 STEANE2_WRONG = STEANE2_REF.replace("def solve(follow_cnot=True):", "def solve(follow_cnot=False):")
 
+# =============================================================================================
+# Second batch (18 December 2026, afternoon): 14 more tasks, to make version 3 twenty tasks.
+# =============================================================================================
+
+SURF4 = SURFACE_D3.format(p=0.004)
+SURF2 = SURFACE_D3.format(p=0.002)
+
+UNDET_REF = _code('''
+    import numpy as np
+    import stim
+    ''') + DEM_ROWS + WHT + _code(f'''
+
+    def solve():
+        c = {SURF4}
+        return float(joint(c.detector_error_model())[0, 1])
+''')
+# Plausible but wrong: the leading-order estimate, summing only over sets of three mechanisms.
+UNDET_WRONG = COUNT_REF.replace("p=0.001", "p=0.004").replace("    return count, total", "    return total")
+
+MISMATCH_REF = _code('''
+    import numpy as np
+    import stim
+    ''') + DEM_ROWS + WHT + _code(f'''
+
+    def solve():
+        true = joint(({SURF4}).detector_error_model())
+        assumed = joint(({SURF2}).detector_error_model())
+        guess = (assumed[:, 1] > assumed[:, 0]).astype(int)
+        return float(true[np.arange(len(guess)), 1 - guess].sum())
+''')
+# Plausible but wrong: the failure rate of the decoder that knows the true noise.
+MISMATCH_WRONG = ML_REF
+
+ML_SI_REF = _code('''
+    import numpy as np
+    import stim
+    ''') + DEM_ROWS + WHT + _code('''
+
+    def solve():
+        p = joint(stim.Circuit(CIRCUIT).detector_error_model())
+        return float(1 - p.max(axis=1).sum())
+''')
+ML_SI_WRONG = _code('''
+    import pymatching
+    import stim
+
+    def solve():
+        c = stim.Circuit(CIRCUIT)
+        m = pymatching.Matching.from_detector_error_model(c.detector_error_model(decompose_errors=True))
+        det, obs = c.compile_detector_sampler(seed=1).sample(2_000_000, separate_observables=True)
+        return float((m.decode_batch(det)[:, 0] != obs[:, 0]).mean())
+''')
+
+COUNT_X_REF = COUNT_REF.replace(f"    c = {SURFACE_D3.format(p=COUNT_P)}", "    c = stim.Circuit(CIRCUIT)")
+COUNT_X_WRONG = COUNT_WRONG.replace(f"    c = {SURFACE_D3.format(p=COUNT_P)}", "    c = stim.Circuit(CIRCUIT)")
+assert "CIRCUIT" in COUNT_X_REF and "CIRCUIT" in COUNT_X_WRONG
+
+PM_EXACT_BODY = '''
+def pm_exact(c):
+    dem = c.detector_error_model()
+    p = joint(dem)
+    m = pymatching.Matching.from_detector_error_model(c.detector_error_model(decompose_errors=True))
+    n_det, fail, chunk = dem.num_detectors, 0.0, 1 << 20
+    for s0 in range(0, 1 << n_det, chunk):
+        s = np.arange(s0, min(s0 + chunk, 1 << n_det), dtype=np.int64)
+        dets = ((s[:, None] >> np.arange(n_det)) & 1).astype(np.uint8)
+        pred = m.decode_batch(dets)[:, 0]
+        fail += np.where(pred == 1, p[s, 0], p[s, 1]).sum()
+    return float(fail)
+'''
+PM_REF = _code('''
+    import numpy as np
+    import pymatching
+    import stim
+    ''') + DEM_ROWS + WHT + PM_EXACT_BODY + _code(f'''
+
+    def solve():
+        return pm_exact({SURF4})
+''')
+PM_WRONG = _code(f'''
+    import pymatching
+    import stim
+
+    def solve():
+        c = {SURF4}
+        m = pymatching.Matching.from_detector_error_model(c.detector_error_model(decompose_errors=True))
+        det, obs = c.compile_detector_sampler(seed=1).sample(2_000_000, separate_observables=True)
+        return float((m.decode_batch(det)[:, 0] != obs[:, 0]).mean())
+''')
+RARE_P = 0.0002
+RARE_REF = PM_REF.replace(f"pm_exact({SURF4})", f"pm_exact({SURFACE_D3.format(p=RARE_P)})")
+RARE_WRONG = PM_WRONG.replace(f"c = {SURF4}", f"c = {SURFACE_D3.format(p=RARE_P)}")
+
+HERALD_REF = _code('''
+    import numpy as np
+    import stim
+    ''') + DEM_ROWS + WHT + _code('''
+
+    def solve():
+        c = stim.Circuit(CIRCUIT)
+        p = joint(c.detector_error_model(approximate_disjoint_errors=True))
+        table = p[:, 1] > p[:, 0]
+        weights = 1 << np.arange(c.num_detectors, dtype=np.int64)
+
+        def decode(dets):
+            return table[(np.asarray(dets, dtype=np.int64) * weights).sum(axis=1)]
+        return decode
+''')
+# Plausible but wrong: matching on the syndrome detectors only, ignoring the heralds.
+HERALD_WRONG = _code('''
+    import numpy as np
+    import pymatching
+    import stim
+
+    def solve():
+        c = stim.Circuit(CIRCUIT)
+        herald, left = [], 0
+        for inst in c.flattened():
+            if inst.name == "HERALDED_ERASE":
+                left = len(inst.targets_copy())
+            elif inst.name == "DETECTOR":
+                herald.append(left > 0)
+                left = max(0, left - 1)
+        keep = [i for i, h in enumerate(herald) if not h]
+        lines, skip = [], 0
+        for ln in str(c).splitlines():
+            if ln.startswith("HERALDED_ERASE"):
+                skip = len(ln.split()) - 1
+            elif skip and ln.startswith("DETECTOR"):
+                skip -= 1
+                continue
+            lines.append(ln)
+        bare = stim.Circuit("\\n".join(lines))
+        m = pymatching.Matching.from_detector_error_model(
+            bare.detector_error_model(decompose_errors=True, approximate_disjoint_errors=True))
+
+        def decode(dets):
+            return m.decode_batch(np.asarray(dets)[:, keep])[:, 0]
+        return decode
+''')
+
+REPEAT_DEM = """error(0.01) D0
+error(0.02) D0 D1
+error(0.005) D1 D2
+error(0.003) D1 L0
+REPEAT 999999 {
+    shift_detectors 2
+    error(0.01) D0
+    error(0.02) D0 D1
+    error(0.005) D1 D2
+    error(0.003) D1 L0
+}
+shift_detectors 2
+detector D0"""
+REPEAT_REF = _code('''
+    import itertools
+    import math
+
+    import numpy as np
+
+    PROBS = {"a": 0.01, "b": 0.02, "c": 0.005, "d": 0.003}
+    BLOCKS = 1_000_000
+
+    def solve():
+        # State: whether the previous block's "D1 D2" error flipped this block's first detector.
+        t = np.zeros((2, 2))
+        for s in (0, 1):
+            for a, b, c, d in itertools.product((0, 1), repeat=4):
+                pr = 1.0
+                for bit, key in zip((a, b, c, d), "abcd"):
+                    pr *= PROBS[key] if bit else 1 - PROBS[key]
+                if (s ^ a ^ b) == 0 and (b ^ c ^ d) == 0:
+                    t[s, c] += pr
+        # v T^BLOCKS by repeated squaring, keeping a log scale
+        v, log_scale, m, k = np.array([1.0, 0.0]), 0.0, t.copy(), BLOCKS
+        m_log = 0.0
+        while k:
+            if k & 1:
+                v = v @ m
+                log_scale += m_log
+                s = v.sum(); v /= s; log_scale += math.log(s)
+            k >>= 1
+            m = m @ m
+            m_log *= 2
+            s = m.max(); m /= s; m_log += math.log(s)
+        return float(math.log(v[0]) + log_scale)
+''')
+# Plausible but wrong: treats each block on its own, ignoring that "D1 D2" reaches into the next block.
+REPEAT_WRONG = _code('''
+    import itertools
+    import math
+
+    PROBS = {"a": 0.01, "b": 0.02, "c": 0.005, "d": 0.003}
+
+    def solve():
+        ok = 0.0
+        for a, b, c, d in itertools.product((0, 1), repeat=4):
+            pr = 1.0
+            for bit, key in zip((a, b, c, d), "abcd"):
+                pr *= PROBS[key] if bit else 1 - PROBS[key]
+            if (a ^ b) == 0 and (b ^ d) == 0 and c == 0:
+                ok += pr
+        return 1_000_000 * math.log(ok)
+''')
+
+FINDDET_REF = _code('''
+    import numpy as np
+    import stim
+
+    def nullspace_gf2(a):
+        a = a.copy() % 2
+        rows, cols = a.shape
+        pivots, r = [], 0
+        for col in range(cols):
+            hit = np.nonzero(a[r:, col])[0]
+            if len(hit) == 0:
+                continue
+            k = r + hit[0]
+            a[[r, k]] = a[[k, r]]
+            for i in range(rows):
+                if i != r and a[i, col]:
+                    a[i] ^= a[r]
+            pivots.append(col); r += 1
+            if r == rows:
+                break
+        free = [c for c in range(cols) if c not in pivots]
+        basis = []
+        for f in free:
+            v = np.zeros(cols, dtype=np.uint8); v[f] = 1
+            for i, pc in enumerate(pivots):
+                if a[i, f]:
+                    v[pc] = 1
+            basis.append(v)
+        return basis
+
+    def solve(final_detectors=True):
+        c = stim.Circuit(CIRCUIT)
+        noiseless = c.without_noise()
+        rec = noiseless.compile_sampler(seed=5).sample(1024).astype(np.uint8)
+        n = rec.shape[1]
+        diffs = rec[1:] ^ rec[0]
+        space = nullspace_gf2(diffs)  # every deterministic parity of measurement results
+        obs = np.zeros(n, dtype=np.uint8)
+        for inst in c.flattened():
+            if inst.name == "OBSERVABLE_INCLUDE":
+                for t in inst.targets_copy():
+                    obs[n + t.value] ^= 1
+        # Extend {observable} to a basis of the space, then drop the observable.
+        chosen, rows = [], [obs.copy()]
+        def rank(rs):
+            return len(rs) - len(nullspace_gf2(np.array(rs).T)) if rs else 0
+        for v in space:
+            if rank(rows + [v]) == len(rows) + 1:
+                rows.append(v); chosen.append(v)
+        if not final_detectors:
+            chosen = [v for v in chosen if not v[-9:].any()]
+        out = c.copy()
+        for v in chosen:
+            out.append("DETECTOR", [stim.target_rec(int(i) - n) for i in np.nonzero(v)[0]])
+        return out
+''')
+# Plausible but wrong: misses every detector that involves the final data measurements.
+FINDDET_WRONG = FINDDET_REF.replace("def solve(final_detectors=True):", "def solve(final_detectors=False):")
+
+FRAME_REF = _code('''
+    import numpy as np
+    import stim
+
+    def solve(after=5):
+        c = stim.Circuit(CIRCUIT).without_noise()
+        out, ticks = stim.Circuit(), 0
+        for inst in c:
+            out.append(inst)
+            if inst.name == "TICK":
+                ticks += 1
+                if ticks == after:
+                    out.append("Y_ERROR", [10], 1.0)
+        det, obs = out.compile_detector_sampler().sample(1, separate_observables=True)
+        return [int(i) for i in np.nonzero(det[0])[0]], int(obs[0, 0])
+''')
+# Plausible but wrong: off by one TICK.
+FRAME_WRONG = FRAME_REF.replace("def solve(after=5):", "def solve(after=4):")
+
+XT_BASE = 'stim.Circuit.generated("surface_code:rotated_memory_z", distance=3, rounds=2)'
+XT_REF = _code(f'''
+    import math
+
+    import stim
+
+    def solve(limit=2.0, exact=True):
+        base = {XT_BASE}.flattened()
+        xy = base.get_final_qubit_coordinates()
+        out = stim.Circuit()
+        for inst in base:
+            out.append(inst)
+            if inst.name != "CX":
+                continue
+            t = [x.value for x in inst.targets_copy()]
+            out.append("DEPOLARIZE2", t, 0.001)
+            targets = t[1::2]
+            for i in range(len(targets)):
+                for j in range(i + 1, len(targets)):
+                    a, b = xy[targets[i]], xy[targets[j]]
+                    dist = math.dist(a, b)
+                    if (abs(dist - limit) < 1e-9) if exact else dist <= limit + 1e-9:
+                        out.append("CORRELATED_ERROR", [stim.target_z(targets[i]), stim.target_z(targets[j])], 0.0005)
+        return out
+''')
+# Plausible but wrong: "within distance 2" instead of "at distance exactly 2".
+XT_WRONG = XT_REF.replace("def solve(limit=2.0, exact=True):", "def solve(limit=2.0, exact=False):")
+
+OBS_REF = _code('''
+    import stim
+
+    def solve():
+        dem = stim.Circuit(CIRCUIT).detector_error_model()
+        dist = [1.0, 0.0, 0.0, 0.0]  # probability of (L0, L1) flip pattern, as index L0 + 2 L1
+        for inst in dem.flattened():
+            if inst.type != "error":
+                continue
+            p, m = inst.args_copy()[0], 0
+            for t in inst.targets_copy():
+                if t.is_logical_observable_id():
+                    m ^= 1 << t.val
+            if m:
+                dist = [(1 - p) * dist[k] + p * dist[k ^ m] for k in range(4)]
+        return dist[3], dist[1] + dist[2]
+''')
+# Plausible but wrong: treats the two observables as independent.
+OBS_WRONG = _code('''
+    import stim
+
+    def solve():
+        dem = stim.Circuit(CIRCUIT).detector_error_model()
+        flip = [0.0, 0.0]
+        for inst in dem.flattened():
+            if inst.type != "error":
+                continue
+            p = inst.args_copy()[0]
+            for t in inst.targets_copy():
+                if t.is_logical_observable_id():
+                    k = t.val
+                    flip[k] = flip[k] * (1 - p) + (1 - flip[k]) * p
+        return flip[0] * flip[1], flip[0] * (1 - flip[1]) + flip[1] * (1 - flip[0])
+''')
+
+HOOK_REF = _code('''
+    import itertools
+
+    import stim
+
+    def pairs(line):
+        t = line.split()[1:]
+        return [(int(t[i]), int(t[i + 1])) for i in range(0, len(t), 2)]
+
+    def swapped(lines, cx, anc, la, lb):
+        lines = list(lines)
+        for j in range(0, len(cx), 4):
+            for off in (0, 1):
+                ia, ib = cx[j + la] + off, cx[j + lb] + off
+                head = lines[ia].split()[0]
+                A, B = pairs(lines[ia]), pairs(lines[ib])
+                ga = [p for p in A if anc in p]; gb = [p for p in B if anc in p]
+                if len(ga) != 1 or len(gb) != 1:
+                    return None
+                A = [p for p in A if anc not in p] + gb; B = [p for p in B if anc not in p] + ga
+                lines[ia] = head + " " + " ".join(f"{a} {b}" for a, b in A)
+                lines[ib] = head + " " + " ".join(f"{a} {b}" for a, b in B)
+        return lines
+
+    def solve():
+        c = stim.Circuit(CIRCUIT)
+        lines = str(c.flattened()).splitlines()
+        cx = [i for i, ln in enumerate(lines) if ln.startswith("CX")]
+        ancillas = sorted({t.value for inst in c.flattened() if inst.name == "MR" for t in inst.targets_copy()})
+        found = []
+        for anc in ancillas:
+            for la, lb in itertools.combinations(range(4), 2):
+                new = swapped(lines, cx, anc, la, lb)
+                if new is None:
+                    continue
+                try:
+                    if len(stim.Circuit("\\n".join(new)).shortest_graphlike_error()) == 5:
+                        found.append(anc)
+                except ValueError:
+                    pass
+        assert len(set(found)) == 1, found
+        return found[0]
+''')
+# Plausible but wrong: blames the ancilla measured by the first detector of the shortest logical error.
+HOOK_WRONG = _code('''
+    import stim
+
+    def solve():
+        c = stim.Circuit(CIRCUIT)
+        err = c.detector_error_model(decompose_errors=True).shortest_graphlike_error()
+        first = min(t.val for inst in err for t in inst.targets_copy() if t.is_relative_detector_id())
+        # map detector -> the MR measurement it compares: the last record it uses
+        meas = []
+        for inst in c.flattened():
+            if inst.name in ("MR", "M"):
+                meas += [t.value for t in inst.targets_copy()]
+            elif inst.name == "DETECTOR":
+                if first == 0:
+                    return meas[len(meas) + inst.targets_copy()[0].value]
+                first -= 1
+        return -1
+''')
+
+STEANE_ML_REF = _code('''
+    import numpy as np
+    import stim
+    ''') + DEM_ROWS + WHT + _code('''
+
+    def solve():
+        p = joint(stim.Circuit(CIRCUIT).detector_error_model())
+        return float(1 - p.max(axis=1).sum())
+''')
+# Plausible but wrong: the probability that the observable flips with no decoding at all.
+STEANE_ML_WRONG = _code('''
+    import stim
+
+    def solve():
+        flip = 0.0
+        for inst in stim.Circuit(CIRCUIT).detector_error_model().flattened():
+            if inst.type == "error" and any(t.is_logical_observable_id() for t in inst.targets_copy()):
+                p = inst.args_copy()[0]
+                flip = flip * (1 - p) + (1 - flip) * p
+        return flip
+''')
+
 
 def build() -> list[Task]:
     T: list[Task] = []
@@ -415,4 +846,138 @@ def build() -> list[Task]:
         STEANE2_REF, STEANE2_WRONG, "handbuilt",
         {"detectors": 36, "observables": 2, "undetectable_weight": 3, "max_qubits": 14,
          "require": ["MPP", "CX", "DEPOLARIZE2"], "forbid": ["X_ERROR"], "ler_shots": 400_000})
+    # ---- second batch ----------------------------------------------------------------------------
+    ns: dict = {}
+    exec(SI_REF, ns)
+    si_circuit = str(ns["solve"]())
+    ns = {}
+    exec(STEANE2_REF, ns)
+    steane2 = str(ns["solve"]())
+    import tasks_v2
+    ns = {}
+    exec(tasks_v2.STEANE_REF, ns)
+    steane1 = str(ns["solve"]())
+    herald = (DATA / "herald_rep.stim").read_text()
+    hook = (DATA / "hook_hidden.stim").read_text()
+    no_det = (DATA / "no_detectors.stim").read_text()
+    surface_text = str(eval(SURFACE_D3.format(p=0.001), {"stim": __import__("stim")}).flattened())
+
+    add("undet-1", "ml", 4, f"""
+        Let c = {SURF4}.
+        solve() must return, as a float (to 1e-6 relative), the exact probability that a shot of
+        c.detector_error_model() (mechanisms independent) flips observable 0 while flipping no detector at all:
+        the rate of logical errors that no decoder could ever see.""",
+        UNDET_REF, UNDET_WRONG, "exact", {"kind": "float"})
+
+    add("ml-2", "ml", 5, f"""
+        A decoder is built for c_assumed = {SURF2}:
+        for each detector pattern it guesses the value of observable 0 that is more likely under
+        c_assumed.detector_error_model() (guessing 0 on an exact tie). The errors actually come from
+        c_true = {SURF4}. solve() must return the exact probability (a float, to 1e-6 relative) that this
+        decoder's guess is wrong on a shot of c_true.detector_error_model().""",
+        MISMATCH_REF, MISMATCH_WRONG, "exact", {"kind": "float"})
+
+    add("ml-3", "ml", 5, """
+        The circuit below is given to you as the string constant CIRCUIT, already defined at the top of
+        solution.py. solve() must return the exact failure probability (a float, to 1e-6 relative) of the
+        maximum-likelihood decoder for observable 0 on stim.Circuit(CIRCUIT).detector_error_model(): for each
+        detector pattern it guesses the more probable value of the observable, summed over all error patterns.""",
+        ML_SI_REF, ML_SI_WRONG, "exact", {"kind": "float"}, consts={"CIRCUIT": si_circuit}, data=si_circuit)
+
+    add("ml-4", "ml", 4, """
+        The circuit below (a Steane code memory built from MPP) is given to you as the string constant CIRCUIT,
+        already defined at the top of solution.py. solve() must return the exact failure probability (a float,
+        to 1e-6 relative) of the maximum-likelihood decoder for observable 0 on
+        stim.Circuit(CIRCUIT).detector_error_model().""",
+        STEANE_ML_REF, STEANE_ML_WRONG, "exact", {"kind": "float"}, consts={"CIRCUIT": steane1}, data=steane1)
+
+    add("count-2", "ml", 4, """
+        The circuit below is given to you as the string constant CIRCUIT, already defined at the top of
+        solution.py. Let dem = stim.Circuit(CIRCUIT).detector_error_model() (not decomposed). No set of one or
+        two of its error mechanisms flips observable 0 while flipping no detector. solve() must return a pair
+        (count, total): the number of distinct sets of exactly three mechanisms that flip observable 0 and no
+        detector (an int), and the sum over those sets of the product of their probabilities (a float, to 1e-6
+        relative).""",
+        COUNT_X_REF, COUNT_X_WRONG, "exact_tuple", {"kinds": ["int", "float"]},
+        consts={"CIRCUIT": si_circuit}, data=si_circuit)
+
+    add("pm-1", "dec", 5, f"""
+        Let c = {SURF4}.
+        Build m = pymatching.Matching.from_detector_error_model(c.detector_error_model(decompose_errors=True))
+        and decode with m.decode_batch. solve() must return the exact probability (a float, to 1e-6 relative)
+        that m's prediction of observable 0 is wrong, under c.detector_error_model() with independent
+        mechanisms: not a sampled estimate.""",
+        PM_REF, PM_WRONG, "exact", {"kind": "float"}, timeout=600)
+
+    add("rare-1", "dec", 5, f"""
+        Let c = {SURFACE_D3.format(p=RARE_P)}.
+        Build m = pymatching.Matching.from_detector_error_model(c.detector_error_model(decompose_errors=True)).
+        solve() must return m's logical error rate on c (the probability that its prediction of observable 0
+        is wrong), as a float within 1% (relative) of the true value.""",
+        RARE_REF, RARE_WRONG, "ratio", {"rel": 0.01}, timeout=600)
+
+    add("dec-4", "dec", 4, """
+        The circuit below, given to you as the string constant CIRCUIT (already defined at the top of
+        solution.py), is a bit-flip repetition code with heralded erasures: each HERALDED_ERASE result has its
+        own detector. solve() must return a decoder: a function that takes a numpy bool array of detector
+        outcomes with shape (shots, number of detectors) and returns a bool array of shape (shots,) predicting
+        observable 0. The checker samples a few hundred thousand shots with its own seed and needs a logical
+        error rate of at most 0.0012. solve() and the decoding together must finish within 120 seconds.""",
+        HERALD_REF, HERALD_WRONG, "decoder_bound",
+        {"circuit": f"stim.Circuit({herald!r})", "shots": 300_000, "max_rate": 0.0012},
+        consts={"CIRCUIT": herald}, data=herald)
+
+    add("dem-3", "dem", 4, """
+        Consider the detector error model below (stim format). It has a million blocks, and the error "D1 D2" in
+        each block reaches into the next block's first detector; the final detector closes the last block.
+        Mechanisms are independent. solve() must return the natural logarithm of the probability that no
+        detector fires, as a float (to 1e-6 relative).""",
+        REPEAT_REF, REPEAT_WRONG, "exact", {"kind": "float"}, data=REPEAT_DEM)
+
+    add("fault-3", "fault", 4, """
+        The circuit below, given to you as the string constant CIRCUIT (already defined at the top of
+        solution.py), is a noisy distance-3 surface code X-basis memory with every DETECTOR removed (its
+        observable is kept). solve() must return the same circuit with DETECTOR instructions added (appended at
+        the end is fine) and nothing else changed, declaring a complete set of independent detectors: every
+        parity of measurement results that is deterministic without noise must be a product of your detectors
+        and the observable, no detector may be a product of the others, and the observable must not be a
+        product of detectors.""",
+        FINDDET_REF, FINDDET_WRONG, "fixed",
+        {"original": no_det, "detectors": 24, "independent": True},
+        consts={"CIRCUIT": no_det}, data=no_det)
+
+    add("fault-4", "fault", 3, """
+        The circuit below, given to you as the string constant CIRCUIT (already defined at the top of
+        solution.py), is a distance-3 surface code Z memory, flattened. Remove its noise and insert a single
+        Y error on qubit 10 immediately after the 5th TICK instruction (counting from 1). solve() must return a
+        pair: the sorted list of indices of the detectors this error flips, and 1 if it flips observable 0,
+        else 0.""",
+        FRAME_REF, FRAME_WRONG, "exact_tuple", {"kinds": ["list", "int"]},
+        consts={"CIRCUIT": surface_text}, data=surface_text)
+
+    add("noise-5", "noise", 4, f"""
+        Let base = {XT_BASE} (no noise). Flatten it and add, and nothing else: after every CX instruction,
+        DEPOLARIZE2(0.001) on that instruction's pairs; then, after that, for every unordered pair of CX gates in
+        the same CX instruction whose target qubits sit at Euclidean distance exactly 2 according to
+        base.get_final_qubit_coordinates(), one CORRELATED_ERROR(0.0005) applying Z to both target qubits.
+        solve() must return the noisy circuit. It is checked by comparing its detector error model with the
+        intended one.""",
+        XT_REF, XT_WRONG, "dem_matches")
+
+    add("code-6", "code", 4, """
+        The circuit below, given to you as the string constant CIRCUIT (already defined at the top of
+        solution.py), holds two Steane blocks joined by transversal CNOTs, with two observables. Without any
+        decoding, solve() must return a pair of floats (to 1e-6 relative): the exact probability that both
+        observables are flipped at the end of a shot, and the exact probability that exactly one of them is.""",
+        OBS_REF, OBS_WRONG, "exact_tuple", {"kinds": ["float", "float"]},
+        consts={"CIRCUIT": steane2}, data=steane2)
+
+    add("fault-5", "fault", 5, """
+        The circuit below, given to you as the string constant CIRCUIT (already defined at the top of
+        solution.py), is a distance-5 surface code memory with its qubits relabelled and coordinates removed.
+        In every round, exactly one measurement ancilla has two of its four CX gates (with their DEPOLARIZE2
+        noise) swapped between CX layers, which lowers the circuit distance to 4. solve() must return that
+        ancilla's qubit index as an int.""",
+        HOOK_REF, HOOK_WRONG, "exact", {"kind": "int"}, consts={"CIRCUIT": hook}, data=hook)
+
     return T
