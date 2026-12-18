@@ -1,0 +1,211 @@
+{
+ "label": "claude-claude-sonnet-5-5-bare-v2",
+ "passed": 16,
+ "total": 17,
+ "rows": [
+  {
+   "id": "code-1",
+   "family": "code",
+   "level": 3,
+   "usd": 0.0397749,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "structure and statistics match",
+   "seconds": 0.1
+  },
+  {
+   "id": "code-2",
+   "family": "code",
+   "level": 4,
+   "usd": 0.037214899999999995,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.06
+  },
+  {
+   "id": "code-3",
+   "family": "code",
+   "level": 3,
+   "usd": 0.0264029,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.05
+  },
+  {
+   "id": "code-4",
+   "family": "code",
+   "level": 4,
+   "usd": 0.0464869,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "structure and statistics match",
+   "seconds": 0.09
+  },
+  {
+   "id": "noise-1",
+   "family": "noise",
+   "level": 3,
+   "usd": 0.0338769,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.05
+  },
+  {
+   "id": "noise-2",
+   "family": "noise",
+   "level": 3,
+   "usd": 0.0400209,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.05
+  },
+  {
+   "id": "noise-3",
+   "family": "noise",
+   "level": 2,
+   "usd": 0.0303889,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.05
+  },
+  {
+   "id": "fault-1",
+   "family": "fault",
+   "level": 3,
+   "usd": 0.0400389,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.05
+  },
+  {
+   "id": "fault-2",
+   "family": "fault",
+   "level": 4,
+   "usd": 0.0470729,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "repaired",
+   "seconds": 0.05
+  },
+  {
+   "id": "thresh-1",
+   "family": "threshold",
+   "level": 4,
+   "usd": 0.0401409,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "within band",
+   "seconds": 1.58
+  },
+  {
+   "id": "thresh-2",
+   "family": "threshold",
+   "level": 3,
+   "usd": 0.0342009,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 0.76
+  },
+  {
+   "id": "dec-1",
+   "family": "decode",
+   "level": 3,
+   "usd": 0.0347249,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": false,
+   "detail": "_pickle.PicklingError: Can't pickle <function _worker at 0x7f69a5656520>: import of module 'candidate' failed",
+   "seconds": 0.233645303058438
+  },
+  {
+   "id": "dec-2",
+   "family": "decode",
+   "level": 3,
+   "usd": 0.0292809,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 1.21
+  },
+  {
+   "id": "size-1",
+   "family": "size",
+   "level": 3,
+   "usd": 0.0318229,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 5.94
+  },
+  {
+   "id": "size-2",
+   "family": "size",
+   "level": 4,
+   "usd": 0.0330169,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.06
+  },
+  {
+   "id": "dem-1",
+   "family": "dem",
+   "level": 3,
+   "usd": 0.0381049,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.05
+  },
+  {
+   "id": "dem-2",
+   "family": "dem",
+   "level": 2,
+   "usd": 0.0302769,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.11
+  }
+ ]
+}

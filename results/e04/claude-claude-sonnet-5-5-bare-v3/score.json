@@ -1,0 +1,79 @@
+{
+ "label": "claude-claude-sonnet-5-5-bare-v3",
+ "passed": 4,
+ "total": 6,
+ "rows": [
+  {
+   "id": "ml-1",
+   "family": "ml",
+   "level": 5,
+   "usd": 0.0475929,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 84.84
+  },
+  {
+   "id": "count-1",
+   "family": "ml",
+   "level": 4,
+   "usd": 0.035738900000000004,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.06
+  },
+  {
+   "id": "dec-3",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.0430769,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": false,
+   "detail": "logical error rate 0.10212 (limit 0.0068)",
+   "seconds": 0.46
+  },
+  {
+   "id": "noise-4",
+   "family": "noise",
+   "level": 5,
+   "usd": 0.055462899999999996,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.06
+  },
+  {
+   "id": "dist-1",
+   "family": "dist",
+   "level": 4,
+   "usd": 0.0844149,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": false,
+   "detail": "'''); kwargs: dont_explore_detection_event_sets_with_size_larger_than=9999, dont_explore_edges_with_degree_above=9999, dont_explore_edges_increasing_symptom_degree=False, canonicalize_circuit_errors=T",
+   "seconds": 0.050730581977404654
+  },
+  {
+   "id": "code-5",
+   "family": "code",
+   "level": 5,
+   "usd": 0.0535789,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "passed": true,
+   "detail": "structure and statistics match",
+   "seconds": 0.14
+  }
+ ]
+}
