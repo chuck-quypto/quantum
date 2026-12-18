@@ -126,6 +126,10 @@ def main() -> None:
     ap.add_argument("--label", default="", help="model label for the ledger, e.g. the model id")
     ap.add_argument("--seed-candidates", nargs="*", default=[], help="files to seed the archive with")
     ap.add_argument("--timeout", type=float, default=900.0)
+    ap.add_argument("--budget-usd", type=float, default=None,
+                    help="stop before a round that could take this run past this spend")
+    ap.add_argument("--stop-on-empty", action="store_true",
+                    help="stop (exit 3) after a round that returned nothing and cost $0, e.g. a usage limit")
     a = ap.parse_args()
 
     run_id = time.strftime("%Y%m%d-%H%M%S") + f"-{a.task}-{(a.label or a.proposer).split()[0]}"
@@ -143,7 +147,19 @@ def main() -> None:
     archive.sort(key=lambda r: r["score"])
 
     log = []
+    spent, dearest, status = 0.0, 0.0, 0
+
+    def save() -> None:  # after every round, so a stopped run still leaves its log and best
+        (out / "log.json").write_text(json.dumps(log, indent=2))
+        if archive:
+            (out / "best.py").write_text(archive[0]["code"])
+
     for r in range(a.rounds):
+        if a.budget_usd is not None and spent + dearest > a.budget_usd:
+            print(f"budget: spent ${spent:.2f}, dearest round ${dearest:.2f}, cap ${a.budget_usd:.2f}; stopping",
+                  flush=True)
+            status = 4
+            break
         t0 = time.perf_counter()
         reply, usage = call(a.proposer, prompt_for(a.task, archive, failures), a.timeout)
         code = extract_code(reply)
@@ -165,12 +181,19 @@ def main() -> None:
                          tokens_in=int(usage.get("tokens_in", 0)), tokens_out=int(usage.get("tokens_out", 0)),
                          usd=float(usage.get("usd", 0.0)), wall_seconds=round(time.perf_counter() - t0, 2),
                          note=f"{a.task} score={verdict.get('score')}"))
-        print(f"round {r}: correct={verdict['correct']} score={verdict.get('score')} best={best}", flush=True)
+        usd = float(usage.get("usd", 0.0))
+        spent, dearest = spent + usd, max(dearest, usd)
+        print(f"round {r}: correct={verdict['correct']} score={verdict.get('score')} best={best} "
+              f"usd={usd:.2f}", flush=True)
+        save()
+        if a.stop_on_empty and not code and usd == 0.0:
+            print(f"empty round {r} at $0; stopping. rounds done: {r}", flush=True)
+            status = 3
+            break
 
-    (out / "log.json").write_text(json.dumps(log, indent=2))
-    if archive:
-        (out / "best.py").write_text(archive[0]["code"])
+    save()
     print(f"wrote {out}")
+    sys.exit(status)
 
 
 if __name__ == "__main__":
