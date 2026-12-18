@@ -19,8 +19,9 @@ Arms: two frozen circuits x three locations, 14 settings each, interleaved setti
 A circuit is moved by a subgraph embedding of its two-qubit interaction graph into the device
 coupling graph: the gate list is unchanged, only physical qubit indices change. Among all
 embeddings the one with the largest overlap with the location's reference qubit set wins; ties go
-to the lexicographically smallest sorted qubit tuple. No calibration data enters the choice, so the
-move does not pick good qubits by itself.
+to the lexicographically smallest sorted qubit tuple. Only availability enters the choice: qubits
+and couplers IBM reports with error >= 0.5 (dead) are left out. No other calibration number is used,
+so the move does not pick good qubits by itself.
 
 Steps (results under results/e11/crossover/<backend>/):
   design    snapshot target and calibration, build and validate the six arms, write design.json
@@ -99,13 +100,30 @@ def interaction_graph(circ: QuantumCircuit) -> tuple[rx.PyGraph, list[int]]:
     return g, nodes
 
 
+BROKEN = 0.5  # a qubit or coupler with error at or above this is treated as unavailable
+
+
+def broken_qubits(target) -> set[int]:
+    """Qubits IBM reports as unusable (sx or readout error >= BROKEN). Availability, not quality."""
+    bad = set()
+    for name in ("sx", "measure"):
+        if name not in target:
+            continue
+        for qargs, props in target[name].items():
+            if props is not None and props.error is not None and props.error >= BROKEN:
+                bad.add(qargs[0])
+    return bad
+
+
 def coupling_graph(target) -> rx.PyGraph:
+    """Device coupling graph without broken qubits and couplers."""
     twoq = "cz" if "cz" in target else "ecr"
+    bad = broken_qubits(target)
     g = rx.PyGraph()
     g.add_nodes_from(range(target.num_qubits))
     seen = set()
     for (a, b), props in target[twoq].items():
-        if props is None:
+        if props is None or a in bad or b in bad or (props.error is not None and props.error >= BROKEN):
             continue
         key = (min(a, b), max(a, b))
         if key not in seen:
@@ -128,7 +146,8 @@ def embeddings(circ: QuantumCircuit, target, near: list[int], radius: int = 3,
     """All embeddings (old qubit -> new qubit) of circ's interaction graph within `radius` of `near`."""
     pattern, nodes = interaction_graph(circ)
     dev = coupling_graph(target)
-    region = ball(dev, near, radius)
+    bad = broken_qubits(target)
+    region = [q for q in ball(dev, near, radius) if q not in bad]
     sub = dev.subgraph(region)
     out = []
     # vf2_mapping(first, second, subgraph=True) yields first-node -> second-node for second ⊆ first
@@ -224,7 +243,7 @@ def build_arms(target) -> tuple[dict, dict]:
             else:
                 if loc == "T" and extra is not None:
                     # mid-chip fallback: closest embedding to MID_QUBIT (reference set is one qubit)
-                    m = best_embedding(circ, ghz_q, target, ref, key_extra=extra, radius=6)
+                    m = best_embedding(circ, ghz_q, target, ref, key_extra=extra, radius=8)
                 else:
                     m = best_embedding(circ, ghz_q, target, ref)
                 new, new_q = remap(circ, m, target), [m[q] for q in ghz_q]
