@@ -24,3 +24,4 @@ build/
 Thumbs.db
 !results/e05/models/*.pt
 results/e11/crossover/*/target.pkl
+results/e11/rule-agents/*/target.pkl
