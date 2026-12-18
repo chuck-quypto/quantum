@@ -2,7 +2,7 @@
 
 The frontier-lab results of autumn 2026 all ran one loop: a model proposes a circuit, an independent checker scores it. This experiment builds a small open version of that loop for reversible arithmetic and runs it with models anyone can use.
 
-Status: **Pilot.** The referee and loop work; one search run on one task with one model (model name not recorded). On 18 December 2026 the referee was hardened (see Version 2) and four harder tasks were added; they are self-tested but not yet searched.
+Status: **Pilot.** The referee and loop work; one search run on one task with one model (model name not recorded). On 18 December 2026 the referee was hardened (see Version 2) and four harder tasks were added; the first search on them (below) improved every baseline, by 50% to 99%.
 
 ## What is here
 
@@ -61,9 +61,30 @@ Each task has its own sizes (`tasks.SIZES`): the multiplier is checked on every 
 
 **Self-test.** `python selftest.py` checks that every baseline scores as in the tables, that a plausible wrong candidate for each new task is rejected (a multiplier that leaves the last carry in a spare qubit, a square without the diagonal terms, a lookup with the address bits reversed, a majority that counts ties), that the broken adder is still rejected, and that both cheat candidates in `candidates/wrong/` fail to lower a score: **16 of 16** (with `qrom`).
 
+### First version 2 search (18 December 2026)
+
+Proposer: Claude Code, default model (Fable on that machine), no tools, 4 rounds per task, seeded with the baseline, run on the Windows machine. $30.97 in total. Every scored round was verified correct; the only failed rounds were empty replies when the plan's usage limit was reached, which cost $0 and were re-run (a multiplier round 0 was lost the same way). Best circuits were re-checked independently in a cloud session.
+
+| Task | Baseline | Round 0 | Round 1 | Round 2 | Round 3 | Best: Toffoli / qubits at the larger size | Cost |
+|---|---|---|---|---|---|---|---|
+| multiplier | 54,656 | (no reply) | 44,268 | 27,261 | 27,261 | 306 / 78 at n = 16 (baseline 512 / 95) | $8.37 |
+| square | 43,864 | 14,640 | 13,296 | 13,200 | 13,200 | 249 / 48 at n = 16 (baseline 496 / 79) | $7.14 |
+| lookup | 254,912 | 14,830 | 3,304 | 2,808 | 2,432 | 40 / 50 at n = 10 (baseline 9,216 / 27) | $4.42 |
+| majority | 17,270 | 2,058 | 2,058 | 2,058 | 2,058 | 31 / 63 at n = 32 (baseline 325 / 50) | $4.00 |
+| qrom | 254,912 | 15,600 | 11,784 | 10,954 | 10,674 | 144 / 70 at n = 10 (baseline 9,216 / 27) | $7.05 |
+
+What this shows:
+
+- **There is headroom now, and the search uses it.** Unlike popcount, three tasks kept improving after the first round (multiplier, lookup, qrom). Square and majority converged early.
+- **Majority converged in one reply.** 31 Toffolis at n = 32 is n minus the number of ones in n written in binary, the count-the-ones bound recalled in the popcount section, so the model counted with an adder tree and compared: recall of a known construction, as with popcount. Whether a majority vote needs fewer ANDs than a full count is an open question here.
+- **Lookup was solved by computing its formula**, not by a lookup (see the flaw note above). On random data (qrom) the best circuit uses 144 Toffolis at n = 10, about 7 times fewer than unary iteration's roughly 1,000. Its file explains the method: split the address, precompute monomials of each half, and cover each output bit's remaining matrix with rank-2 products, two monomial terms per Toffoli, sharing products between output bits. It uses 8,028 CNOTs at n = 10 against the baseline's 4,084, which our score does not charge for. A rough counting argument (there must be at least as many circuits as tables) puts the floor for a random table this size at a few dozen Toffolis, so 144 is plausible, and it was checked on every address. We have not compared it with the select-swap literature; check before claiming anything about it.
+- **CNOTs are free here, and the search spends them.** The pattern from popcount holds: the cheapest circuits trade Toffolis and qubits for CNOTs. A score that charges for CNOT depth (item 3 below) would change the answers.
+
+Results: `results/e01/2026121*-{multiplier,square,lookup,majority,qrom}-claude-default/` (each has every round's candidate, `log.json` and `best.py`).
+
 ## What is next
 
-1. Search the version 2 tasks, starting from the baselines, three or four rounds each. Low-precision arcsin, which ties this to E2, is still open.
+1. More rounds on multiplier and qrom, which were still improving, and repeat runs to see how much one search varies. Low-precision arcsin, which ties this to E2, is still open.
 2. A second proposer (Gemini) on the same tasks, three or more runs each, to compare cost per verified improvement.
 3. A score that charges for CNOT depth, to see how the answers change.
 
