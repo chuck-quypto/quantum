@@ -1,0 +1,22 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 25677,
+    "best": 25677,
+    "reason": null,
+    "usd": 4.5090978,
+    "tokens_in": 15078,
+    "tokens_out": 106953
+  },
+  {
+    "round": 1,
+    "correct": true,
+    "score": 25345,
+    "best": 25345,
+    "reason": null,
+    "usd": 3.5506602000000003,
+    "tokens_in": 16025,
+    "tokens_out": 83882
+  }
+]
