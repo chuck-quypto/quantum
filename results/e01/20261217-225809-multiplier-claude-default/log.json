@@ -1,0 +1,39 @@
+[
+  {
+    "round": 0,
+    "correct": false,
+    "score": null,
+    "best": 54656,
+    "reason": "no build() in reply"
+  },
+  {
+    "round": 1,
+    "correct": true,
+    "score": 44268,
+    "best": 44268,
+    "reason": null,
+    "usd": 0.7962281999999999,
+    "tokens_in": 9808,
+    "tokens_out": 17508
+  },
+  {
+    "round": 2,
+    "correct": true,
+    "score": 27261,
+    "best": 27261,
+    "reason": null,
+    "usd": 2.3112842000000007,
+    "tokens_in": 11369,
+    "tokens_out": 54760
+  },
+  {
+    "round": 3,
+    "correct": true,
+    "score": 27261,
+    "best": 27261,
+    "reason": null,
+    "usd": 5.2635482,
+    "tokens_in": 13708,
+    "tokens_out": 127631
+  }
+]
