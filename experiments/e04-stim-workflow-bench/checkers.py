@@ -206,5 +206,44 @@ def reordered(got, expected, params):
     return True, "repaired"
 
 
+def exact_tuple(got, expected, params):
+    """A tuple of exact answers; params["kinds"] gives "int" or "float" for each entry."""
+    try:
+        got = list(got)
+        if len(got) != len(params["kinds"]):
+            return False, f"expected {len(params['kinds'])} values"
+        for g, e, kind in zip(got, expected, params["kinds"]):
+            if kind == "int":
+                if isinstance(g, bool) or int(g) != g or int(g) != int(e):
+                    return False, "wrong value"
+            elif not math.isclose(float(g), float(e), rel_tol=1e-6, abs_tol=0.0):
+                return False, "wrong value"
+    except (TypeError, ValueError):
+        return False, "wrong type"
+    return True, "exact match"
+
+
+def decoder_rate(decoder, params, seed: int = 20261218) -> float:
+    c = eval(params["circuit"], {"stim": stim})  # expression comes from the task file, not the candidate
+    det, obs = c.compile_detector_sampler(seed=seed).sample(params["shots"], separate_observables=True)
+    pred = np.asarray(decoder(det.copy()))
+    if pred.ndim == 2 and pred.shape[1] == 1:
+        pred = pred[:, 0]
+    if pred.shape != (params["shots"],):
+        raise ValueError(f"decoder returned shape {pred.shape}")
+    return float((pred.astype(bool) != obs[:, 0]).mean())
+
+
+def decoder_bound(got, expected, params):
+    """solve() returns a decoder; its logical error rate on the checker's own samples must be low enough."""
+    if not callable(got):
+        return False, "solve() did not return a function"
+    try:
+        r = decoder_rate(got, params)
+    except Exception as e:  # noqa: BLE001  any failure of the candidate's decoder is a fail
+        return False, f"decoder failed: {str(e)[:100]}"
+    return r <= params["max_rate"], f"logical error rate {r:.5f} (limit {params['max_rate']})"
+
+
 CHECKERS = {f.__name__: f for f in (circuit_matches, handbuilt, exact, rate, rate_pair, ratio, band, sinter_table, fixed,
-                                    dem_matches, reordered)}
+                                    dem_matches, reordered, exact_tuple, decoder_bound)}
