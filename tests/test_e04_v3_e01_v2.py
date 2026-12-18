@@ -1,4 +1,5 @@
 """StimBench v3 and the E1 version 2 tasks: references pass, wrong solutions fail, the referee resists cheats."""
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -8,11 +9,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 E4 = ROOT / "experiments" / "e04-stim-workflow-bench"
 E1 = ROOT / "experiments" / "e01-referee-kit"
-sys.path.insert(0, str(E4))
-sys.path.insert(0, str(E1))
+sys.path.insert(0, str(E4))  # E1 is loaded by path below: both experiments have a module named tasks
 
 import run as bench  # noqa: E402
-from evaluate import referee  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("e01_evaluate", E1 / "evaluate.py")
+_e01 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_e01)
+referee = _e01.referee
 
 FAST_V3 = ["count-1", "dec-3", "noise-4", "code-5"]
 
