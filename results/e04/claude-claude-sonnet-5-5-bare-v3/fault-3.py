@@ -1,0 +1,243 @@
+import numpy as np
+import stim
+
+CIRCUIT = """
+QUBIT_COORDS(1, 1) 1
+QUBIT_COORDS(2, 0) 2
+QUBIT_COORDS(3, 1) 3
+QUBIT_COORDS(5, 1) 5
+QUBIT_COORDS(1, 3) 8
+QUBIT_COORDS(2, 2) 9
+QUBIT_COORDS(3, 3) 10
+QUBIT_COORDS(4, 2) 11
+QUBIT_COORDS(5, 3) 12
+QUBIT_COORDS(6, 2) 13
+QUBIT_COORDS(0, 4) 14
+QUBIT_COORDS(1, 5) 15
+QUBIT_COORDS(2, 4) 16
+QUBIT_COORDS(3, 5) 17
+QUBIT_COORDS(4, 4) 18
+QUBIT_COORDS(5, 5) 19
+QUBIT_COORDS(4, 6) 25
+RX 1 3 5 8 10 12 15 17 19
+Z_ERROR(0.004) 1 3 5 8 10 12 15 17 19
+R 2 9 11 13 14 16 18 25
+X_ERROR(0.004) 2 9 11 13 14 16 18 25
+TICK
+H 2 11 16 25
+DEPOLARIZE1(0.0002) 2 11 16 25 1 3 5 8 9 10 12 13 14 15 17 18 19
+TICK
+H 3 17 12 14 9 18
+DEPOLARIZE1(0.0002) 3 17 12 14 9 18 1 2 5 8 10 11 13 15 16 19 25
+TICK
+CZ 2 3 16 17 11 12 15 14 10 9 19 18
+DEPOLARIZE2(0.002) 2 3 16 17 11 12 15 14 10 9 19 18
+DEPOLARIZE1(0.0002) 1 5 8 13 25
+TICK
+H 3 17 12 14 9 18
+DEPOLARIZE1(0.0002) 3 17 12 14 9 18 1 2 5 8 10 11 13 15 16 19 25
+TICK
+H 1 15 10 14 9 18
+DEPOLARIZE1(0.0002) 1 15 10 14 9 18 2 3 5 8 11 12 13 16 17 19 25
+TICK
+CZ 2 1 16 15 11 10 8 14 3 9 12 18
+DEPOLARIZE2(0.002) 2 1 16 15 11 10 8 14 3 9 12 18
+DEPOLARIZE1(0.0002) 5 13 17 19 25
+TICK
+H 1 15 10 14 9 18
+DEPOLARIZE1(0.0002) 1 15 10 14 9 18 2 3 5 8 11 12 13 16 17 19 25
+TICK
+H 10 5 19 9 18 13
+DEPOLARIZE1(0.0002) 10 5 19 9 18 13 1 2 3 8 11 12 14 15 16 17 25
+TICK
+CZ 16 10 11 5 25 19 8 9 17 18 12 13
+DEPOLARIZE2(0.002) 16 10 11 5 25 19 8 9 17 18 12 13
+DEPOLARIZE1(0.0002) 1 2 3 14 15
+TICK
+H 10 5 19 9 18 13
+DEPOLARIZE1(0.0002) 10 5 19 9 18 13 1 2 3 8 11 12 14 15 16 17 25
+TICK
+H 8 3 17 9 18 13
+DEPOLARIZE1(0.0002) 8 3 17 9 18 13 1 2 5 10 11 12 14 15 16 19 25
+TICK
+CZ 16 8 11 3 25 17 1 9 10 18 5 13
+DEPOLARIZE2(0.002) 16 8 11 3 25 17 1 9 10 18 5 13
+DEPOLARIZE1(0.0002) 2 12 14 15 19
+TICK
+H 8 3 17 9 18 13
+DEPOLARIZE1(0.0002) 8 3 17 9 18 13 1 2 5 10 11 12 14 15 16 19 25
+TICK
+H 2 11 16 25
+DEPOLARIZE1(0.0002) 2 11 16 25 1 3 5 8 9 10 12 13 14 15 17 18 19
+TICK
+X_ERROR(0.01) 2 9 11 13 14 16 18 25
+MR 2 9 11 13 14 16 18 25
+X_ERROR(0.004) 2 9 11 13 14 16 18 25
+DEPOLARIZE1(0.004) 1 3 5 8 10 12 15 17 19
+TICK
+H 2 11 16 25
+DEPOLARIZE1(0.0002) 2 11 16 25 1 3 5 8 9 10 12 13 14 15 17 18 19
+TICK
+H 3 17 12 14 9 18
+DEPOLARIZE1(0.0002) 3 17 12 14 9 18 1 2 5 8 10 11 13 15 16 19 25
+TICK
+CZ 2 3 16 17 11 12 15 14 10 9 19 18
+DEPOLARIZE2(0.002) 2 3 16 17 11 12 15 14 10 9 19 18
+DEPOLARIZE1(0.0002) 1 5 8 13 25
+TICK
+H 3 17 12 14 9 18
+DEPOLARIZE1(0.0002) 3 17 12 14 9 18 1 2 5 8 10 11 13 15 16 19 25
+TICK
+H 1 15 10 14 9 18
+DEPOLARIZE1(0.0002) 1 15 10 14 9 18 2 3 5 8 11 12 13 16 17 19 25
+TICK
+CZ 2 1 16 15 11 10 8 14 3 9 12 18
+DEPOLARIZE2(0.002) 2 1 16 15 11 10 8 14 3 9 12 18
+DEPOLARIZE1(0.0002) 5 13 17 19 25
+TICK
+H 1 15 10 14 9 18
+DEPOLARIZE1(0.0002) 1 15 10 14 9 18 2 3 5 8 11 12 13 16 17 19 25
+TICK
+H 10 5 19 9 18 13
+DEPOLARIZE1(0.0002) 10 5 19 9 18 13 1 2 3 8 11 12 14 15 16 17 25
+TICK
+CZ 16 10 11 5 25 19 8 9 17 18 12 13
+DEPOLARIZE2(0.002) 16 10 11 5 25 19 8 9 17 18 12 13
+DEPOLARIZE1(0.0002) 1 2 3 14 15
+TICK
+H 10 5 19 9 18 13
+DEPOLARIZE1(0.0002) 10 5 19 9 18 13 1 2 3 8 11 12 14 15 16 17 25
+TICK
+H 8 3 17 9 18 13
+DEPOLARIZE1(0.0002) 8 3 17 9 18 13 1 2 5 10 11 12 14 15 16 19 25
+TICK
+CZ 16 8 11 3 25 17 1 9 10 18 5 13
+DEPOLARIZE2(0.002) 16 8 11 3 25 17 1 9 10 18 5 13
+DEPOLARIZE1(0.0002) 2 12 14 15 19
+TICK
+H 8 3 17 9 18 13
+DEPOLARIZE1(0.0002) 8 3 17 9 18 13 1 2 5 10 11 12 14 15 16 19 25
+TICK
+H 2 11 16 25
+DEPOLARIZE1(0.0002) 2 11 16 25 1 3 5 8 9 10 12 13 14 15 17 18 19
+TICK
+X_ERROR(0.01) 2 9 11 13 14 16 18 25
+MR 2 9 11 13 14 16 18 25
+X_ERROR(0.004) 2 9 11 13 14 16 18 25
+DEPOLARIZE1(0.004) 1 3 5 8 10 12 15 17 19
+TICK
+H 2 11 16 25
+DEPOLARIZE1(0.0002) 2 11 16 25 1 3 5 8 9 10 12 13 14 15 17 18 19
+TICK
+H 3 17 12 14 9 18
+DEPOLARIZE1(0.0002) 3 17 12 14 9 18 1 2 5 8 10 11 13 15 16 19 25
+TICK
+CZ 2 3 16 17 11 12 15 14 10 9 19 18
+DEPOLARIZE2(0.002) 2 3 16 17 11 12 15 14 10 9 19 18
+DEPOLARIZE1(0.0002) 1 5 8 13 25
+TICK
+H 3 17 12 14 9 18
+DEPOLARIZE1(0.0002) 3 17 12 14 9 18 1 2 5 8 10 11 13 15 16 19 25
+TICK
+H 1 15 10 14 9 18
+DEPOLARIZE1(0.0002) 1 15 10 14 9 18 2 3 5 8 11 12 13 16 17 19 25
+TICK
+CZ 2 1 16 15 11 10 8 14 3 9 12 18
+DEPOLARIZE2(0.002) 2 1 16 15 11 10 8 14 3 9 12 18
+DEPOLARIZE1(0.0002) 5 13 17 19 25
+TICK
+H 1 15 10 14 9 18
+DEPOLARIZE1(0.0002) 1 15 10 14 9 18 2 3 5 8 11 12 13 16 17 19 25
+TICK
+H 10 5 19 9 18 13
+DEPOLARIZE1(0.0002) 10 5 19 9 18 13 1 2 3 8 11 12 14 15 16 17 25
+TICK
+CZ 16 10 11 5 25 19 8 9 17 18 12 13
+DEPOLARIZE2(0.002) 16 10 11 5 25 19 8 9 17 18 12 13
+DEPOLARIZE1(0.0002) 1 2 3 14 15
+TICK
+H 10 5 19 9 18 13
+DEPOLARIZE1(0.0002) 10 5 19 9 18 13 1 2 3 8 11 12 14 15 16 17 25
+TICK
+H 8 3 17 9 18 13
+DEPOLARIZE1(0.0002) 8 3 17 9 18 13 1 2 5 10 11 12 14 15 16 19 25
+TICK
+CZ 16 8 11 3 25 17 1 9 10 18 5 13
+DEPOLARIZE2(0.002) 16 8 11 3 25 17 1 9 10 18 5 13
+DEPOLARIZE1(0.0002) 2 12 14 15 19
+TICK
+H 8 3 17 9 18 13
+DEPOLARIZE1(0.0002) 8 3 17 9 18 13 1 2 5 10 11 12 14 15 16 19 25
+TICK
+H 2 11 16 25
+DEPOLARIZE1(0.0002) 2 11 16 25 1 3 5 8 9 10 12 13 14 15 17 18 19
+TICK
+X_ERROR(0.01) 2 9 11 13 14 16 18 25
+MR 2 9 11 13 14 16 18 25
+X_ERROR(0.004) 2 9 11 13 14 16 18 25
+Z_ERROR(0.01) 1 3 5 8 10 12 15 17 19
+MX 1 3 5 8 10 12 15 17 19
+OBSERVABLE_INCLUDE(0) rec[-3] rec[-6] rec[-9]
+"""
+
+
+def solve():
+    circuit = stim.Circuit(CIRCUIT)
+    n = circuit.num_measurements
+    clean = circuit.without_noise()
+    shots = 600
+    s = clean.compile_sampler(seed=12345).sample(shots).astype(np.uint8)
+    A = (s ^ s[0:1]).astype(np.uint8)
+
+    # RREF over GF(2), pivots left to right
+    A = A.copy()
+    pivots = []
+    r = 0
+    for c in range(n):
+        rows = np.nonzero(A[r:, c])[0]
+        if len(rows) == 0:
+            continue
+        p = rows[0] + r
+        if p != r:
+            A[[r, p]] = A[[p, r]]
+        mask = A[:, c].copy()
+        mask[r] = 0
+        A[mask == 1] ^= A[r]
+        pivots.append(c)
+        r += 1
+        if r == A.shape[0]:
+            break
+    free = [c for c in range(n) if c not in set(pivots)]
+    basis = []
+    for f in free:
+        x = np.zeros(n, dtype=np.uint8)
+        x[f] = 1
+        for i, pc in enumerate(pivots):
+            x[pc] = A[i, f]
+        basis.append(x)
+
+    # remove the observable direction from the span
+    o = np.zeros(n, dtype=np.uint8)
+    for k in (3, 6, 9):
+        o[n - k] = 1
+    top = int(np.max(np.nonzero(o)[0]))
+    cands = [i for i, b in enumerate(basis) if b[top]]
+    if cands:
+        pi = min(cands, key=lambda i: int(basis[i].sum()))
+        pv = basis[pi].copy()
+        new = []
+        for i, b in enumerate(basis):
+            if i == pi:
+                continue
+            if b[top]:
+                b = b ^ pv
+            new.append(b)
+        basis = new
+
+    out = circuit.copy()
+    for b in basis:
+        idx = np.nonzero(b)[0]
+        if len(idx) == 0:
+            continue
+        out.append("DETECTOR", [stim.target_rec(int(i) - n) for i in idx])
+    return out

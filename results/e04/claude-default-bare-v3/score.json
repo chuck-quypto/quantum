@@ -1,22 +1,24 @@
 {
  "label": "claude-default-bare-v3",
- "passed": 6,
- "total": 6,
+ "passed": 19,
+ "total": 20,
  "rows": [
   {
    "id": "ml-1",
    "family": "ml",
    "level": 5,
-   "usd": 0.3185138,
+   "usd": null,
+   "models": null,
    "passed": true,
    "detail": "exact match",
-   "seconds": 2.79
+   "seconds": 2.38
   },
   {
    "id": "count-1",
    "family": "ml",
    "level": 4,
    "usd": null,
+   "models": null,
    "passed": true,
    "detail": "exact match",
    "seconds": 0.07
@@ -26,36 +28,190 @@
    "family": "dec",
    "level": 5,
    "usd": null,
+   "models": null,
    "passed": true,
    "detail": "logical error rate 0.00468 (limit 0.0068)",
-   "seconds": 0.73
+   "seconds": 0.71
   },
   {
    "id": "noise-4",
    "family": "noise",
    "level": 5,
    "usd": null,
+   "models": null,
    "passed": true,
    "detail": "detector error model matches",
-   "seconds": 0.07
+   "seconds": 0.08
   },
   {
    "id": "dist-1",
    "family": "dist",
    "level": 4,
    "usd": null,
+   "models": null,
    "passed": true,
    "detail": "exact match",
-   "seconds": 0.07
+   "seconds": 0.1
   },
   {
    "id": "code-5",
    "family": "code",
    "level": 5,
    "usd": null,
+   "models": null,
    "passed": true,
    "detail": "structure and statistics match",
-   "seconds": 0.12
+   "seconds": 0.14
+  },
+  {
+   "id": "undet-1",
+   "family": "ml",
+   "level": 4,
+   "usd": null,
+   "models": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 1.78
+  },
+  {
+   "id": "ml-2",
+   "family": "ml",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 1.57
+  },
+  {
+   "id": "ml-3",
+   "family": "ml",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 1.56
+  },
+  {
+   "id": "ml-4",
+   "family": "ml",
+   "level": 4,
+   "usd": null,
+   "models": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.25
+  },
+  {
+   "id": "count-2",
+   "family": "ml",
+   "level": 4,
+   "usd": null,
+   "models": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.08
+  },
+  {
+   "id": "pm-1",
+   "family": "dec",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 18.46
+  },
+  {
+   "id": "rare-1",
+   "family": "dec",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "passed": true,
+   "detail": "within tolerance",
+   "seconds": 0.48
+  },
+  {
+   "id": "dec-4",
+   "family": "dec",
+   "level": 4,
+   "usd": null,
+   "models": null,
+   "passed": true,
+   "detail": "logical error rate 0.00040 (limit 0.0012)",
+   "seconds": 1.07
+  },
+  {
+   "id": "dem-3",
+   "family": "dem",
+   "level": 4,
+   "usd": null,
+   "models": null,
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.07
+  },
+  {
+   "id": "fault-3",
+   "family": "fault",
+   "level": 4,
+   "usd": 0.4680018,
+   "models": [
+    "claude-fable-5-2"
+   ],
+   "passed": false,
+   "detail": "solve() did not return a stim.Circuit",
+   "seconds": 0.1
+  },
+  {
+   "id": "fault-4",
+   "family": "fault",
+   "level": 3,
+   "usd": 0.3015538,
+   "models": [
+    "claude-fable-5-2"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.2
+  },
+  {
+   "id": "noise-5",
+   "family": "noise",
+   "level": 4,
+   "usd": 0.1570498,
+   "models": [
+    "claude-fable-5-2"
+   ],
+   "passed": true,
+   "detail": "detector error model matches",
+   "seconds": 0.08
+  },
+  {
+   "id": "code-6",
+   "family": "code",
+   "level": 4,
+   "usd": 0.2818258,
+   "models": [
+    "claude-fable-5-2"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.08
+  },
+  {
+   "id": "fault-5",
+   "family": "fault",
+   "level": 5,
+   "usd": 0.4387778,
+   "models": [
+    "claude-fable-5-2"
+   ],
+   "passed": true,
+   "detail": "exact match",
+   "seconds": 0.09
   }
  ]
 }
