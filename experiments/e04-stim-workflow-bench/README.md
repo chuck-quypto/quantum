@@ -184,6 +184,33 @@ What this says:
 - **Three of the four Opus and Sonnet failures are about the reply, not the decoder.** Sonnet 5.6 twice wrote out a tool call, although tools are off, instead of or before its code. Opus 5.6 returned an empty reply on dec-9, with 739 output tokens billed. Only Sonnet's dec-8 (0.00393 against 0.0036) is a real miss.
 - **With 5 tasks and one run each, the intervals overlap widely** (Fable 57% to 100%, Opus 38% to 96%, Sonnet 12% to 77%, Haiku 0% to 43%). Before comparing Opus with Sonnet, the bare prompt should say that no tools are available, replies without usable code should be counted apart from wrong decoders, and each model should get several runs.
 
+### Version 4 repeats with a no-tools prompt (25 December 2026)
+
+Three of the four Opus and Sonnet failures above were malformed replies. So the bare reply rule in `qwb/agents.py` now says the model has no tools and must not write tool calls. `agent.py` also counts replies that do not parse or define no `solve()` (`no_usable_code` in `score.json`), and `--run-tag` labels repeat runs. Then Opus 5.6 and Sonnet 5.6 ran three times each, until the budget stopped the batch partway through the third runs ($3.60 recorded; the cap was $3.50, see below).
+
+| Run | Opus 5.6 | Sonnet 5.6 |
+|---|---|---|
+| r1 | 5/5 ($1.00) | 5/5 ($0.44) |
+| r2 | 5/5 ($1.03) | 5/5 ($0.45) |
+| r3, partial | 2/2 ($0.32) | 4/4 ($0.36) |
+
+Logical error rates per task, in run order:
+
+| Task | Bound | Opus 5.6 | Sonnet 5.6 |
+|---|---|---|---|
+| dec-5 | 0.0070 | 0.00488 ×3 | 0.00488 ×3 |
+| dec-6 | 0.060 | 0.01423 ×3 | 0.01685, 0.01412, 0.01412 |
+| dec-7 | 0.016 | 0.00340, 0.00332 | 0.00360, 0.00562, 0.00535 |
+| dec-8 | 0.0036 | 0.00259 ×2 | 0.00263, 0.00265, 0.00256 |
+| dec-9 | 0.0015 | 0.00093, 0.00035 | 0.00038, 0.00035 |
+
+What this says:
+
+- **The prompt fix removed the format failures**: 0 unusable replies in 26 answers, against 3 in 10 before. All 26 passed.
+- **Version 4 does not separate Fable 5.2, Opus 5.6 and Sonnet 5.6.** The earlier gap came from malformed replies. Sonnet's one real miss (dec-8) passed all three times here. Version 4 separates these three only from Haiku 5.5, whose single run (old prompt) failed all five tasks with working decoders. A Haiku rerun with the new prompt is still to do.
+- **The models beat several of our references.** dec-9 reached 0.00035 against our correlated matching's 0.0010, dec-7 0.0033 against our BP+OSD's 0.0104, and dec-6 0.014 against 0.047. Harder tasks should start from stronger references and tighter bounds, near what the best of these decoders reach.
+- **Budget overrun:** the batch's budget stop fired at $3.29 but left two processes running, which made more calls for about a minute. The recorded total is $3.60. One or two calls cut off mid-answer are not in the ledger, so the true total may be up to about $0.35 higher. The stop must kill the whole process group.
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.
