@@ -1,0 +1,34 @@
+{
+ "label": "claude-claude-sonnet-5-6-bare-v6-r1",
+ "passed": 2,
+ "total": 2,
+ "no_usable_code": 0,
+ "rows": [
+  {
+   "id": "dec-10",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.1284149,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00062 (limit 0.0012)",
+   "seconds": 577.23
+  },
+  {
+   "id": "dec-11",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.09030289999999999,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00025 (limit 0.0015)",
+   "seconds": 119.58
+  }
+ ]
+}

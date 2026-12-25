@@ -1,0 +1,47 @@
+{
+ "label": "claude-claude-opus-5-6-bare-v5-r1",
+ "passed": 3,
+ "total": 3,
+ "no_usable_code": 0,
+ "rows": [
+  {
+   "id": "dec-6t",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.22241380000000005,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.01400 (limit 0.015)",
+   "seconds": 1.41
+  },
+  {
+   "id": "dec-7t",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.3658418,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00297 (limit 0.0042)",
+   "seconds": 346.14
+  },
+  {
+   "id": "dec-9t",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.4311578,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00034 (limit 0.0006)",
+   "seconds": 44.22
+  }
+ ]
+}
