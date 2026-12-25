@@ -16,8 +16,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shlex
+import signal
 import subprocess
 import sys
 import time
@@ -91,12 +93,31 @@ def prompt_for(task: str, archive: list[dict], failures: list[str]) -> str:
     return "\n\n".join(parts)
 
 
+def run_group(cmd: list[str], prompt: str, timeout: float) -> subprocess.CompletedProcess:
+    """subprocess.run, but the proposer's whole process group is killed when the call ends for any reason.
+
+    The Gemini CLI relaunches itself as a child, so killing only the first process on a timeout would leave
+    the real one running and using quota.
+    """
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            start_new_session=True)
+    try:
+        out, err = proc.communicate(prompt, timeout=timeout)
+        return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
+    finally:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait()
+
+
 def call(proposer: str, prompt: str, timeout: float) -> tuple[str, dict]:
     if proposer == "mock":
         return MOCK, {}
     cmd = PRESETS.get(proposer, proposer)
     try:
-        proc = subprocess.run(shlex.split(cmd), input=prompt, capture_output=True, text=True, timeout=timeout)
+        proc = run_group(shlex.split(cmd), prompt, timeout)
     except subprocess.TimeoutExpired:
         # Not the model's answer: record the round as empty instead of crashing the whole run (18 Dec 2026).
         return "", {"timeout": True}
@@ -145,6 +166,7 @@ def main() -> None:
     ap.add_argument("--stop-on-empty", action="store_true",
                     help="stop (exit 3) after a round that returned nothing and cost $0, e.g. a usage limit")
     a = ap.parse_args()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so a stop also runs run_group's cleanup
 
     run_id = time.strftime("%Y%m%d-%H%M%S") + f"-{a.task}-{(a.label or a.proposer).split()[0]}"
     out = REPO / "results" / "e01" / run_id
