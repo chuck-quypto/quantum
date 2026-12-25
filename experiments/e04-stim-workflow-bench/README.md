@@ -265,6 +265,20 @@ What this says:
 - **Pass counts no longer separate the top models; error rate and cost do.** Sonnet 5.6 matched Opus 5.6 for about 30% of the cost, and Fable 5.2 cost four times Opus for worse rates.
 - **Grading hardware matters for decoders that watch the clock.** Grade one answer at a time on the promised number of physical cores, and record the CPU with each score. `qwb/sandbox.py` now also kills a candidate's worker processes when grading ends or times out, so a timed-out decoder cannot slow the next one.
 
+### Graded score for versions 5 and 6 (25 December 2026)
+
+Pass or fail no longer separates the top three models, so `graded.py` scores the answers already collected (no new model calls). Each answer's score is its error rate divided by the reference decoder's (1.0 matches the reference; lower is better). Cost comes from the ledger, and a re-grade on the promised hardware replaces the original row. Output: `results/e04/graded-v5-v6.json`.
+
+| Model | v5 geometric mean (worst) | v5 cost per answer | v6 geometric mean (worst) | v6 cost per answer |
+|---|---|---|---|---|
+| Sonnet 5.6 | 0.98 (1.00) | $0.12 | 1.01 (1.07) | $0.12 |
+| Opus 5.6 | 0.98 (1.00) | $0.31 | 1.06 (1.20) | $0.42 |
+| Fable 5.2 | 0.99 (1.00), 3 answers | $1.14 | 2.17 (4.72) | $1.74 |
+
+On version 5, all three sit at the reference: those settings are solved. On version 6, Sonnet and Opus stay at Tesseract's level, while Fable's answers average twice its error rate. The 4.72 is the clock-adaptive decoder re-graded on 4 physical cores. Sonnet gives the best rate per dollar on both, at about a third of Opus's cost and a fourteenth of Fable's.
+
+Treat the small ratio differences as noise. dec-11's reference makes only about 10 errors on 40,000 shots, so 1.0 against 1.2 is 10 errors against 12. Only Fable's version 6 gap (about 2× on dec-10 in both runs, 4.7× on one dec-11 answer) is clearly larger than sampling noise.
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.
