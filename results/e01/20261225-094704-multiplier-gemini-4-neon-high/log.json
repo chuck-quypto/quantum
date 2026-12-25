@@ -1,0 +1,42 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 44268,
+    "best": 44268,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 35553,
+    "tokens_out": 128780,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  },
+  {
+    "round": 1,
+    "correct": true,
+    "score": 27261,
+    "best": 27261,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 52365,
+    "tokens_out": 250602,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  },
+  {
+    "round": 2,
+    "correct": false,
+    "score": null,
+    "best": 27261,
+    "reason": "proposer timed out",
+    "timeout": true
+  }
+]

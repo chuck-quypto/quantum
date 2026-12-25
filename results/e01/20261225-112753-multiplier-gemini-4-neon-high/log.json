@@ -1,0 +1,18 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 26436,
+    "best": 26436,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 40668,
+    "tokens_out": 255300,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  }
+]

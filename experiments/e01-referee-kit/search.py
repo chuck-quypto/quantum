@@ -16,8 +16,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shlex
+import signal
 import subprocess
 import sys
 import time
@@ -46,7 +48,9 @@ c.and_uncompute(a, b, t)             # t must equal a AND b; resets t to 0; cost
 PRESETS = {
     # Tools are disabled so the model can only answer with code. JSON output carries usage and cost.
     "claude": 'claude -p --output-format json --tools "" --strict-mcp-config',
-    "gemini": "gemini -p",
+    # Gemini CLI headless mode. -p needs an argument; the prompt itself comes on stdin. Pin the model with
+    # a custom proposer string such as 'gemini -p "" --output-format json -m gemini-2.5-pro'.
+    "gemini": 'gemini -p "" --output-format json',
 }
 
 MOCK = '''```python
@@ -89,12 +93,31 @@ def prompt_for(task: str, archive: list[dict], failures: list[str]) -> str:
     return "\n\n".join(parts)
 
 
+def run_group(cmd: list[str], prompt: str, timeout: float) -> subprocess.CompletedProcess:
+    """subprocess.run, but the proposer's whole process group is killed when the call ends for any reason.
+
+    The Gemini CLI relaunches itself as a child, so killing only the first process on a timeout would leave
+    the real one running and using quota.
+    """
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            start_new_session=True)
+    try:
+        out, err = proc.communicate(prompt, timeout=timeout)
+        return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
+    finally:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait()
+
+
 def call(proposer: str, prompt: str, timeout: float) -> tuple[str, dict]:
     if proposer == "mock":
         return MOCK, {}
     cmd = PRESETS.get(proposer, proposer)
     try:
-        proc = subprocess.run(shlex.split(cmd), input=prompt, capture_output=True, text=True, timeout=timeout)
+        proc = run_group(shlex.split(cmd), prompt, timeout)
     except subprocess.TimeoutExpired:
         # Not the model's answer: record the round as empty instead of crashing the whole run (18 Dec 2026).
         return "", {"timeout": True}
@@ -107,8 +130,22 @@ def call(proposer: str, prompt: str, timeout: float) -> tuple[str, dict]:
                  "tokens_in": u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0)
                  + u.get("cache_creation_input_tokens", 0),
                  "tokens_out": u.get("output_tokens", 0)}
+        if "response" in env and "result" not in env:  # Gemini CLI's JSON envelope
+            text = env.get("response") or ""
+            models = (env.get("stats") or {}).get("models") or {}
+            toks = [m.get("tokens") or {} for m in models.values()]
+            usage = {"usd": 0.0,  # covered by the Google plan; the CLI reports no price
+                     "tokens_in": sum(t.get("prompt", 0) for t in toks),
+                     "tokens_out": sum(t.get("candidates", 0) + t.get("thoughts", 0) for t in toks),
+                     "models": sorted(models)}
+            if env.get("tool_attempts"):  # agy_proposer.py: calls the model tried and the wrapper denied
+                usage["tool_attempts"] = env["tool_attempts"]
+            if env.get("error"):
+                usage["error"] = str(env["error"])[:300]
     except (json.JSONDecodeError, AttributeError):
         pass
+    if proc.returncode and not text:
+        usage.setdefault("error", f"exit {proc.returncode}: {proc.stderr.strip()[-300:]}")
     return text, usage
 
 
@@ -130,7 +167,10 @@ def main() -> None:
                     help="stop before a round that could take this run past this spend")
     ap.add_argument("--stop-on-empty", action="store_true",
                     help="stop (exit 3) after a round that returned nothing and cost $0, e.g. a usage limit")
+    ap.add_argument("--max-prompt-bytes", type=int, default=None,
+                    help="show fewer earlier candidates if the prompt is longer than this (agy cuts messages at ~190 KB)")
     a = ap.parse_args()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so a stop also runs run_group's cleanup
 
     run_id = time.strftime("%Y%m%d-%H%M%S") + f"-{a.task}-{(a.label or a.proposer).split()[0]}"
     out = REPO / "results" / "e01" / run_id
@@ -161,10 +201,18 @@ def main() -> None:
             status = 4
             break
         t0 = time.perf_counter()
-        reply, usage = call(a.proposer, prompt_for(a.task, archive, failures), a.timeout)
+        shown = archive[:3]
+        prompt = prompt_for(a.task, shown, failures)
+        while a.max_prompt_bytes and len(shown) > 1 and len(prompt.encode()) > a.max_prompt_bytes:
+            shown = shown[:-1]  # drop the weakest example rather than let the CLI cut off the instructions
+            prompt = prompt_for(a.task, shown, failures)
+        reply, usage = call(a.proposer, prompt, a.timeout)
+        usage |= {"prompt_bytes": len(prompt.encode()), "examples_shown": len(shown)}
         code = extract_code(reply)
         cand = out / f"round{r:03d}.py"
-        verdict = {"correct": False, "reason": "proposer timed out" if usage.get("timeout") else "no build() in reply"}
+        reason = ("proposer timed out" if usage.get("timeout") else
+                  f"proposer error: {usage['error']}" if usage.get("error") else "no build() in reply")
+        verdict = {"correct": False, "reason": reason}
         if code:
             cand.write_text(code)
             verdict = referee(cand, a.task)
@@ -180,13 +228,15 @@ def main() -> None:
         ledger.add(Entry(experiment="e01", run=f"{run_id}:r{r}", model=a.label or a.proposer,
                          tokens_in=int(usage.get("tokens_in", 0)), tokens_out=int(usage.get("tokens_out", 0)),
                          usd=float(usage.get("usd", 0.0)), wall_seconds=round(time.perf_counter() - t0, 2),
-                         note=f"{a.task} score={verdict.get('score')}"))
+                         note=f"{a.task} score={verdict.get('score')}"
+                         + (f" models={','.join(usage['models'])}" if usage.get("models") else "")))
         usd = float(usage.get("usd", 0.0))
         spent, dearest = spent + usd, max(dearest, usd)
         print(f"round {r}: correct={verdict['correct']} score={verdict.get('score')} best={best} "
               f"usd={usd:.2f}", flush=True)
         save()
-        if a.stop_on_empty and not code and usd == 0.0:
+        # A usage limit or sign-in failure: an error, or nothing generated at $0 (Gemini always reports $0).
+        if a.stop_on_empty and not code and (usage.get("error") or (usd == 0.0 and not usage.get("tokens_out"))):
             print(f"empty round {r} at $0; stopping. rounds done: {r}", flush=True)
             status = 3
             break

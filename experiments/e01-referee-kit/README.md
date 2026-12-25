@@ -101,10 +101,39 @@ What this shows:
 
 Results: `results/e01/20261218-{094801,115120}-multiplier-claude-default/` and `results/e01/20261218-122637-qrom-claude-default/`.
 
+### Second proposer: Gemini Neon (25 December 2026)
+
+Four rounds on each of the five version 2 tasks with `gemini-4-neon-high` through `agy_proposer.py`, seeded with the same baselines as the first Claude search. It ran on a Google plan, so there is no dollar cost; the 20 rounds and some setup tests used about 16% of the weekly allowance. The best circuit per task from each model was re-checked with `evaluate.py` afterwards, and every score matched.
+
+| Task | Baseline | Gemini by round | Claude after 4 rounds | Claude best | Gemini Toffoli / qubits at the largest n | Claude best, same n | Gemini tokens in / out |
+|---|---|---|---|---|---|---|---|
+| multiplier | 54,656 | 44,268; 27,261; timed out; 26,436 | 27,261 | **25,345** (8 rounds) | 302 / 77 (n = 16) | 301 / 74 | 129k / 635k |
+| square | 43,864 | 13,200; 13,128; 12,249; **11,602** | 13,200 | 13,200 (4 rounds) | 190 / 55 (n = 16) | 249 / 48 | 207k / 700k |
+| lookup | 254,912 | 4,060; 2,105; 1,703; **1,277** | 2,432 | 2,432 (4 rounds) | 43 / 23 (n = 10) | 40 / 50 | 364k / 791k |
+| majority | 17,270 | 2,058 four times | 2,058 | 2,058 (4 rounds) | 31 / 63 (n = 32) | 31 / 63 | 156k / 419k |
+| qrom | 254,912 | 10,070; 8,939; 8,600; **8,151** | 10,674 | 8,788 (10 rounds) | 151 / 51 (n = 10) | 140 / 59 | 310k / 644k |
+
+What this shows:
+
+- **After the same four rounds, Gemini is ahead on four tasks and level on majority.** Against Claude's best at any number of rounds it leads on three (square, lookup, qrom) and trails on the multiplier. This is one run per model, so it does not say which model is better in general.
+- **Square is the clearest gain**: 59 fewer Toffolis at n = 16 for 7 more qubits, from radix-4 Booth squaring. On qrom and lookup, Gemini uses slightly more Toffolis and fewer qubits than Claude.
+- **Lookup is still not a lookup.** Both models compute the table's formula (see the flaw note above); qrom is the fair test.
+- **Majority looks finished for this score**: both models gave the same 31 / 63 circuit cost in every round.
+- **Square, lookup and qrom were still improving in the last round**, so four rounds did not reach a plateau.
+
+Differences from the Claude runs:
+
+- `agy` adds about 16,000 tokens of its own system prompt to each call, and a denied tool call adds another turn. Gemini tried one command in each of its 19 answered rounds, and every one was denied.
+- The Claude runs used that day's default model, not a pinned one.
+- The multiplier's third round hit the 45-minute limit; its tokens are not in the totals. The multiplier's fourth round, run after a restart, saw only the best earlier answer and the baseline.
+- One lookup call failed before reaching the model, because the prompt was too long for a command-line argument. It was rerun and is not counted as a round. Prompts are now streamed and capped at 180 KB by leaving out the weakest earlier example; `log.json` records `prompt_bytes` and `examples_shown` from then on.
+
+Results: `results/e01/20261225-*-gemini-4-neon-high/`.
+
 ## What is next
 
 1. Repeat runs, to see how much one search varies. Low-precision arcsin, which ties this to E2, is still open. More rounds on these tasks with this proposer are unlikely to pay.
-2. A second proposer (Gemini) on the same tasks, three or more runs each, to compare cost per verified improvement.
+2. Two or more further runs per model (Gemini has one, above), to compare cost per verified improvement. Gemini runs through `agy_proposer.py` (Antigravity CLI on a Google plan, every tool denied). `agy` adds about 16,000 tokens of its own system prompt to each call, so token counts are not directly comparable with the Claude runs.
 3. A score that charges for CNOT depth, to see how the answers change.
 
 ## Run it

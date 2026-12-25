@@ -1,0 +1,20 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 1277,
+    "best": 1277,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 163834,
+    "tokens_out": 221035,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ],
+    "prompt_bytes": 165726,
+    "examples_shown": 2
+  }
+]
