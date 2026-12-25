@@ -223,6 +223,19 @@ Version 4 no longer separates Fable 5.2, Opus 5.6 and Sonnet 5.6, and their best
 
 dec-8 was not tightened. On a million shots the best decoders reach 0.00254, our fitted matching 0.00262 and the weakest passing answer 0.00293, too close for a fair bound. Time limits are 300 to 900 seconds, because the best decoders are slow (dec-9t's reference takes 81 seconds on 4 cloud cores). Self-test: 3/3 (about 2 minutes).
 
+### Version 5 score (25 December 2026)
+
+Two runs each, no-tools prompt, models pinned, each run with its own in-process budget share. $6.01 of a $7 cap. Fable's second run went $0.87 over its $1.60 share, because the stop estimates the next task from the dearest so far ($0.74) and dec-7t cost $1.74. The two stops left 3 of Fable's 6 tasks unasked.
+
+| Task | Bound | Fable 5.2 | Opus 5.6 | Sonnet 5.6 |
+|---|---|---|---|---|
+| dec-6t | 0.0150 | 0.01400 / 0.01400 | 0.01400 / 0.01400 | 0.01400 / 0.01400 |
+| dec-7t | 0.0042 | not asked / 0.00297 | 0.00297 / 0.00297 | 0.00300 / 0.00301 |
+| dec-9t | 0.0006 | not asked / not asked | 0.00034 / 0.00035 | 0.00034 / 0.00033 |
+| Cost per run | | $0.95, $2.47 | $1.02, $0.83 | $0.37, $0.37 |
+
+All 15 answers passed, with no unusable replies. All three models reach the reference decoders' rates to within sampling noise, which suggests these settings are solved close to optimally. Tighter bounds would not separate them. Cost does: a full pass cost $0.37 on Sonnet 5.6 and about $0.92 on Opus 5.6, and Fable's single answers cost $0.74 to $1.74. A version 6 that separates the top models needs another kind of difficulty: codes too large for near-optimal decoding to be practical, or a strict limit on decoding time.
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.
