@@ -30,6 +30,8 @@ hardware = ["qiskit-ibm-runtime>=0.45"]
 # MCP servers that give coding agents Qiskit tools and version-correct docs.
 agents = ["qiskit-mcp-servers[all]>=0.12"]
 notebooks = ["jupyterlab>=4.3", "matplotlib>=3.9"]
+# Tesseract search decoder (E4 version 6 references, E5 baselines). Only dev releases exist on PyPI, so it is pinned.
+decoders = ["tesseract-decoder==0.1.1.dev20261214041958"]
 dev = ["pytest>=8", "ruff>=0.8"]
 
 [project.urls]

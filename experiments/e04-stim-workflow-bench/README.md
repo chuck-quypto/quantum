@@ -236,6 +236,17 @@ Two runs each, no-tools prompt, models pinned, each run with its own in-process 
 
 All 15 answers passed, with no unusable replies. All three models reach the reference decoders' rates to within sampling noise, which suggests these settings are solved close to optimally. Tighter bounds would not separate them. Cost does: a full pass cost $0.37 on Sonnet 5.6 and about $0.92 on Opus 5.6, and Fable's single answers cost $0.74 to $1.74. A version 6 that separates the top models needs another kind of difficulty: codes too large for near-optimal decoding to be practical, or a strict limit on decoding time.
 
+## Version 6: distance-7 codes (25 December 2026)
+
+Version 5's settings turned out to be solved close to optimally by all three top models, with methods that work at distance 5: exact maximum likelihood, enumeration of low-weight explanations, beam search. Version 6 (`tasks_v6.py`, `run.py --suite v6`) moves to distance 7, where those methods stop scaling. Each bound sits between the Tesseract search decoder and the best standard tool. The reference uses `tesseract-decoder`, now an optional extra (`uv sync --extra decoders`, pinned because only dev releases exist on PyPI). The prompts do not mention it.
+
+| Task | Setting | Reference: Tesseract | Plausible wrong | Others measured | Bound | Shots |
+|---|---|---|---|---|---|---|
+| dec-10 | d=7 surface code, 7 rounds, data noise mostly Y (336 detectors) | 0.00058 | correlated matching 0.00289 | BP+OSD about 0.0016, matching 0.0089 | 0.0012 | 100,000 |
+| dec-11 | d=7 colour code, 7 rounds, p = 0.0015 (126 detectors) | 0.00025 | BP+OSD (order 7) 0.0038 | matching 0.066 | 0.0015 | 40,000 |
+
+Reference and plausible-wrong rates are on the checker's own shots. Rates under "Others measured" come from 20,000 shots or fewer. Self-test: 2/2 (about 25 minutes on 4 cloud cores). Time limits are 1,200 seconds; Tesseract needs about 5 minutes on 4 cloud cores for each task.
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.
