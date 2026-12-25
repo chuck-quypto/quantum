@@ -55,8 +55,7 @@ def main() -> None:
                 raise SystemExit(f"stopping, nothing recorded for {t.id}: {res.error}")
             usage = res.usage
             sol.write_text(res.code or "# no code returned\n")
-            if not res.code or "solve" not in res.code:  # keep the raw reply so a failure can be diagnosed
-                sol.with_suffix(".reply.txt").write_text(res.text or "")
+            sol.with_suffix(".reply.txt").write_text(res.text or "")  # the raw reply, to diagnose failures
             ledger.add(Entry(experiment="e04", run=f"{label}:{t.id}", model=f"{a.agent}:{a.model or 'default'}",
                              tokens_in=int(usage.get("tokens_in") or 0), tokens_out=int(usage.get("tokens_out") or 0),
                              usd=float(usage.get("usd") or 0), wall_seconds=res.seconds,
