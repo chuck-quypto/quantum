@@ -124,7 +124,7 @@ What this shows:
 Differences from the Claude runs:
 
 - `agy` adds about 16,000 tokens of its own system prompt to each call, and a denied tool call adds another turn. Gemini tried one command in each of its 19 answered rounds, and every one was denied.
-- The Claude runs used that day's default model, not a pinned one.
+- The Claude runs did not pin a model. The saved sessions show `claude-fable-5-2` at medium effort, while Gemini ran at high effort.
 - The multiplier's third round hit the 45-minute limit; its tokens are not in the totals. The multiplier's fourth round, run after a restart, saw only the best earlier answer and the baseline.
 - One lookup call failed before reaching the model, because the prompt was too long for a command-line argument. It was rerun and is not counted as a round. Prompts are now streamed and capped at 180 KB by leaving out the weakest earlier example; `log.json` records `prompt_bytes` and `examples_shown` from then on.
 
@@ -146,6 +146,21 @@ Square and qrom were still improving, so each got 4 more rounds with the same mo
 - This is still one search per model, and Claude has had only four rounds on square.
 
 Results: `results/e01/20261225-165522-{square,qrom}-gemini-4-neon-high/`.
+
+#### Four more Claude rounds on square (25 December 2026)
+
+To give both models 8 rounds on square, Claude (`claude-fable-5-2`, tools off) got 4 more, seeded with its own four earlier answers and run from an empty folder. Cost $1.32.
+
+| Model | Effort | Rounds 1 to 4 | Rounds 5 to 8 | Best: Toffoli / qubits at n = 16 |
+|---|---|---|---|---|
+| Gemini Neon | high | 13,200; 13,128; 12,249; 11,602 | 11,540; 8,496; 8,328; **7,944** | 148 / 48 |
+| Claude Fable 5.2 | medium | 14,640; 13,296; 13,200; 13,200 | 13,200 four times | 249 / 48 |
+
+- **Claude did not find Gemini's idea; it stopped searching.** All four replies are byte-for-byte copies of its earlier best file, with 230 to 620 thinking tokens each. Its first four rounds used 14,500 to 56,800. The same thing happened in the later qrom rounds on 18 December, three of which used under 1,600.
+- **The effort setting differs between the models, in every comparison in this section.** The saved sessions show that the answered 18 December rounds ran on `claude-fable-5-2` at medium effort, the Claude Code default here. Gemini ran as `gemini-4-neon-high`. So the gap on square may come from effort as much as from the model.
+- The fair next test is Claude at high effort. `search.py` could also reject a reply that repeats an earlier candidate, so that a copy does not count as a round.
+
+Results: `results/e01/20261225-184440-square-claude-fable-5-2/`.
 
 ## What is next
 

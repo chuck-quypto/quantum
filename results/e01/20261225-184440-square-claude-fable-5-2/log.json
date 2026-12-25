@@ -1,0 +1,50 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 13200,
+    "best": 13200,
+    "reason": null,
+    "usd": 0.48159379999999996,
+    "tokens_in": 19449,
+    "tokens_out": 4517,
+    "prompt_bytes": 23652,
+    "examples_shown": 3
+  },
+  {
+    "round": 1,
+    "correct": true,
+    "score": 13200,
+    "best": 13200,
+    "reason": null,
+    "usd": 0.4679894,
+    "tokens_in": 21324,
+    "tokens_out": 4698,
+    "prompt_bytes": 28025,
+    "examples_shown": 3
+  },
+  {
+    "round": 2,
+    "correct": true,
+    "score": 13200,
+    "best": 13200,
+    "reason": null,
+    "usd": 0.1766004,
+    "tokens_in": 21324,
+    "tokens_out": 4308,
+    "prompt_bytes": 28025,
+    "examples_shown": 3
+  },
+  {
+    "round": 3,
+    "correct": true,
+    "score": 13200,
+    "best": 13200,
+    "reason": null,
+    "usd": 0.1899204,
+    "tokens_in": 21324,
+    "tokens_out": 4641,
+    "prompt_bytes": 28025,
+    "examples_shown": 3
+  }
+]
