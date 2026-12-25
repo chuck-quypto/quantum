@@ -34,10 +34,12 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--suite", default="v1", choices=sorted(bench.SUITES))
+    ap.add_argument("--run-tag", default="", help="suffix for repeat runs, e.g. r2")
     a = ap.parse_args()
 
     task_defs, expected_path = bench.suite(a.suite)
-    label = f"{a.agent}-{a.model or 'default'}-{a.setup}" + ("" if a.suite == "v1" else f"-{a.suite}")
+    label = f"{a.agent}-{a.model or 'default'}-{a.setup}" + ("" if a.suite == "v1" else f"-{a.suite}") \
+        + (f"-{a.run_tag}" if a.run_tag else "")
     out = ROOT / "results" / "e04" / label
     out.mkdir(parents=True, exist_ok=True)
     expected = json.loads(expected_path.read_text())
@@ -62,12 +64,25 @@ def main() -> None:
                              note="models=" + ",".join(usage.get("models") or [])))
         g = bench.grade(t, sol.resolve(), expected)
         rows.append({"id": t.id, "family": t.family, "level": t.level, "usd": usage.get("usd"),
-                     "models": usage.get("models"), **g})
+                     "models": usage.get("models"), "no_usable_code": not usable(sol.read_text()), **g})
         print(f"{t.id:10} {'pass' if g['passed'] else 'fail'}  {str(g['detail'])[:90]}", flush=True)
     k, n = sum(r["passed"] for r in rows), len(rows)
     lo, hi = wilson(k, n)
-    print(f"{label}: passed {k}/{n} (95% interval {lo:.0%} to {hi:.0%})")
-    (out / "score.json").write_text(json.dumps({"label": label, "passed": k, "total": n, "rows": rows}, indent=1))
+    bad_reply = sum(r["no_usable_code"] for r in rows)
+    print(f"{label}: passed {k}/{n} (95% interval {lo:.0%} to {hi:.0%}); replies without usable code: {bad_reply}")
+    (out / "score.json").write_text(json.dumps({"label": label, "passed": k, "total": n, "no_usable_code": bad_reply,
+                                                "rows": rows}, indent=1))
+
+
+def usable(code: str) -> bool:
+    """A reply counts as usable code if it parses as Python and defines solve(); otherwise it is a format failure."""
+    import ast
+
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return False
+    return any(isinstance(n, ast.FunctionDef) and n.name == "solve" for n in tree.body)
 
 
 if __name__ == "__main__":

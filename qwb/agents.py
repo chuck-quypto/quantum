@@ -25,7 +25,8 @@ SETUPS = ("bare", "repair", "docs", "skills")
 
 DOCS_MCP = {"mcpServers": {"qiskit-docs": {"command": "qiskit-docs-mcp-server", "args": []}}}
 
-REPLY_RULE = "Reply with one Python code block containing the complete solution file and nothing else."
+REPLY_RULE = ("You have no tools in this session: do not write tool calls or invent their output. "
+              "Reply with one Python code block containing the complete solution file and nothing else.")
 FILE_RULE = ("Write the complete solution to solution.py in the current directory. You may run Python to test it; "
              "the `python` on PATH has the needed packages. Finish when solution.py is correct.")
 
