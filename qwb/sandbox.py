@@ -14,6 +14,8 @@ import textwrap
 from dataclasses import dataclass
 from pathlib import Path
 
+from qwb.agents import run_group
+
 
 @dataclass
 class RunResult:
@@ -60,8 +62,8 @@ def run_candidate(candidate: str | Path, harness: str | Path, args: dict | None 
         runner = Path(tmp) / "runner.py"
         runner.write_text(_RUNNER)
         try:
-            proc = subprocess.run([python, "-I", str(runner), str(candidate), str(harness), json.dumps(args or {})],
-                                  capture_output=True, text=True, timeout=timeout, cwd=tmp, env=_minimal_env(tmp))
+            proc = run_group([python, "-I", str(runner), str(candidate), str(harness), json.dumps(args or {})],
+                             "", timeout, cwd=tmp, env=_minimal_env(tmp))  # kills a decoder's workers too
         except subprocess.TimeoutExpired:
             return RunResult(ok=False, error=f"timeout after {timeout:.0f}s", seconds=timeout)
     marker = "__QWB_RESULT__"
