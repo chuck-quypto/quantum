@@ -211,6 +211,18 @@ What this says:
 - **The models beat several of our references.** dec-9 reached 0.00035 against our correlated matching's 0.0010, dec-7 0.0033 against our BP+OSD's 0.0104, and dec-6 0.014 against 0.047. Harder tasks should start from stronger references and tighter bounds, near what the best of these decoders reach.
 - **Budget overrun:** the batch's budget stop fired at $3.29 but left two processes running, which made more calls for about a minute. The recorded total is $3.60. One or two calls cut off mid-answer are not in the ledger, so the true total may be up to about $0.35 higher. The fix: `agent.py --budget-usd` stops inside the run itself, before any task that could take it past its share, so no process outlives the stop. Parallel runs each get their own share, and outside scripts that watch the ledger are no longer used to stop paid runs. E1's `search.py --budget-usd` already works this way.
 
+## Version 5: tight bounds (25 December 2026)
+
+Version 4 no longer separates Fable 5.2, Opus 5.6 and Sonnet 5.6, and their best decoders beat our references. Version 5 (`tasks_v5.py`, `run.py --suite v5`) keeps three version 4 settings and sets each bound between the best decoder seen and the next best, with more shots. The references and plausible wrong solutions are the models' own version 4 answers, frozen in `v5_data/`.
+
+| Task | Setting | Reference (rate) | Plausible wrong (rate) | Bound | Shots |
+|---|---|---|---|---|---|
+| dec-6t | two Steane blocks, both observables | Opus 5.6: exact state-tracking maximum likelihood (0.0140) | Fable 5.2: maximum likelihood on the Z detectors only (0.0161) | 0.0150 | 300,000 |
+| dec-7t | d=5 colour code, 5 rounds | Opus 5.6: all one- and two-mechanism explanations (0.0030) | Fable 5.2 (0.0054) | 0.0042 | 100,000 |
+| dec-9t | d=5 surface code, mostly Y noise | Sonnet 5.6: beam-search maximum likelihood (0.00035) | Opus 5.6's first decoder (0.00093); correlated matching 0.0010 | 0.0006 | 300,000 |
+
+dec-8 was not tightened. On a million shots the best decoders reach 0.00254, our fitted matching 0.00262 and the weakest passing answer 0.00293, too close for a fair bound. Time limits are 300 to 900 seconds, because the best decoders are slow (dec-9t's reference takes 81 seconds on 4 cloud cores). Self-test: 3/3 (about 2 minutes).
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.
