@@ -247,6 +247,24 @@ Version 5's settings turned out to be solved close to optimally by all three top
 
 Reference and plausible-wrong rates are on the checker's own shots. Rates under "Others measured" come from 20,000 shots or fewer. Self-test: 2/2 (about 25 minutes on 4 cloud cores). Time limits are 1,200 seconds; Tesseract needs about 5 minutes on 4 cloud cores for each task.
 
+### Version 6 score (25 December 2026)
+
+Two runs each, no-tools prompt, models pinned, without `tesseract-decoder` installed. $9.15 of a $10 cap. Each model's grading was first pinned to 4 logical CPUs, which are only 2 physical cores on that machine. Fable's first dec-11 answer adapts to its time budget, so it failed there (0.00217). Re-graded alone on 4 physical cores, as the task promises, it passes (0.00118). That re-grade is the score below. Both score files are kept.
+
+| Task | Bound | Tesseract | Fable 5.2 | Opus 5.6 | Sonnet 5.6 |
+|---|---|---|---|---|---|
+| dec-10 | 0.0012 | 0.00058 | 0.00112 / 0.00118 | 0.00053 / 0.00067 | 0.00062 / 0.00057 |
+| dec-11 | 0.0015 | 0.00025 | 0.00118 / 0.00030 | 0.00025 / 0.00030 | 0.00025 / 0.00025 |
+| Passed | | | 4/4 | 4/4 | 4/4 |
+| Cost | | | $6.97 | $1.69 | $0.49 |
+
+What this says:
+
+- **No model needed Tesseract to match it.** On both tasks, Opus 5.6 and Sonnet 5.6 wrote their own search decoders, unprompted: a matching pass followed by beam search over error sets on the hard shots, or an A*-style search. Their error rates equal Tesseract's within sampling noise. Sonnet's second dec-11 answer wrote and compiled its search in C.
+- **Fable 5.2 passed everything, but with weaker methods on three of four answers.** On dec-10 it used belief propagation followed by matching, about twice the reference's error rate, just under the bound. On its first dec-11 answer it ran BP+OSD once per candidate answer and summed. Its second dec-11 answer searched low-weight error sets, like Opus and Sonnet.
+- **Pass counts no longer separate the top models; error rate and cost do.** Sonnet 5.6 matched Opus 5.6 for about 30% of the cost, and Fable 5.2 cost four times Opus for worse rates.
+- **Grading hardware matters for decoders that watch the clock.** Grade one answer at a time on the promised number of physical cores, and record the CPU with each score. `qwb/sandbox.py` now also kills a candidate's worker processes when grading ends or times out, so a timed-out decoder cannot slow the next one.
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.
