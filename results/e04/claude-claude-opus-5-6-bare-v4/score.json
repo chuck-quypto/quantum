@@ -1,0 +1,67 @@
+{
+ "label": "claude-claude-opus-5-6-bare-v4",
+ "passed": 4,
+ "total": 5,
+ "rows": [
+  {
+   "id": "dec-5",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.10038180000000001,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "passed": true,
+   "detail": "logical error rate 0.00488 (limit 0.007)",
+   "seconds": 3.99
+  },
+  {
+   "id": "dec-6",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.2092778,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "passed": true,
+   "detail": "logical error rate 0.01423 (limit 0.06)",
+   "seconds": 2.83
+  },
+  {
+   "id": "dec-7",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.20726180000000002,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "passed": true,
+   "detail": "logical error rate 0.00340 (limit 0.016)",
+   "seconds": 11.05
+  },
+  {
+   "id": "dec-8",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.1787898,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "passed": true,
+   "detail": "logical error rate 0.00259 (limit 0.0036)",
+   "seconds": 65.28
+  },
+  {
+   "id": "dec-9",
+   "family": "dec",
+   "level": 4,
+   "usd": 0.0718218,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "passed": false,
+   "detail": "AttributeError: module 'candidate' has no attribute 'solve'",
+   "seconds": 0.11838446799993108
+  }
+ ]
+}
