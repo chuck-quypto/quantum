@@ -149,6 +149,20 @@ Failure details:
 
 **What this says.** The second batch adds less separation than hoped. 11 of the 14 new tasks were passed by all three models, including the exact-computation tasks (ml-2 to ml-4, pm-1, rare-1, undet-1, dem-3). Haiku passed those for $0.12 in all. The tasks that separate the models are decoders for unusual noise or codes (dec-3, dec-4), plus API slips. The default model's lead is 3 to 4 tasks out of 20, and the intervals overlap. Future tasks should be more like dec-3 and dec-4: a decoder or a circuit that must be built for an unusual setting, graded against a bound. Exact-answer computations are not enough, because every model can do them.
 
+## Version 4: decoders for unusual settings (25 December 2026)
+
+Version 3's score showed that exact-answer tasks no longer separate models. Only the decoder tasks did (dec-3, dec-4). Version 4 (`tasks_v4.py`, `run.py --suite v4`) has only that kind of task: `solve()` returns a decoder, and the checker samples fresh shots with its own seed and requires a logical error rate under a bound. Each bound sits between the reference decoder and a plausible wrong one, at least 5 standard errors from both.
+
+| Task | Setting | Reference (rate) | Plausible wrong decoder (rate) | Bound |
+|---|---|---|---|---|
+| dec-5 | d=3 surface code, data noise mostly Y | maximum likelihood by lookup table (0.0049) | correlated matching (0.0108) | 0.0070 |
+| dec-6 | two Steane blocks joined by transversal CNOTs: predict both observables | BP+OSD on the whole error model (0.047) | matching, decomposition failures ignored (0.067) | 0.060 |
+| dec-7 | d=5 colour code, 5 rounds, 45 detectors (too many for a table) | BP+OSD (0.0104) | matching (0.068) | 0.016 |
+| dec-8 | repetition code whose real noise differs from its annotation; 200,000 sampled shots given | matching with every edge fitted from detector correlations (0.0027) | matching from the annotation (0.0066) | 0.0036 |
+| dec-9 | d=5 surface code, data noise mostly Y | correlated matching (0.0010) | plain matching (0.0025) | 0.0015 |
+
+In dec-8, a lookup table of the training shots with matching as fallback reaches 0.0045, so it also fails. Fitting the noise is required. dec-6 and dec-7 tell the model that `ldpc` and `scipy` are installed and allow 300 seconds. Frozen inputs for dec-8 are `v4_data/drift_*` (`v4_data/make_data.py`). Self-test: 5/5 (about 1 minute).
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.

@@ -268,11 +268,16 @@ def decoder_rate(decoder, params, seed: int = 20261218) -> float:
     c = eval(params["circuit"], {"stim": stim})  # expression comes from the task file, not the candidate
     det, obs = c.compile_detector_sampler(seed=seed).sample(params["shots"], separate_observables=True)
     pred = np.asarray(decoder(det.copy()))
-    if pred.ndim == 2 and pred.shape[1] == 1:
-        pred = pred[:, 0]
-    if pred.shape != (params["shots"],):
+    k = params.get("observables", 1)
+    if k == 1:  # one observable: predict observable 0
+        if pred.ndim == 2 and pred.shape[1] == 1:
+            pred = pred[:, 0]
+        if pred.shape != (params["shots"],):
+            raise ValueError(f"decoder returned shape {pred.shape}")
+        return float((pred.astype(bool) != obs[:, 0]).mean())
+    if pred.shape != (params["shots"], k):  # several: a shot fails if any prediction is wrong
         raise ValueError(f"decoder returned shape {pred.shape}")
-    return float((pred.astype(bool) != obs[:, 0]).mean())
+    return float((pred.astype(bool) != obs[:, :k]).any(axis=1).mean())
 
 
 def decoder_bound(got, expected, params):
