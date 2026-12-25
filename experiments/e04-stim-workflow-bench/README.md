@@ -209,7 +209,7 @@ What this says:
 - **The prompt fix removed the format failures**: 0 unusable replies in 26 answers, against 3 in 10 before. All 26 passed.
 - **Version 4 does not separate Fable 5.2, Opus 5.6 and Sonnet 5.6.** The earlier gap came from malformed replies. Sonnet's one real miss (dec-8) passed all three times here. Version 4 separates these three only from Haiku 5.5, whose single run (old prompt) failed all five tasks with working decoders. A Haiku rerun with the new prompt is still to do.
 - **The models beat several of our references.** dec-9 reached 0.00035 against our correlated matching's 0.0010, dec-7 0.0033 against our BP+OSD's 0.0104, and dec-6 0.014 against 0.047. Harder tasks should start from stronger references and tighter bounds, near what the best of these decoders reach.
-- **Budget overrun:** the batch's budget stop fired at $3.29 but left two processes running, which made more calls for about a minute. The recorded total is $3.60. One or two calls cut off mid-answer are not in the ledger, so the true total may be up to about $0.35 higher. The stop must kill the whole process group.
+- **Budget overrun:** the batch's budget stop fired at $3.29 but left two processes running, which made more calls for about a minute. The recorded total is $3.60. One or two calls cut off mid-answer are not in the ledger, so the true total may be up to about $0.35 higher. The fix: `agent.py --budget-usd` stops inside the run itself, before any task that could take it past its share, so no process outlives the stop. Parallel runs each get their own share, and outside scripts that watch the ledger are no longer used to stop paid runs. E1's `search.py --budget-usd` already works this way.
 
 ### Still open
 

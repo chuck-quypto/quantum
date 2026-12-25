@@ -35,6 +35,9 @@ def main() -> None:
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--suite", default="v1", choices=sorted(bench.SUITES))
     ap.add_argument("--run-tag", default="", help="suffix for repeat runs, e.g. r2")
+    ap.add_argument("--budget-usd", type=float, default=None,
+                    help="stop before a task that could take this run past this spend. The check is in this process, "
+                         "so nothing keeps running after it; give each parallel run its own share")
     a = ap.parse_args()
 
     task_defs, expected_path = bench.suite(a.suite)
@@ -46,9 +49,13 @@ def main() -> None:
     todo = [t for t in task_defs.build() if not a.families or t.id.split("-")[0] in a.families]
     todo = todo[: a.limit or None]
     ledger, rows = Ledger(), []
+    spent = dearest = 0.0
     for t in todo:
         sol = out / f"{t.id}.py"
         usage = {}
+        if not sol.exists() and a.budget_usd is not None and spent + dearest > a.budget_usd:
+            print(f"budget: spent ${spent:.2f}, dearest task ${dearest:.2f}, cap ${a.budget_usd:.2f}; stopping", flush=True)
+            break
         if not sol.exists():
             with tempfile.TemporaryDirectory() as tmp:
                 res = run_agent(t.full_prompt(), tmp, agent=a.agent, setup=a.setup, model=a.model,
@@ -56,6 +63,8 @@ def main() -> None:
             if res.error.startswith("agent error"):
                 raise SystemExit(f"stopping, nothing recorded for {t.id}: {res.error}")
             usage = res.usage
+            cost = float(usage.get("usd") or 0)
+            spent, dearest = spent + cost, max(dearest, cost)
             sol.write_text(res.code or "# no code returned\n")
             sol.with_suffix(".reply.txt").write_text(res.text or "")  # the raw reply, to diagnose failures
             ledger.add(Entry(experiment="e04", run=f"{label}:{t.id}", model=f"{a.agent}:{a.model or 'default'}",
