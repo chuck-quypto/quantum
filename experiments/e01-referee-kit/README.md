@@ -130,6 +130,23 @@ Differences from the Claude runs:
 
 Results: `results/e01/20261225-*-gemini-4-neon-high/`.
 
+#### Extra rounds on square and qrom (25 December 2026)
+
+Square and qrom were still improving, so each got 4 more rounds with the same model, wrapper and limits, seeded with Gemini's four earlier answers. The two searches ran side by side. They used about 1% of the weekly allowance. Both final circuits were re-checked with `evaluate.py` and score the same.
+
+| Task | Start | Extra rounds | Claude best | Toffoli / qubits | Gemini tokens in / out |
+|---|---|---|---|---|---|
+| square | 11,602 | 11,540; 8,496; 8,328; **7,944** | 13,200 | 35 / 24 at n = 8, 148 / 48 at n = 16 (was 48 / 24, 190 / 55) | 427k / 708k |
+| qrom | 8,151 | 8,084; rejected; 8,005; **7,954** | 8,788 | 29 / 14 at n = 6, 148 / 51 at n = 10 (was 30 / 15, 151 / 51) | 536k / 678k |
+
+- **Square fell another 32%**, to 40% below Claude's best. Most of it came in one round, from one idea: track A - 2^(j-1) instead of A, so each step always adds or subtracts and never needs a controlled addition. That removes the controlled additions' extra Toffolis and all the ancillas (3n qubits in total). Claude's best multiplier uses the same kind of implicit sign.
+- **Qrom gained 2%** and is flattening out.
+- The rejected qrom answer passed the referee's 120-second limit. Scored again with a longer limit, it is correct at 8,056, in 191 seconds while other work was using the machine. The best qrom file also searches for its circuit when it runs. It took 77 seconds in the re-check, and one step stops trying new seeds after 1.6 seconds on the clock, so a slower machine could time out or get a different score. Both times we scored it here, it gave 7,954.
+- The qrom prompts showed only one or two earlier answers instead of three, because the files are long (`examples_shown` in `log.json`).
+- This is still one search per model, and Claude has had only four rounds on square.
+
+Results: `results/e01/20261225-165522-{square,qrom}-gemini-4-neon-high/`.
+
 ## What is next
 
 1. Repeat runs, to see how much one search varies. Low-precision arcsin, which ties this to E2, is still open. More rounds on these tasks with this proposer are unlikely to pay.
