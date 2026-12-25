@@ -1,0 +1,34 @@
+{
+ "label": "claude-claude-fable-5-2-bare-v5-r2",
+ "passed": 2,
+ "total": 2,
+ "no_usable_code": 0,
+ "rows": [
+  {
+   "id": "dec-6t",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.7368578,
+   "models": [
+    "claude-fable-5-2"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.01400 (limit 0.015)",
+   "seconds": 6.32
+  },
+  {
+   "id": "dec-7t",
+   "family": "dec",
+   "level": 5,
+   "usd": 1.7368818,
+   "models": [
+    "claude-fable-5-2"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00297 (limit 0.0042)",
+   "seconds": 20.02
+  }
+ ]
+}

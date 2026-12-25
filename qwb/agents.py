@@ -16,6 +16,7 @@ import os
 import re
 import shlex
 import shutil
+import signal
 import subprocess
 import time
 from dataclasses import dataclass, field
@@ -25,7 +26,29 @@ SETUPS = ("bare", "repair", "docs", "skills")
 
 DOCS_MCP = {"mcpServers": {"qiskit-docs": {"command": "qiskit-docs-mcp-server", "args": []}}}
 
-REPLY_RULE = "Reply with one Python code block containing the complete solution file and nothing else."
+
+def run_group(cmd: list[str], stdin_text: str, timeout: float, **kw) -> subprocess.CompletedProcess:
+    """Like subprocess.run with captured text output, but on POSIX the command's whole process group is killed
+    when the call ends for any reason (finish, timeout, interrupt). A CLI that relaunches itself as a child
+    would otherwise keep running, and spending, after a timeout or a budget stop."""
+    posix = os.name == "posix"
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            encoding="utf-8", errors="replace", start_new_session=posix, **kw)
+    try:
+        out, err = proc.communicate(stdin_text, timeout=timeout)
+        return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
+    finally:
+        if posix:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        else:
+            proc.kill()
+        proc.wait()
+
+REPLY_RULE = ("You have no tools in this session: do not write tool calls or invent their output. "
+              "Reply with one Python code block containing the complete solution file and nothing else.")
 FILE_RULE = ("Write the complete solution to solution.py in the current directory. You may run Python to test it; "
              "the `python` on PATH has the needed packages. Finish when solution.py is correct.")
 
@@ -90,10 +113,7 @@ def run_agent(prompt: str, workdir: str | Path, *, agent: str = "claude", setup:
 
     t0 = time.perf_counter()
     try:
-        proc = subprocess.run(
-            cmd, input=full, capture_output=True, text=True, encoding="utf-8", errors="replace",
-            timeout=timeout, cwd=workdir, env=env,
-        )
+        proc = run_group(cmd, full, timeout, cwd=workdir, env=env)
     except subprocess.TimeoutExpired:
         return AgentResult(code=None, error="timeout", seconds=timeout)
     except FileNotFoundError as e:

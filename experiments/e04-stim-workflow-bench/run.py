@@ -26,7 +26,8 @@ import importlib
 from qwb.sandbox import run_candidate
 
 SUITES = {"v1": ("tasks", "expected.json"), "v2": ("tasks_v2", "expected_v2.json"),
-          "v3": ("tasks_v3", "expected_v3.json")}
+          "v3": ("tasks_v3", "expected_v3.json"), "v4": ("tasks_v4", "expected_v4.json"),
+          "v5": ("tasks_v5", "expected_v5.json"), "v6": ("tasks_v6", "expected_v6.json")}
 EXPECTED = HERE / "expected.json"  # version 1, kept for callers that import it
 
 

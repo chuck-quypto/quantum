@@ -1,0 +1,11 @@
+{
+ "dec-6t": {
+  "reference_rate": 0.014
+ },
+ "dec-7t": {
+  "reference_rate": 0.00304
+ },
+ "dec-9t": {
+  "reference_rate": 0.0003533333333333333
+ }
+}

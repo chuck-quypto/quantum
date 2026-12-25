@@ -1,0 +1,11 @@
+{
+ "note": "Same saved dec-11.py, graded alone on 4 physical cores (taskset -c 0,2,4,6); no model call. score.json was graded on 4 logical CPUs = 2 physical cores, less than the 4 cores the prompt promises. The decoder spends a wall-clock budget, so its rate depends on CPU speed.",
+ "row": {
+  "id": "dec-11",
+  "family": "dec",
+  "level": 5,
+  "passed": true,
+  "detail": "logical error rate 0.00118 (limit 0.0015)",
+  "seconds": 969.59
+ }
+}
