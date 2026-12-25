@@ -163,6 +163,27 @@ Version 3's score showed that exact-answer tasks no longer separate models. Only
 
 In dec-8, a lookup table of the training shots with matching as fallback reaches 0.0045, so it also fails. Fitting the noise is required. dec-6 and dec-7 tell the model that `ldpc` and `scipy` are installed and allow 300 seconds. Frozen inputs for dec-8 are `v4_data/drift_*` (`v4_data/make_data.py`). Self-test: 5/5 (about 1 minute).
 
+### Version 4 score (25 December 2026)
+
+Bare setup on the Windows machine, models pinned with `--model` (Chuck's list of current models: Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5, since there is no Haiku 5.6). $4.58 in all, including a first run whose unpinned "default" switched from Fable 5.2 to Opus 5.5 after one task. That run and its Sonnet 5.5 column are kept in `results/e04/claude-default-bare-v4` and `claude-claude-sonnet-5-5-bare-v4` (4/5 and 3/5). Raw replies are saved as `<task>.reply.txt` from the pinned rerun on.
+
+| Task | Fable 5.2 | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 | Bound |
+|---|---|---|---|---|---|
+| dec-5 | 0.00488 | 0.00488 | 0.00488 | ✗ 0.01149 | 0.0070 |
+| dec-6 | 0.01685 | 0.01423 | 0.01685 | ✗ 0.06718 | 0.060 |
+| dec-7 | 0.00543 | 0.00340 | ✗ no valid code | ✗ 0.06795 | 0.016 |
+| dec-8 | 0.00301 | 0.00259 | ✗ 0.00393 | ✗ 0.00462 | 0.0036 |
+| dec-9 | 0.00103 | ✗ empty reply | ✗ no valid code | ✗ 0.00248 | 0.0015 |
+| **Score** | **5/5** | **4/5** | **2/5** | **0/5** | |
+| Cost | $2.00 | $0.77 | $0.33 | $0.02 | |
+
+What this says:
+
+- **Version 4 spreads the models out much more than version 3**, where 11 of 14 new tasks were passed by everyone. Here no task was passed by all four models, and the order is Fable, Opus, Sonnet, Haiku. Every Haiku answer was a working decoder that missed its bound: matching or correlated matching where the task needed maximum likelihood, BP+OSD or fitted noise.
+- **Several decoders beat our references.** On dec-6, Fable, Opus and Sonnet reached 0.014 to 0.017, against 0.047 for our BP+OSD. Fable's file shows how: both observables are Z-type, so it used maximum likelihood on the 24 detectors that bear on them, a lookup table our reference did not use. A bound near 0.025 would still pass all three and fail BP+OSD, and it would change no score here. On dec-7, Opus reached 0.0034 against our 0.0104. The bounds still separate the plausible wrong decoders, but a tighter reference would allow tighter bounds.
+- **Three of the four Opus and Sonnet failures are about the reply, not the decoder.** Sonnet 5.6 twice wrote out a tool call, although tools are off, instead of or before its code. Opus 5.6 returned an empty reply on dec-9, with 739 output tokens billed. Only Sonnet's dec-8 (0.00393 against 0.0036) is a real miss.
+- **With 5 tasks and one run each, the intervals overlap widely** (Fable 57% to 100%, Opus 38% to 96%, Sonnet 12% to 77%, Haiku 0% to 43%). Before comparing Opus with Sonnet, the bare prompt should say that no tools are available, replies without usable code should be counted apart from wrong decoders, and each model should get several runs.
+
 ### Still open
 
 - More tasks: 40 to 50 are needed for a ten-point difference to be detectable; version 1 and 2 together give 46, but version 1 is saturated.

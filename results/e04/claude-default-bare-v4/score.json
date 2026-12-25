@@ -1,0 +1,67 @@
+{
+ "label": "claude-default-bare-v4",
+ "passed": 4,
+ "total": 5,
+ "rows": [
+  {
+   "id": "dec-5",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.2361778,
+   "models": [
+    "claude-fable-5-2"
+   ],
+   "passed": true,
+   "detail": "logical error rate 0.00508 (limit 0.007)",
+   "seconds": 8.41
+  },
+  {
+   "id": "dec-6",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.25830580000000003,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "passed": true,
+   "detail": "logical error rate 0.01578 (limit 0.06)",
+   "seconds": 8.05
+  },
+  {
+   "id": "dec-7",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.12720979999999998,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "detail": "SyntaxError: invalid syntax",
+   "seconds": 0.0019664310002553975
+  },
+  {
+   "id": "dec-8",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.1250258,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "passed": true,
+   "detail": "logical error rate 0.00270 (limit 0.0036)",
+   "seconds": 0.54
+  },
+  {
+   "id": "dec-9",
+   "family": "dec",
+   "level": 4,
+   "usd": 0.2710058,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "passed": true,
+   "detail": "logical error rate 0.00105 (limit 0.0015)",
+   "seconds": 16.91
+  }
+ ]
+}
