@@ -167,6 +167,8 @@ def main() -> None:
                     help="stop before a round that could take this run past this spend")
     ap.add_argument("--stop-on-empty", action="store_true",
                     help="stop (exit 3) after a round that returned nothing and cost $0, e.g. a usage limit")
+    ap.add_argument("--max-prompt-bytes", type=int, default=None,
+                    help="show fewer earlier candidates if the prompt is longer than this (agy cuts messages at ~190 KB)")
     a = ap.parse_args()
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so a stop also runs run_group's cleanup
 
@@ -199,7 +201,13 @@ def main() -> None:
             status = 4
             break
         t0 = time.perf_counter()
-        reply, usage = call(a.proposer, prompt_for(a.task, archive, failures), a.timeout)
+        shown = archive[:3]
+        prompt = prompt_for(a.task, shown, failures)
+        while a.max_prompt_bytes and len(shown) > 1 and len(prompt.encode()) > a.max_prompt_bytes:
+            shown = shown[:-1]  # drop the weakest example rather than let the CLI cut off the instructions
+            prompt = prompt_for(a.task, shown, failures)
+        reply, usage = call(a.proposer, prompt, a.timeout)
+        usage |= {"prompt_bytes": len(prompt.encode()), "examples_shown": len(shown)}
         code = extract_code(reply)
         cand = out / f"round{r:03d}.py"
         reason = ("proposer timed out" if usage.get("timeout") else

@@ -24,8 +24,10 @@ with tempfile.TemporaryDirectory(prefix="agy-box-") as box:
         {"no-tools": {"PreToolUse": [{"matcher": "*", "hooks": [hook]}]}}))
     env = {k: v for k, v in os.environ.items() if k not in ("GEMINI_API_KEY", "GOOGLE_API_KEY")}  # plan only
     p = subprocess.run(["agy", "--no-server", "--disable-slash-commands", "--model", model,
-                        "--output-format", "json", "-p", prompt],
-                       cwd=box, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+                        "--input-format", "stream-json", "--output-format", "stream-json"],
+                       # not "-p <prompt>": Linux refuses a single argument over 128 KB, and prompts get there
+                       input=json.dumps({"event": "user", "message": {"role": "user", "content": prompt}}) + "\n",
+                       cwd=box, env=env, capture_output=True, text=True)
     attempts = []
     if tried.exists():
         for line in tried.read_text().splitlines():
@@ -35,9 +37,11 @@ with tempfile.TemporaryDirectory(prefix="agy-box-") as box:
                 except (ValueError, KeyError, TypeError):
                     attempts.append("unreadable")
     left = sorted(f.name for f in Path(box).iterdir() if f.name != ".agents")
-try:
-    r = json.loads(p.stdout)
-except ValueError:
+r = None
+for line in p.stdout.splitlines():
+    if line.startswith('{"event":"result"'):
+        r = json.loads(line)["result"]
+if r is None:
     sys.exit(f"agy exit {p.returncode}: {(p.stderr or p.stdout)[-300:]}")
 u = r.get("usage") or {}
 out = {"response": r.get("response") or "", "tool_attempts": attempts, "files_left": left,
