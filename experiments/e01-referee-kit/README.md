@@ -104,7 +104,7 @@ Results: `results/e01/20261218-{094801,115120}-multiplier-claude-default/` and `
 ## What is next
 
 1. Repeat runs, to see how much one search varies. Low-precision arcsin, which ties this to E2, is still open. More rounds on these tasks with this proposer are unlikely to pay.
-2. A second proposer (Gemini) on the same tasks, three or more runs each, to compare cost per verified improvement.
+2. A second proposer (Gemini) on the same tasks, three or more runs each, to compare cost per verified improvement. Gemini runs through `agy_proposer.py` (Antigravity CLI on a Google plan, every tool denied). `agy` adds about 16,000 tokens of its own system prompt to each call, so token counts are not directly comparable with the Claude runs.
 3. A score that charges for CNOT depth, to see how the answers change.
 
 ## Run it

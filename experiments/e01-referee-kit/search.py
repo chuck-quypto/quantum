@@ -138,6 +138,8 @@ def call(proposer: str, prompt: str, timeout: float) -> tuple[str, dict]:
                      "tokens_in": sum(t.get("prompt", 0) for t in toks),
                      "tokens_out": sum(t.get("candidates", 0) + t.get("thoughts", 0) for t in toks),
                      "models": sorted(models)}
+            if env.get("tool_attempts"):  # agy_proposer.py: calls the model tried and the wrapper denied
+                usage["tool_attempts"] = env["tool_attempts"]
             if env.get("error"):
                 usage["error"] = str(env["error"])[:300]
     except (json.JSONDecodeError, AttributeError):
