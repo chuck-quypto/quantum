@@ -1,0 +1,73 @@
+{
+ "label": "claude-claude-opus-5-6-bare-v4-r1",
+ "passed": 5,
+ "total": 5,
+ "no_usable_code": 0,
+ "rows": [
+  {
+   "id": "dec-5",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.10089780000000001,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00488 (limit 0.007)",
+   "seconds": 1.77
+  },
+  {
+   "id": "dec-6",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.21037380000000003,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.01423 (limit 0.06)",
+   "seconds": 1.26
+  },
+  {
+   "id": "dec-7",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.19618180000000002,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00340 (limit 0.016)",
+   "seconds": 3.13
+  },
+  {
+   "id": "dec-8",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.19128580000000003,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00259 (limit 0.0036)",
+   "seconds": 1.85
+  },
+  {
+   "id": "dec-9",
+   "family": "dec",
+   "level": 4,
+   "usd": 0.30495780000000006,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00093 (limit 0.0015)",
+   "seconds": 13.11
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "label": "claude-claude-sonnet-5-6-bare-v4-r3",
+ "passed": 4,
+ "total": 4,
+ "no_usable_code": 0,
+ "rows": [
+  {
+   "id": "dec-5",
+   "family": "dec",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00488 (limit 0.007)",
+   "seconds": 5.08
+  },
+  {
+   "id": "dec-6",
+   "family": "dec",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.01412 (limit 0.06)",
+   "seconds": 1.92
+  },
+  {
+   "id": "dec-7",
+   "family": "dec",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00535 (limit 0.016)",
+   "seconds": 30.23
+  },
+  {
+   "id": "dec-8",
+   "family": "dec",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00256 (limit 0.0036)",
+   "seconds": 28.59
+  }
+ ]
+}

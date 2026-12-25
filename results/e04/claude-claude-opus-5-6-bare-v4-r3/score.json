@@ -1,0 +1,30 @@
+{
+ "label": "claude-claude-opus-5-6-bare-v4-r3",
+ "passed": 2,
+ "total": 2,
+ "no_usable_code": 0,
+ "rows": [
+  {
+   "id": "dec-5",
+   "family": "dec",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00488 (limit 0.007)",
+   "seconds": 3.05
+  },
+  {
+   "id": "dec-6",
+   "family": "dec",
+   "level": 5,
+   "usd": null,
+   "models": null,
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.01423 (limit 0.06)",
+   "seconds": 3.16
+  }
+ ]
+}
