@@ -1,0 +1,73 @@
+{
+ "label": "claude-claude-haiku-5-5-bare-v4-r1",
+ "passed": 1,
+ "total": 5,
+ "no_usable_code": 0,
+ "rows": [
+  {
+   "id": "dec-5",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.00235519,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "no_usable_code": false,
+   "passed": false,
+   "detail": "logical error rate 0.01149 (limit 0.007)",
+   "seconds": 0.49
+  },
+  {
+   "id": "dec-6",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.00451379,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "no_usable_code": false,
+   "passed": false,
+   "detail": "logical error rate 0.06718 (limit 0.06)",
+   "seconds": 0.34
+  },
+  {
+   "id": "dec-7",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.00334079,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "no_usable_code": false,
+   "passed": true,
+   "detail": "logical error rate 0.00622 (limit 0.016)",
+   "seconds": 181.13
+  },
+  {
+   "id": "dec-8",
+   "family": "dec",
+   "level": 5,
+   "usd": 0.0038938900000000005,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "no_usable_code": false,
+   "passed": false,
+   "detail": "logical error rate 0.00519 (limit 0.0036)",
+   "seconds": 0.33
+  },
+  {
+   "id": "dec-9",
+   "family": "dec",
+   "level": 4,
+   "usd": 0.0027006900000000004,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "no_usable_code": false,
+   "passed": false,
+   "detail": "logical error rate 0.00248 (limit 0.0015)",
+   "seconds": 0.57
+  }
+ ]
+}
