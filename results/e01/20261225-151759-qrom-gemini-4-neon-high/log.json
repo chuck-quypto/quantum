@@ -1,0 +1,74 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 10070,
+    "best": 10070,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 42643,
+    "tokens_out": 133117,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ],
+    "prompt_bytes": 6802,
+    "examples_shown": 1
+  },
+  {
+    "round": 1,
+    "correct": true,
+    "score": 8939,
+    "best": 8939,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 56977,
+    "tokens_out": 167517,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ],
+    "prompt_bytes": 24178,
+    "examples_shown": 2
+  },
+  {
+    "round": 2,
+    "correct": true,
+    "score": 8600,
+    "best": 8600,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 83458,
+    "tokens_out": 186218,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ],
+    "prompt_bytes": 60837,
+    "examples_shown": 3
+  },
+  {
+    "round": 3,
+    "correct": true,
+    "score": 8151,
+    "best": 8151,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 126960,
+    "tokens_out": 157035,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ],
+    "prompt_bytes": 124186,
+    "examples_shown": 3
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 13200,
+    "best": 13200,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 35394,
+    "tokens_out": 113929,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  },
+  {
+    "round": 1,
+    "correct": true,
+    "score": 13128,
+    "best": 13128,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 41747,
+    "tokens_out": 154592,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  },
+  {
+    "round": 2,
+    "correct": true,
+    "score": 12249,
+    "best": 12249,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 51386,
+    "tokens_out": 250199,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  },
+  {
+    "round": 3,
+    "correct": true,
+    "score": 11602,
+    "best": 11602,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 78691,
+    "tokens_out": 181087,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  }
+]

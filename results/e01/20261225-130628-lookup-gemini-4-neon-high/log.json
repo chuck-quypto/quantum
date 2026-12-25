@@ -1,0 +1,58 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 4060,
+    "best": 4060,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 37529,
+    "tokens_out": 131966,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  },
+  {
+    "round": 1,
+    "correct": true,
+    "score": 2105,
+    "best": 2105,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 54620,
+    "tokens_out": 221280,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  },
+  {
+    "round": 2,
+    "correct": true,
+    "score": 1703,
+    "best": 1703,
+    "reason": null,
+    "usd": 0.0,
+    "tokens_in": 108365,
+    "tokens_out": 216473,
+    "models": [
+      "gemini-4-neon-high"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ]
+  },
+  {
+    "round": 3,
+    "correct": false,
+    "score": null,
+    "best": 1703,
+    "reason": "proposer error: exit 1: ython3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nOSError: [Errno 7] Argument list too long: 'agy'",
+    "error": "exit 1: ython3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nOSError: [Errno 7] Argument list too long: 'agy'"
+  }
+]
