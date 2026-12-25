@@ -46,7 +46,9 @@ c.and_uncompute(a, b, t)             # t must equal a AND b; resets t to 0; cost
 PRESETS = {
     # Tools are disabled so the model can only answer with code. JSON output carries usage and cost.
     "claude": 'claude -p --output-format json --tools "" --strict-mcp-config',
-    "gemini": "gemini -p",
+    # Gemini CLI headless mode. -p needs an argument; the prompt itself comes on stdin. Pin the model with
+    # a custom proposer string such as 'gemini -p "" --output-format json -m gemini-2.5-pro'.
+    "gemini": 'gemini -p "" --output-format json',
 }
 
 MOCK = '''```python
@@ -107,8 +109,20 @@ def call(proposer: str, prompt: str, timeout: float) -> tuple[str, dict]:
                  "tokens_in": u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0)
                  + u.get("cache_creation_input_tokens", 0),
                  "tokens_out": u.get("output_tokens", 0)}
+        if "response" in env and "result" not in env:  # Gemini CLI's JSON envelope
+            text = env.get("response") or ""
+            models = (env.get("stats") or {}).get("models") or {}
+            toks = [m.get("tokens") or {} for m in models.values()]
+            usage = {"usd": 0.0,  # covered by the Google plan; the CLI reports no price
+                     "tokens_in": sum(t.get("prompt", 0) for t in toks),
+                     "tokens_out": sum(t.get("candidates", 0) + t.get("thoughts", 0) for t in toks),
+                     "models": sorted(models)}
+            if env.get("error"):
+                usage["error"] = str(env["error"])[:300]
     except (json.JSONDecodeError, AttributeError):
         pass
+    if proc.returncode and not text:
+        usage.setdefault("error", f"exit {proc.returncode}: {proc.stderr.strip()[-300:]}")
     return text, usage
 
 
@@ -164,7 +178,9 @@ def main() -> None:
         reply, usage = call(a.proposer, prompt_for(a.task, archive, failures), a.timeout)
         code = extract_code(reply)
         cand = out / f"round{r:03d}.py"
-        verdict = {"correct": False, "reason": "proposer timed out" if usage.get("timeout") else "no build() in reply"}
+        reason = ("proposer timed out" if usage.get("timeout") else
+                  f"proposer error: {usage['error']}" if usage.get("error") else "no build() in reply")
+        verdict = {"correct": False, "reason": reason}
         if code:
             cand.write_text(code)
             verdict = referee(cand, a.task)
@@ -180,13 +196,15 @@ def main() -> None:
         ledger.add(Entry(experiment="e01", run=f"{run_id}:r{r}", model=a.label or a.proposer,
                          tokens_in=int(usage.get("tokens_in", 0)), tokens_out=int(usage.get("tokens_out", 0)),
                          usd=float(usage.get("usd", 0.0)), wall_seconds=round(time.perf_counter() - t0, 2),
-                         note=f"{a.task} score={verdict.get('score')}"))
+                         note=f"{a.task} score={verdict.get('score')}"
+                         + (f" models={','.join(usage['models'])}" if usage.get("models") else "")))
         usd = float(usage.get("usd", 0.0))
         spent, dearest = spent + usd, max(dearest, usd)
         print(f"round {r}: correct={verdict['correct']} score={verdict.get('score')} best={best} "
               f"usd={usd:.2f}", flush=True)
         save()
-        if a.stop_on_empty and not code and usd == 0.0:
+        # A usage limit or sign-in failure: an error, or nothing generated at $0 (Gemini always reports $0).
+        if a.stop_on_empty and not code and (usage.get("error") or (usd == 0.0 and not usage.get("tokens_out"))):
             print(f"empty round {r} at $0; stopping. rounds done: {r}", flush=True)
             status = 3
             break
