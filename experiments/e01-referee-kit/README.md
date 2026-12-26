@@ -103,6 +103,8 @@ Results: `results/e01/20261218-{094801,115120}-multiplier-claude-default/` and `
 
 ### Second proposer: Gemini Neon (25 December 2026)
 
+**Read this first:** Gemini ran at high effort here and Claude at medium. At matching effort the lead on square and qrom disappears; see "what the comparison shows" at the end of this section.
+
 Four rounds on each of the five version 2 tasks with `gemini-4-neon-high` through `agy_proposer.py`, seeded with the same baselines as the first Claude search. It ran on a Google plan, so there is no dollar cost; the 20 rounds and some setup tests used about 16% of the weekly allowance. The best circuit per task from each model was re-checked with `evaluate.py` afterwards, and every score matched.
 
 | Task | Baseline | Gemini by round | Claude after 4 rounds | Claude best | Gemini Toffoli / qubits at the largest n | Claude best, same n | Gemini tokens in / out |
@@ -186,9 +188,33 @@ Four rounds with `gemini-4-neon-medium`, the same model family as the high-effor
 - **At medium effort the two models are level on square.** The scores follow each other round by round. The final gap is one Toffoli at n = 8 (51 against 52), and the circuits cost the same at n = 16.
 - **So Gemini's lead on square, after four rounds each, comes with the higher effort setting**, not with the model alone. This is one run per setting, on one task. It does not show what Claude would reach at high effort, because that round timed out.
 - "Medium" is each vendor's own label. Gemini used nearly twice Claude's output tokens at that setting.
-- The leads on lookup and qrom have the same mismatch and have not been checked this way.
+- The leads on lookup and qrom have the same mismatch. Qrom is checked next; lookup has not been.
 
 Results: `results/e01/20261225-195125-square-gemini-4-neon-medium/`.
+
+#### Gemini at medium effort on qrom, and what the comparison shows (25 December 2026)
+
+Four rounds with `gemini-4-neon-medium` on qrom, with the same setup as the square check above.
+
+| Model | Effort | Rounds 1 to 4 | Toffoli / qubits at n = 6 | At n = 10 | Output tokens, 4 rounds |
+|---|---|---|---|---|---|
+| Gemini Neon | medium | 15,336; 15,177; 15,042; **14,534** | 37 / 22 | 196 / 70 | 281k |
+| Claude Fable 5.2 | medium | 15,600; 11,784; 10,954; **10,674** | 27 / 22 | 144 / 70 | 148k |
+| Gemini Neon | high | 10,070; 8,939; 8,600; **8,151** | 30 / 15 | 151 / 51 | 644k |
+
+**Overall: effort versus model, on square and qrom**
+
+| Best after 4 rounds | Gemini, medium | Claude, medium | Gemini, high |
+|---|---|---|---|
+| square | 13,176 | 13,200 | **11,602** |
+| qrom | 14,534 | 10,674 | **8,151** |
+
+- **Gemini's lead over Claude on these tasks came with high effort.** At medium effort the models are level on square, and Claude is 27% lower on qrom, with about half the output tokens on both.
+- **Effort made a large difference for Gemini**: its score was 12% lower on square and 44% lower on qrom at high effort than at medium, for a bit more than twice the output tokens.
+- **Claude at high effort is still unknown.** Its one round, on square, hit the 45-minute limit. So these runs do not say which model is better at its best.
+- One run per setting on two tasks is a hint, not proof, and "medium" and "high" are each vendor's own labels. The multiplier, lookup and majority comparisons above still mix effort levels.
+
+Results: `results/e01/20261225-202404-qrom-gemini-4-neon-medium/`.
 
 ## What is next
 
