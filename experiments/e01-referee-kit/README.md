@@ -173,6 +173,23 @@ One round, no answer. `claude-fable-5-2` with `--effort high` (confirmed in the 
 
 Results: `results/e01/20261225-190426-square-claude-fable-5-2-high/`.
 
+#### Gemini at medium effort on square (25 December 2026)
+
+Four rounds with `gemini-4-neon-medium`, the same model family as the high-effort runs, from the original baseline, with the same wrapper and limits. This is the like-for-like comparison with Claude, which ran at medium effort.
+
+| Model | Effort | Rounds 1 to 4 | Toffoli / qubits at n = 16 | Output tokens, 4 rounds |
+|---|---|---|---|---|
+| Gemini Neon | medium | 14,568; 13,368; 13,200; **13,176** | 249 / 48 | 299k |
+| Claude Fable 5.2 | medium | 14,640; 13,296; 13,200; **13,200** | 249 / 48 | 163k |
+| Gemini Neon | high | 13,200; 13,128; 12,249; **11,602** | 190 / 55 | 700k |
+
+- **At medium effort the two models are level on square.** The scores follow each other round by round. The final gap is one Toffoli at n = 8 (51 against 52), and the circuits cost the same at n = 16.
+- **So Gemini's lead on square, after four rounds each, comes with the higher effort setting**, not with the model alone. This is one run per setting, on one task. It does not show what Claude would reach at high effort, because that round timed out.
+- "Medium" is each vendor's own label. Gemini used nearly twice Claude's output tokens at that setting.
+- The leads on lookup and qrom have the same mismatch and have not been checked this way.
+
+Results: `results/e01/20261225-195125-square-gemini-4-neon-medium/`.
+
 ## What is next
 
 1. Repeat runs, to see how much one search varies. Low-precision arcsin, which ties this to E2, is still open. More rounds on these tasks with this proposer are unlikely to pay.
