@@ -130,6 +130,11 @@ def call(proposer: str, prompt: str, timeout: float) -> tuple[str, dict]:
                  "tokens_in": u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0)
                  + u.get("cache_creation_input_tokens", 0),
                  "tokens_out": u.get("output_tokens", 0)}
+        thinking = (u.get("output_tokens_details") or {}).get("thinking_tokens")
+        if thinking is not None:
+            usage["tokens_thinking"] = thinking
+        if env.get("is_error") or str(env.get("subtype", "")).startswith("error"):
+            usage["error"] = f"{env.get('subtype')}: {text[:200]}"
         if "response" in env and "result" not in env:  # Gemini CLI's JSON envelope
             text = env.get("response") or ""
             models = (env.get("stats") or {}).get("models") or {}
@@ -185,6 +190,7 @@ def main() -> None:
             archive.append({"code": Path(path).read_text(), "score": v["score"], "toffoli": v["toffoli"],
                             "qubits": v["qubits"], "round": -1})
     archive.sort(key=lambda r: r["score"])
+    seen = {Path(p).read_text().strip() for p in a.seed_candidates}  # to flag replies that repeat an earlier candidate
 
     log = []
     spent, dearest, status = 0.0, 0.0, 0
@@ -216,7 +222,13 @@ def main() -> None:
         if code:
             cand.write_text(code)
             verdict = referee(cand, a.task)
-        if verdict["correct"]:
+        copy = bool(code) and code.strip() in seen
+        if copy:
+            verdict = {**verdict, "copy": True,
+                       "reason": "identical to an earlier candidate; propose a different circuit"}
+        elif code:
+            seen.add(code.strip())
+        if verdict["correct"] and not copy:
             archive.append({"code": code, "score": verdict["score"], "toffoli": verdict["toffoli"],
                             "qubits": verdict["qubits"], "round": r})
             archive.sort(key=lambda x: x["score"])
@@ -224,15 +236,16 @@ def main() -> None:
             failures.append(str(verdict.get("reason", ""))[:300])
         best = archive[0]["score"] if archive else None
         log.append({"round": r, "correct": verdict["correct"], "score": verdict.get("score"), "best": best,
-                    "reason": verdict.get("reason"), **usage})
+                    "reason": verdict.get("reason"), "copy": copy, **usage})
         ledger.add(Entry(experiment="e01", run=f"{run_id}:r{r}", model=a.label or a.proposer,
                          tokens_in=int(usage.get("tokens_in", 0)), tokens_out=int(usage.get("tokens_out", 0)),
                          usd=float(usage.get("usd", 0.0)), wall_seconds=round(time.perf_counter() - t0, 2),
-                         note=f"{a.task} score={verdict.get('score')}"
+                         note=f"{a.task} score={verdict.get('score')}" + (" copy" if copy else "")
                          + (f" models={','.join(usage['models'])}" if usage.get("models") else "")))
         usd = float(usage.get("usd", 0.0))
         spent, dearest = spent + usd, max(dearest, usd)
         print(f"round {r}: correct={verdict['correct']} score={verdict.get('score')} best={best} "
+              f"{'COPY ' if copy else ''}"
               f"usd={usd:.2f}", flush=True)
         save()
         # A usage limit or sign-in failure: an error, or nothing generated at $0 (Gemini always reports $0).

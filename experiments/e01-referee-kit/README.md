@@ -162,6 +162,17 @@ To give both models 8 rounds on square, Claude (`claude-fable-5-2`, tools off) g
 
 Results: `results/e01/20261225-184440-square-claude-fable-5-2/`.
 
+#### Claude at high effort on square (25 December 2026)
+
+One round, no answer. `claude-fable-5-2` with `--effort high` (confirmed in the saved session), tools off, seeded with Claude's own four answers from 18 December, under a $10 cap for up to 4 rounds.
+
+- **What happened.** The first step spent all of its 128,000 output tokens on thinking. A second step was still running when the round hit the 45-minute limit. The run then stopped, as planned, because the cost of a cut-off call is not reported.
+- **Cost: about $9.70, estimated** from the elapsed time and the output rate of the first step (about 230,000 tokens in total). It could be up to about $10.50, because the machine's clock and the search's timer disagree by almost 4 minutes on how long the round ran. The ledger has $0 for the round itself, followed by a separate line with the estimate.
+- **It does not settle the effort question.** Claude's best on square stays at 13,200 and Gemini's at 7,944. At medium effort Claude stopped searching; at high effort it ran out of time. Gemini's square rounds at high effort used 114,000 to 250,000 output tokens each and all finished.
+- `search.py` now flags a reply identical to an earlier candidate: `copy` in `log.json` and the ledger note, and the next prompt says so. It also logs thinking tokens where the CLI reports them.
+
+Results: `results/e01/20261225-190426-square-claude-fable-5-2-high/`.
+
 ## What is next
 
 1. Repeat runs, to see how much one search varies. Low-precision arcsin, which ties this to E2, is still open. More rounds on these tasks with this proposer are unlikely to pay.
