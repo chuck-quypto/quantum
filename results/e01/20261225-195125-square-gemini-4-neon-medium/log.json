@@ -1,0 +1,78 @@
+[
+  {
+    "round": 0,
+    "correct": true,
+    "score": 14568,
+    "best": 14568,
+    "reason": null,
+    "copy": false,
+    "usd": 0.0,
+    "tokens_in": 39917,
+    "tokens_out": 62365,
+    "models": [
+      "gemini-4-neon-medium"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ],
+    "prompt_bytes": 2900,
+    "examples_shown": 1
+  },
+  {
+    "round": 1,
+    "correct": true,
+    "score": 13368,
+    "best": 13368,
+    "reason": null,
+    "copy": false,
+    "usd": 0.0,
+    "tokens_in": 37633,
+    "tokens_out": 61057,
+    "models": [
+      "gemini-4-neon-medium"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ],
+    "prompt_bytes": 5115,
+    "examples_shown": 2
+  },
+  {
+    "round": 2,
+    "correct": true,
+    "score": 13200,
+    "best": 13200,
+    "reason": null,
+    "copy": false,
+    "usd": 0.0,
+    "tokens_in": 44029,
+    "tokens_out": 84200,
+    "models": [
+      "gemini-4-neon-medium"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ],
+    "prompt_bytes": 8264,
+    "examples_shown": 3
+  },
+  {
+    "round": 3,
+    "correct": true,
+    "score": 13176,
+    "best": 13176,
+    "reason": null,
+    "copy": false,
+    "usd": 0.0,
+    "tokens_in": 44820,
+    "tokens_out": 91401,
+    "models": [
+      "gemini-4-neon-medium"
+    ],
+    "tool_attempts": [
+      "run_command"
+    ],
+    "prompt_bytes": 11611,
+    "examples_shown": 3
+  }
+]
