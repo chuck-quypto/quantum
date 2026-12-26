@@ -22,7 +22,7 @@ On 18 December, Claude (through Claude Code) ran four rounds on each of five tas
 | Majority | 17,270 | 2,058 | 2,058 |
 | QROM | 254,912 | 10,674 | **8,151** |
 
-After the same four rounds, Gemini was ahead on four tasks and level on the fifth. We gave it four more rounds on square and QROM, and square fell to 7,944. Gemini had found a neat trick: track A − 2^(j−1) instead of A, so that every step always adds or subtracts, and no addition needs to be switched on and off by an input bit. At 16 bits that took the circuit from Claude's 249 Toffoli gates to 148, on the same 48 qubits.
+After the same four rounds, Gemini was ahead on four tasks and level on the fifth. Claude's extra rounds on the multiplier had already reached 25,345, so against its best results Gemini led on three. We gave it four more rounds on square and QROM, and square fell to 7,944. Gemini had found a neat trick: track A − 2^(j−1) instead of A, so that every step always adds or subtracts, and no addition needs to be switched on and off by an input bit. At 16 bits that took the circuit from Claude's 249 Toffoli gates to 148, on the same 48 qubits.
 
 We re-ran the referee on every best circuit, on two machines. Every score held.
 
