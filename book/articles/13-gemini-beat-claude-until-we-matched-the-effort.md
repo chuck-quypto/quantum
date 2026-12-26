@@ -1,6 +1,6 @@
 # Gemini beat Claude, until we matched the effort setting
 
-*Article 13 of the series. Experiment E1, the referee kit: a language model proposes reversible circuits, and a referee checks every one exhaustively and scores it by Toffoli gates × qubits (lower is better). Runs from 18 and 25 to 26 December 2026. The full tables are in the [E1 README](https://github.com/chuck-quypto/quantum/blob/main/experiments/e01-referee-kit/README.md), and every circuit is in `results/e01/`.*
+*Article 13 of the series. Experiment E1, the referee kit: a language model proposes reversible circuits, and a referee checks every one, on every input for small sizes and on 262,144 random inputs for the largest, and scores it by Toffoli gates × qubits (lower is better). Runs from 18 and 25 to 26 December 2026. The full tables are in the [E1 README](https://github.com/chuck-quypto/quantum/blob/main/experiments/e01-referee-kit/README.md), and every circuit is in `results/e01/`.*
 
 On Christmas Day we added a second model to our circuit search. By the evening it looked like a clear win for the newcomer. Google's Gemini Neon, running on a consumer Google plan, had beaten our earlier Claude results on three of five tasks. On one of them it was 40% better.
 
@@ -8,7 +8,7 @@ Then we found that the two models had not been run at the same setting. Once we 
 
 ## The setup
 
-E1 gives a model a task, such as "build a circuit that squares an n-bit number". It also gives the model a baseline circuit and the referee's score. The model writes a Python file that builds the circuit. The referee simulates it on every input, rejects anything wrong, and scores the rest. Each round shows the model its best earlier answers and asks for a better one. No tools are allowed. The model answers in one go, and the referee is the only judge.
+E1 gives a model a task, such as "build a circuit that squares an n-bit number". It also gives the model a baseline circuit and the referee's score. The model writes a Python file that builds the circuit. The referee simulates it on every input at small sizes and on a large random sample at the largest sizes, rejects anything wrong, and scores the rest. Each round shows the model its best earlier answers and asks for a better one. No tools are allowed. The model answers in one go, and the referee is the only judge.
 
 On 18 December, Claude (through Claude Code) ran four rounds on each of five tasks, plus extra rounds on two of them. On 25 December, Gemini Neon ran the same tasks from the same baselines, through Google's Antigravity command-line tool, with every tool call blocked.
 
@@ -30,7 +30,7 @@ We re-ran the referee on every best circuit, on two machines. Every score held.
 
 To be fair, we then gave Claude four more rounds on square. It made no progress at all. All four answers were byte-for-byte copies of its earlier best, after only a few hundred tokens of thinking. Its first rounds had used 14,000 to 57,000.
 
-That was odd enough to make us read the saved sessions. They showed the problem. Gemini had run as `gemini-4-neon-high`, its high-effort setting. Claude Code had run Claude at its default, which on that machine was **medium** effort. We had pinned the model but not the effort.
+That was odd enough to make us read the saved sessions. They showed the problem. Gemini had run as `gemini-4-neon-high`, its high-effort setting. Our Claude runs had pinned nothing: they used Claude Code's defaults, which the sessions showed were Fable 5.2 at **medium** effort. We had specified Gemini's setting by name and left Claude's to whatever the tool chose.
 
 ## Matching it
 
@@ -58,6 +58,6 @@ For Gemini, effort made a big difference: 12% better on square and 44% better on
 
 ## The lesson for anyone comparing models
 
-We pinned model versions after an earlier run switched models partway through. We blocked tools on both sides and used identical prompts, baselines, referee and time limits. We missed one flag, and it decided the result.
+We blocked tools on both sides and used identical prompts, baselines, referee and time limits. But we left Claude's model and effort to the tool's defaults, and the effort default decided the result.
 
 The defaults in agent tools change, and they are rarely printed in the output. A model comparison should record every setting the run actually used, read back from the run itself and not from what you meant to pass. It should also treat effort as an experimental variable, the same way it treats the model. Our search script now logs thinking tokens and flags copied answers, so a model that stops trying can't pass as one that tried and failed.
