@@ -3,13 +3,27 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 E01 = Path(__file__).resolve().parents[1] / "experiments" / "e01-referee-kit"
+
+
+@pytest.fixture(autouse=True)
+def _restore_modules():
+    # E1 and E4 both have a module named `tasks`: put back whatever was imported before this test.
+    saved = {n: sys.modules.get(n) for n in ("search", "tasks", "evaluate")}
+    yield
+    for n, m in saved.items():
+        if m is None:
+            sys.modules.pop(n, None)
+        else:
+            sys.modules[n] = m
 
 
 def run(monkeypatch, tmp_path, replies, seeds=()):
     monkeypatch.syspath_prepend(str(E01))
     for name in ("search", "tasks", "evaluate"):
-        monkeypatch.delitem(sys.modules, name, raising=False)
+        sys.modules.pop(name, None)
     import search
 
     monkeypatch.setattr(search, "REPO", tmp_path)
