@@ -1,5 +1,7 @@
 # Gemini beat Claude, until we matched the effort setting
 
+![Illustration of two identical machines on a balance scale, one with its control dial turned far up and the other with its dial only halfway.](images/13-effort-hero.jpg)
+
 *Article 13 of the series. Experiment E1, the referee kit: a language model proposes reversible circuits, and a referee checks every one, on every input for small sizes and on 262,144 random inputs for the largest, and scores it by Toffoli gates × qubits (lower is better). Runs from 18 and 25 to 26 December 2026. The full tables are in the [E1 README](https://github.com/chuck-quypto/quantum/blob/main/experiments/e01-referee-kit/README.md), and every circuit is in `results/e01/`.*
 
 On Christmas Day we added a second model to our circuit search. By the evening it looked like a clear win for the newcomer. Google's Gemini Neon, running on a consumer Google plan, had beaten our earlier Claude results on three of five tasks. On one of them it was 40% better.
@@ -9,6 +11,10 @@ Then we found that the two models had not been run at the same setting. Once we 
 ## The setup
 
 E1 gives a model a task, such as "build a circuit that squares an n-bit number". It also gives the model a baseline circuit and the referee's score. The model writes a Python file that builds the circuit. The referee simulates it on every input at small sizes and on a large random sample at the largest sizes, rejects anything wrong, and scores the rest. Each round shows the model its best earlier answers and asks for a better one. No tools are allowed. The model answers in one go, and the referee is the only judge.
+
+![Flow diagram: a task and baseline go to a language model, which sends circuit code to the referee. The referee scores correct circuits and rejects wrong ones, and the best earlier answers go back to the model for the next round.](images/13-referee-loop.svg)
+
+*One search round. The best earlier answers go back to the model for the next one.*
 
 On 18 December, Claude (through Claude Code) ran four rounds on each of five tasks, plus extra rounds on two of them. On 25 December, Gemini Neon ran the same tasks from the same baselines, through Google's Antigravity command-line tool, with every tool call blocked.
 
@@ -44,6 +50,8 @@ We tried both ways of evening it up.
 |---|---:|---:|---:|
 | Square | 13,176 | 13,200 | **11,602** |
 | QROM | 14,534 | **10,674** | 8,151 |
+
+![Bar chart of best scores after four rounds, lower is better. Square: Gemini medium 13,176, Claude medium 13,200, Gemini high 11,602. QROM: Gemini medium 14,534, Claude medium 10,674, Gemini high 8,151.](images/13-effort-scores.svg)
 
 At the same setting, the two models are level on square. Their scores track each other round by round, and the final circuits cost the same at 16 bits. On QROM, the fair lookup test because its table is random data, Claude is 27% better. On both tasks Claude used about half as many output tokens.
 
